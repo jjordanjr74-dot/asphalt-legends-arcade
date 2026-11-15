@@ -1,0 +1,99 @@
+{
+  "": "Asphalt Legends: Golden-Era 5-in-1 Street Game Arcade \u2014 W3C DTCG Design System Tokens",
+  "color": {
+    "bg-paper": {
+      "": "color"
+    },
+    "bg-elevated": {
+      "": "color"
+    },
+    "bg-card": {
+      "": "color"
+    },
+    "ink-primary": {
+      "": "color"
+    },
+    "ink-secondary": {
+      "": "color"
+    },
+    "ink-muted": {
+      "": "color"
+    },
+    "accent-terracotta": {
+      "": "color"
+    },
+    "accent-gold": {
+      "": "color"
+    },
+    "accent-enamel-green": {
+      "": "color"
+    },
+    "accent-teal": {
+      "": "color"
+    },
+    "accent-forest": {
+      "": "color"
+    }
+  },
+  "typography": {
+    "font-display": {
+      "": "fontFamily"
+    },
+    "font-body": {
+      "": "fontFamily"
+    },
+    "font-mono": {
+      "": "fontFamily"
+    }
+  },
+  "liveAudit": {
+    "cssVariables": {
+      "--bg-paper": "#FAF3E3",
+      "--bg-sand": "#F1E4CA",
+      "--bg-card": "#FFFDF9",
+      "--ink-primary": "#1C1613",
+      "--ink-secondary": "#3D312A",
+      "--ink-muted": "#5C4B40",
+      "--accent-spaldeen": "#E04724",
+      "--accent-spaldeen-dark": "#B53214",
+      "--accent-teal": "#0F6E7A",
+      "--accent-gold": "#F4C430",
+      "--accent-gold-bg": "#FEF3D1",
+      "--border-warm": "#D8C7A8",
+      "--radius-lg": "20px",
+      "--radius-md": "14px",
+      "--bg-sunlit": "#FAF4E6",
+      "--bg-elevated": "#FFFDF8",
+      "--bg-glass": "rgba(255, 253, 248, 0.96)",
+      "--accent-terracotta": "#D9381E",
+      "--accent-forest": "#1B7A43",
+      "--font-display": "'Fraunces', Georgia, serif",
+      "--font-arcade": "'Fraunces', Georgia, serif",
+      "--font-round": "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
+      "--font-mono": "'JetBrains Mono', monospace"
+    },
+    "sampledFonts": [
+      "Plus Jakarta Sans",
+      "Fraunces",
+      "JetBrains Mono",
+      "Arial"
+    ],
+    "sampledRadii": [
+      "99px",
+      "50%",
+      "10px",
+      "24px",
+      "999px",
+      "12px",
+      "14px",
+      "8px",
+      "18px",
+      "11px",
+      "16px",
+      "6px",
+      "20px",
+      "22px"
+    ],
+    "sampledColorsCount": 22
+  }
+}
