@@ -4479,10 +4479,13 @@
       </div>
       <div class="eng-box duel-box">
         <div>
-          <span class="eng-lbl" style="color:#3D312A;">⚔️ BEAT MY BLOCK SCORE</span>
-          <strong class="eng-val" id="engDuelTargetVal" style="font-size:0.74rem;">CHALLENGE CREW</strong>
+          <span class="eng-lbl" style="color:#3D312A;" id="engCareerTierLbl">🏆 CAREER TIER 1 / 250 · STOOP ROOKIE</span>
+          <strong class="eng-val" id="engDuelTargetVal" style="font-size:0.74rem;">1P SOLO · CHALLENGE CREW</strong>
         </div>
-        <button type="button" class="btn-duel-fire" onclick="window.__openCoworkerDuelModal()">📲 DUEL A FRIEND</button>
+        <div style="display:flex;gap:5px;align-items:center;">
+          <button type="button" class="btn-vip-taste" id="btnPassAndPlay" onclick="window.__togglePassAndPlay()" title="Toggle 2-Player Couch Pass & Play">👥 2P PASS & PLAY</button>
+          <button type="button" class="btn-duel-fire" onclick="window.__openCoworkerDuelModal()">📲 DUEL</button>
+        </div>
       </div>
     `;
     const anchor = canvasWrap || hudBar;
@@ -4506,7 +4509,50 @@
     lastStreak: 0,
     duelChallenger: null,
     duelTargetScore: 0,
-    duelBeatenAnnounced: false
+    duelBeatenAnnounced: false,
+    passAndPlay: false,
+    activePlayer: 1,
+    p1Score: 0,
+    p2Score: 0,
+    careerTier: typeof savedState.careerTier === 'number' ? savedState.careerTier : 1
+  };
+
+  window.__togglePassAndPlay = function() {
+    const st = window.__asphaltEng;
+    if (!st.passAndPlay) {
+      st.passAndPlay = true;
+      st.activePlayer = 1;
+      st.p1Score = typeof score !== 'undefined' ? score : 0;
+      st.p2Score = 0;
+    } else if (st.activePlayer === 1) {
+      st.p1Score = typeof score !== 'undefined' ? score : st.p1Score;
+      st.activePlayer = 2;
+      if (typeof score !== 'undefined') score = st.p2Score;
+      if (typeof updateHUD === 'function') updateHUD();
+    } else {
+      st.p2Score = typeof score !== 'undefined' ? score : st.p2Score;
+      st.passAndPlay = false;
+      st.activePlayer = 1;
+    }
+    const btn = document.getElementById('btnPassAndPlay');
+    const dt = document.getElementById('engDuelTargetVal');
+    if (st.passAndPlay) {
+      if (btn) {
+        btn.textContent = st.activePlayer === 1 ? '👥 P1 TURN (SWAP P2)' : '👥 P2 TURN (END 2P)';
+        btn.style.background = st.activePlayer === 1 ? '#1B7A43' : '#0F6E7A';
+        btn.style.color = '#FFFFFF';
+      }
+      if (dt) dt.textContent = `P1: ${st.p1Score.toLocaleString()} · P2: ${st.p2Score.toLocaleString()}`;
+      if (typeof flashMessage === 'function') {
+        flashMessage(st.activePlayer === 1 ? '👥 2P PASS & PLAY: PLAYER 1 UP!' : '👥 2P PASS & PLAY: PLAYER 2 UP!');
+      }
+    } else {
+      if (btn) { btn.textContent = '👥 2P PASS & PLAY'; btn.style.background = '#F4C430'; btn.style.color = '#1C1613'; }
+      const winMsg = st.p1Score > st.p2Score ? `P1 WINS (${st.p1Score} vs ${st.p2Score})!` : (st.p2Score > st.p1Score ? `P2 WINS (${st.p2Score} vs ${st.p1Score})!` : `TIE GAME (${st.p1Score})!`);
+      if (dt) dt.textContent = winMsg;
+      if (typeof flashMessage === 'function') flashMessage('🏆 2P MATCH COMPLETE: ' + winMsg);
+    }
+    if (typeof playChord === 'function') playChord();
   };
 
   function persistAsphaltState() {
@@ -4790,6 +4836,19 @@ ${duelUrl}`;
       if (bCount) bCount.textContent = `${st.bodegaHits} / ${st.bodegaGoal} HITS`;
       const bFill = document.getElementById('engBodegaFill');
       if (bFill) bFill.style.width = `${Math.max(10, (st.bodegaHits / st.bodegaGoal) * 100)}%`;
+
+      const computedTier = Math.min(250, Math.max(1, 1 + Math.floor((st.highScore || score || 0) / 150)));
+      st.careerTier = computedTier;
+      const rankTitles = ['STOOP ROOKIE', 'CURB REGULAR', 'CORNER CAPTAIN', 'SEWER SLUGGER', 'BOROUGH LEGEND', 'HALL OF FAME KING'];
+      const rankTitle = rankTitles[Math.min(rankTitles.length - 1, Math.floor((computedTier - 1) / 42))];
+      const cLbl = document.getElementById('engCareerTierLbl');
+      if (cLbl) cLbl.textContent = `🏆 CAREER TIER ${computedTier} / 250 · ${rankTitle}`;
+      if (st.passAndPlay) {
+        if (st.activePlayer === 1) st.p1Score = score;
+        else st.p2Score = score;
+        const dt = document.getElementById('engDuelTargetVal');
+        if (dt && !st.duelTargetScore) dt.textContent = `P1: ${st.p1Score.toLocaleString()} · P2: ${st.p2Score.toLocaleString()}`;
+      }
     }, 180);
   }
 
