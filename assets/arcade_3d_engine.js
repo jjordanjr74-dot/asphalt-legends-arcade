@@ -136,7 +136,7 @@
   const skylineTex1 = makeSkylineWindowTex('#3B2D54', '#FFD166', '#FF9F1C');
   const skylineTex2 = makeSkylineWindowTex('#2B3A67', '#00F5D4', '#FFE066');
 
-  // 3D Billboard Sign Texture Helper (Crisp Arcade Storefront & Landmark Signs)
+  // 3D Vintage Enamel Storefront & Landmark Sign Texture Helper
   function makeSignTexture(text, subtext, bgHex, borderHex, textHex) {
     const c = document.createElement('canvas');
     c.width = 512; c.height = 128;
@@ -146,16 +146,41 @@
     g.strokeStyle = borderHex;
     g.lineWidth = 10;
     g.strokeRect(6, 6, 500, 116);
+    g.strokeStyle = '#1C1613';
+    g.lineWidth = 3;
+    g.strokeRect(14, 14, 484, 100);
     g.fillStyle = textHex;
-    g.font = '900 44px "Bungee", "Luckiest Guy", "Impact", sans-serif';
+    g.font = '900 42px "Fraunces", Georgia, serif';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.fillText(text, 256, subtext ? 48 : 64);
     if (subtext) {
-      g.fillStyle = '#FFFFFF';
-      g.font = '800 24px "Plus Jakarta Sans", sans-serif';
+      g.fillStyle = '#FFFDF9';
+      g.font = '800 22px "Plus Jakarta Sans", sans-serif';
       g.fillText(subtext, 256, 94);
     }
+    const tex = new THREE.CanvasTexture(c);
+    tex.needsUpdate = true;
+    return tex;
+  }
+
+  function makeStoopBannerTex() {
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 96;
+    const g = c.getContext('2d');
+    g.fillStyle = '#1E4329';
+    g.fillRect(0, 0, 512, 96);
+    g.strokeStyle = '#F4C430';
+    g.lineWidth = 8;
+    g.strokeRect(4, 4, 504, 88);
+    g.fillStyle = '#FFFDF9';
+    g.font = '900 30px "Fraunces", Georgia, serif';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText('★ #228 BROWNSTONE STOOP ★', 256, 36);
+    g.fillStyle = '#FDE694';
+    g.font = '800 19px "Plus Jakarta Sans", sans-serif';
+    g.fillText('WHIP AT 45° STEP NOSING FOR 3-SEWER HOME RUN', 256, 70);
     const tex = new THREE.CanvasTexture(c);
     tex.needsUpdate = true;
     return tex;
@@ -253,9 +278,9 @@
   const manholeGroup = new THREE.Group();
   worldGroup.add(manholeGroup);
   const sewerSpecs = [
-    { x: 345, y: 388, col: 0x00BBF9, rim: 0xFFD166 },
-    { x: 495, y: 388, col: 0x9B5DE5, rim: 0x00F5D4 },
-    { x: 642, y: 388, col: 0xFF0055, rim: 0xFFD166 }
+    { x: 325, y: 388, col: 0x4A423D, rim: 0xC89D54 },
+    { x: 445, y: 388, col: 0x5C3A21, rim: 0xF4C430 },
+    { x: 565, y: 388, col: 0x8B261D, rim: 0xF4C430 }
   ];
   sewerSpecs.forEach(s => {
     const p3 = to3D(s.x, s.y);
@@ -281,17 +306,17 @@
     courtCtx.clearRect(0, 0, 720, 448);
     if (mode === 'skully' && typeof skullyBoxes !== 'undefined') {
       // Recessed 3D Chalk Court Apron baked onto the 3D street plane
-      courtCtx.fillStyle = 'rgba(16, 12, 28, 0.36)';
+      courtCtx.fillStyle = 'rgba(28, 22, 19, 0.38)';
       courtCtx.fillRect(38, 114, 720 - 76, 448 - 126);
       courtCtx.strokeStyle = '#FFFDF7';
       courtCtx.lineWidth = 5;
       courtCtx.strokeRect(42, 118, 720 - 84, 448 - 134);
-      courtCtx.strokeStyle = '#FFD166';
-      courtCtx.lineWidth = 2;
+      courtCtx.strokeStyle = '#F4C430';
+      courtCtx.lineWidth = 2.2;
       courtCtx.strokeRect(48, 124, 720 - 96, 448 - 146);
 
       // Diagonal chalk struts
-      courtCtx.strokeStyle = 'rgba(255, 253, 247, 0.78)';
+      courtCtx.strokeStyle = 'rgba(255, 253, 247, 0.82)';
       courtCtx.lineWidth = 3;
       courtCtx.beginPath();
       courtCtx.moveTo(42, 118); courtCtx.lineTo(720 - 42, 448 - 16);
@@ -300,7 +325,7 @@
 
       courtCtx.save();
       courtCtx.setLineDash([8, 6]);
-      courtCtx.strokeStyle = '#00F5D4';
+      courtCtx.strokeStyle = '#FDE694';
       courtCtx.lineWidth = 2.8;
       courtCtx.strokeRect(205, 202, 310, 148);
       courtCtx.restore();
@@ -310,35 +335,35 @@
         const isTarget = (b.num === tgtNum);
         const isSkull = (b.num === 13);
         courtCtx.fillStyle = isTarget
-          ? 'rgba(255, 209, 102, 0.55)'
-          : (isSkull ? 'rgba(255, 0, 85, 0.55)' : 'rgba(20, 14, 38, 0.72)');
-        courtCtx.strokeStyle = isTarget ? '#00F5D4' : (isSkull ? '#FFD166' : '#FFFDF7');
+          ? 'rgba(244, 196, 48, 0.62)'
+          : (isSkull ? 'rgba(217, 56, 30, 0.58)' : 'rgba(28, 22, 19, 0.78)');
+        courtCtx.strokeStyle = isTarget ? '#FFFDF9' : (isSkull ? '#F4C430' : '#FFFDF7');
         courtCtx.lineWidth = isTarget ? 4.5 : 3;
         courtCtx.fillRect(b.x - 24, b.y - 22, 48, 44);
         courtCtx.strokeRect(b.x - 24, b.y - 22, 48, 44);
 
         if (isTarget) {
           const pulse = 29 + Math.sin(t * 8) * 4;
-          courtCtx.strokeStyle = '#FF0055';
+          courtCtx.strokeStyle = '#D9381E';
           courtCtx.lineWidth = 3.5;
           courtCtx.strokeRect(b.x - pulse, b.y - pulse + 2, pulse * 2, (pulse - 2) * 2);
         }
 
-        courtCtx.fillStyle = isTarget ? '#140A24' : '#FFFFFF';
-        courtCtx.font = '900 16px "Bungee", "JetBrains Mono", sans-serif';
+        courtCtx.fillStyle = isTarget ? '#1C1613' : '#FFFDF9';
+        courtCtx.font = '800 16px "JetBrains Mono", monospace';
         courtCtx.textAlign = 'center';
         courtCtx.textBaseline = 'middle';
         courtCtx.fillText(isSkull ? '☠13' : String(b.num), b.x, b.y + 1);
       });
     } else if (mode === 'foursquare') {
       const midX = 360, midY = 276;
-      courtCtx.fillStyle = 'rgba(0, 187, 249, 0.34)';
+      courtCtx.fillStyle = 'rgba(27, 138, 90, 0.34)';
       courtCtx.fillRect(68, 122, midX - 68, midY - 122);
-      courtCtx.fillStyle = 'rgba(255, 209, 102, 0.42)';
+      courtCtx.fillStyle = 'rgba(244, 196, 48, 0.42)';
       courtCtx.fillRect(midX, 122, midX - 68, midY - 122);
-      courtCtx.fillStyle = 'rgba(255, 0, 85, 0.36)';
+      courtCtx.fillStyle = 'rgba(217, 56, 30, 0.36)';
       courtCtx.fillRect(68, midY, midX - 68, 430 - midY);
-      courtCtx.fillStyle = 'rgba(0, 245, 212, 0.34)';
+      courtCtx.fillStyle = 'rgba(43, 108, 176, 0.34)';
       courtCtx.fillRect(midX, midY, midX - 68, 430 - midY);
 
       courtCtx.strokeStyle = '#FFFDF7';
@@ -355,51 +380,75 @@
       courtCtx.lineTo(midX, midY + 26);
       courtCtx.lineTo(midX - 26, midY);
       courtCtx.closePath();
-      courtCtx.fillStyle = '#FFD166';
+      courtCtx.fillStyle = '#F4C430';
       courtCtx.fill();
-      courtCtx.strokeStyle = '#140A24';
+      courtCtx.strokeStyle = '#1C1613';
       courtCtx.lineWidth = 3;
       courtCtx.stroke();
 
-      courtCtx.font = '900 15px "Bungee", sans-serif';
-      courtCtx.fillStyle = '#FFFFFF';
+      courtCtx.font = '800 15px "Fraunces", Georgia, serif';
+      courtCtx.fillStyle = '#FFFDF9';
       courtCtx.textAlign = 'center';
       courtCtx.fillText('ACE #2 (CREW)', 214, 150);
       courtCtx.fillText('👑 KING #1', 506, 150);
       courtCtx.fillText('★ YOU (PLAYER)', 214, 412);
       courtCtx.fillText('QUEEN #3 (CREW)', 506, 412);
     } else if (mode === 'stoopball') {
-      // Chalk distance markers on the 3D street next to the 3D Cast-Iron Manholes
+      // Sidewalk Pitcher's Chalk Box directly in front of Brownstone #228 Home Stoop
+      courtCtx.save();
+      courtCtx.fillStyle = 'rgba(28, 22, 19, 0.92)';
+      courtCtx.fillRect(154, 264, 148, 54);
+      courtCtx.strokeStyle = '#F4C430';
+      courtCtx.lineWidth = 3;
+      courtCtx.strokeRect(154, 264, 148, 54);
+      courtCtx.fillStyle = '#FDE694';
+      courtCtx.font = '800 11.5px "Plus Jakarta Sans", sans-serif';
+      courtCtx.textAlign = 'center';
+      courtCtx.fillText('PITCHER CHALK BOX', 228, 282);
+      courtCtx.fillStyle = '#FFFDF9';
+      courtCtx.font = '800 10px "Plus Jakarta Sans", sans-serif';
+      courtCtx.fillText('TAP TO WHIP AT STOOP ▲', 228, 306);
+      courtCtx.restore();
+
+      // High-contrast 3D street-baked distance rings & vintage enamel callout plaques for the 3 Sewers
       const labels = [
-        { x: 345, t1: '1 SEWER • SINGLE', t2: '100 PTS', col: '#00F5D4' },
-        { x: 495, t1: '2 SEWERS • DOUBLE', t2: '250 PTS', col: '#FFD166' },
-        { x: 642, t1: '3 SEWERS • HOME RUN!', t2: '500 PTS', col: '#FF0055' }
+        { x: 325, t1: '1 SEWER • SINGLE', t2: '+100 PTS', col: '#FDE694' },
+        { x: 445, t1: '2 SEWERS • DOUBLE', t2: '+250 PTS', col: '#F4C430' },
+        { x: 565, t1: '3 SEWERS • HOMER', t2: '+500 PTS', col: '#FF9F1C' }
       ];
       labels.forEach(l => {
-        courtCtx.fillStyle = 'rgba(20, 10, 36, 0.85)';
-        courtCtx.fillRect(l.x - 68, 322, 136, 26);
+        courtCtx.beginPath();
+        courtCtx.arc(l.x, 388, 36, 0, Math.PI * 2);
+        courtCtx.strokeStyle = l.col;
+        courtCtx.lineWidth = 3.5;
+        courtCtx.setLineDash([8, 6]);
+        courtCtx.stroke();
+        courtCtx.setLineDash([]);
+
+        courtCtx.fillStyle = 'rgba(28, 22, 19, 0.96)';
+        courtCtx.fillRect(l.x - 56, 316, 112, 36);
         courtCtx.strokeStyle = l.col;
         courtCtx.lineWidth = 2.5;
-        courtCtx.strokeRect(l.x - 68, 322, 136, 26);
-        courtCtx.fillStyle = '#FFFFFF';
-        courtCtx.font = '900 10.5px "Bungee", sans-serif';
+        courtCtx.strokeRect(l.x - 56, 316, 112, 36);
+        courtCtx.fillStyle = '#FFFDF9';
+        courtCtx.font = '800 10.5px "Plus Jakarta Sans", sans-serif';
         courtCtx.textAlign = 'center';
-        courtCtx.fillText(l.t1, l.x, 339);
-        courtCtx.fillStyle = '#FFD166';
-        courtCtx.font = '900 12px "Bungee", sans-serif';
-        courtCtx.fillText(l.t2, l.x, 434);
+        courtCtx.fillText(l.t1, l.x, 330);
+        courtCtx.fillStyle = l.col;
+        courtCtx.font = '800 12px "JetBrains Mono", monospace';
+        courtCtx.fillText(l.t2, l.x, 346);
       });
     } else if (mode === 'marbles' && typeof MARBLE_RING !== 'undefined') {
       const rg = courtCtx.createRadialGradient(MARBLE_RING.cx, MARBLE_RING.cy, 10, MARBLE_RING.cx, MARBLE_RING.cy, MARBLE_RING.r);
-      rg.addColorStop(0, 'rgba(58, 12, 163, 0.48)');
-      rg.addColorStop(0.75, 'rgba(20, 10, 36, 0.65)');
-      rg.addColorStop(1, 'rgba(0, 245, 212, 0.35)');
+      rg.addColorStop(0, 'rgba(62, 44, 32, 0.48)');
+      rg.addColorStop(0.75, 'rgba(28, 22, 19, 0.65)');
+      rg.addColorStop(1, 'rgba(244, 196, 48, 0.35)');
       courtCtx.beginPath();
       courtCtx.arc(MARBLE_RING.cx, MARBLE_RING.cy, MARBLE_RING.r, 0, Math.PI * 2);
       courtCtx.fillStyle = rg;
       courtCtx.fill();
 
-      courtCtx.strokeStyle = 'rgba(255, 209, 102, 0.45)';
+      courtCtx.strokeStyle = 'rgba(244, 196, 48, 0.45)';
       courtCtx.lineWidth = 3;
       courtCtx.beginPath();
       courtCtx.moveTo(MARBLE_RING.cx - 52, MARBLE_RING.cy);
@@ -410,26 +459,26 @@
 
       courtCtx.save();
       courtCtx.setLineDash([14, 6]);
-      courtCtx.strokeStyle = '#00F5D4';
+      courtCtx.strokeStyle = '#FDE694';
       courtCtx.lineWidth = 5;
       courtCtx.beginPath();
       courtCtx.arc(MARBLE_RING.cx, MARBLE_RING.cy, MARBLE_RING.r, 0, Math.PI * 2);
       courtCtx.stroke();
       courtCtx.restore();
 
-      courtCtx.strokeStyle = '#FFD166';
+      courtCtx.strokeStyle = '#F4C430';
       courtCtx.lineWidth = 4;
       courtCtx.beginPath();
       courtCtx.moveTo(240, 422);
       courtCtx.lineTo(480, 422);
       courtCtx.stroke();
     } else if (mode === 'jacks') {
-      courtCtx.fillStyle = 'rgba(58, 12, 163, 0.38)';
+      courtCtx.fillStyle = 'rgba(92, 58, 33, 0.42)';
       courtCtx.fillRect(110, 128, 500, 298);
-      courtCtx.strokeStyle = '#00F5D4';
+      courtCtx.strokeStyle = '#FDE694';
       courtCtx.lineWidth = 4.5;
       courtCtx.strokeRect(110, 128, 500, 298);
-      courtCtx.strokeStyle = '#FFD166';
+      courtCtx.strokeStyle = '#F4C430';
       courtCtx.lineWidth = 2;
       courtCtx.strokeRect(116, 134, 488, 286);
     }
@@ -528,6 +577,15 @@
   worldGroup.add(createStreetLamp(75, 416));
   worldGroup.add(createStreetLamp(360, 416));
   worldGroup.add(createStreetLamp(645, 416));
+
+  // Vintage 1970s/80s Green Enamel Intersecting Street Blades on Corner Lamp Post
+  const streetBladeTex = makeSignTexture('FULTON ST', 'ONE WAY  ➔', '#1E4329', '#FFFDF9', '#FFFDF9');
+  const streetBlade = new THREE.Mesh(
+    new THREE.BoxGeometry(46, 3, 12),
+    new THREE.MeshStandardMaterial({ map: streetBladeTex, roughness: 0.35 })
+  );
+  streetBlade.position.set(75, 414, 72);
+  worldGroup.add(streetBlade);
 
   // 3D Johnny-Pump Fire Hydrant + Animated Water Spray Geyser on the Sidewalk Curb
   const hydrantGroup = new THREE.Group();
@@ -931,86 +989,258 @@
   activeHoodKey = 'brooklyn';
 
   // =========================================================================
-  // 3. 3D MODE SPECIFIC ARCHITECTURAL PROPS (STOOP STEPS, FOUR SQUARE PADS)
+  // 3. 3D MODE SPECIFIC ARCHITECTURAL PROPS (HOME STOOP ATTACHED ON SIDEWALK)
   // =========================================================================
   const stoopStepsGroup = new THREE.Group();
   worldGroup.add(stoopStepsGroup);
-  const stoopStepDefs = [
-    { x: 88, y: 168, w: 36, h: 195 },
-    { x: 124, y: 210, w: 36, h: 155 },
-    { x: 160, y: 252, w: 36, h: 115 },
-    { x: 196, y: 294, w: 36, h: 75 }
-  ];
-  stoopStepDefs.forEach((st, idx) => {
-    const p3 = to3D(st.x + st.w / 2, st.y + st.h / 2);
-    const zHeight = (4 - idx) * 20;
+  // Attached directly to the front facade of Brownstone #228 (x=228, front wall y3d=464)
+  // and stepping forward onto the raised bluestone sidewalk (y3d=420..464, z=14+).
+  const homeStoopX = 228;
+  const frontWallY = 464;
+  // Grand Brownstone Front Doorway Frame & Archway attached to the home wall
+  const doorArch = new THREE.Mesh(
+    new THREE.BoxGeometry(44, 8, 52),
+    new THREE.MeshStandardMaterial({ color: 0xE6CCB2, roughness: 0.42 })
+  );
+  doorArch.position.set(homeStoopX, frontWallY - 1, 56);
+  stoopStepsGroup.add(doorArch);
+
+  const oakDoor = new THREE.Mesh(
+    new THREE.BoxGeometry(30, 6, 42),
+    new THREE.MeshStandardMaterial({ color: 0x5C2C16, roughness: 0.35 })
+  );
+  oakDoor.position.set(homeStoopX, frontWallY - 3, 52);
+  stoopStepsGroup.add(oakDoor);
+
+  // Illuminated "#228 HOME STOOP TARGET" plaque above the doorway
+  const stoopSignMesh = new THREE.Mesh(
+    new THREE.BoxGeometry(118, 4, 22),
+    new THREE.MeshStandardMaterial({ map: makeStoopBannerTex(), emissive: 0x221100, emissiveIntensity: 0.35, roughness: 0.25 })
+  );
+  stoopSignMesh.position.set(homeStoopX, frontWallY - 4, 92);
+  stoopStepsGroup.add(stoopSignMesh);
+
+  // 4 Grand Brownstone Stoop Steps descending from the front door onto the sidewalk
+  const stoopTargetDots = [];
+  for (let idx = 0; idx < 4; idx++) {
+    const stepY = frontWallY - 7 - idx * 9.5; // 457, 447.5, 438, 428.5 (all on the sidewalk!)
+    const zTop = 44 - idx * 7.5;             // 44, 36.5, 29, 21.5 above sidewalk
+    const stepH = Math.max(8, zTop - 12);
+    const stepW = 68 + idx * 4;
     const stepMesh = new THREE.Mesh(
-      new THREE.BoxGeometry(st.w, st.h, zHeight),
-      new THREE.MeshStandardMaterial({ color: idx % 2 === 0 ? 0xD95338 : 0xB84028, roughness: 0.48 })
+      new THREE.BoxGeometry(stepW, 9.5, stepH),
+      new THREE.MeshStandardMaterial({ color: idx % 2 === 0 ? 0xD95338 : 0xB84028, roughness: 0.45 })
     );
-    stepMesh.position.set(p3.x, p3.y, zHeight / 2);
+    stepMesh.position.set(homeStoopX, stepY, 12 + stepH / 2);
     stepMesh.castShadow = true;
     stepMesh.receiveShadow = true;
     stoopStepsGroup.add(stepMesh);
 
+    // Sandstone 45-degree bullnose lip on each step riser
     const bullnose = new THREE.Mesh(
-      new THREE.BoxGeometry(st.w + 4, st.h + 4, 4),
-      new THREE.MeshStandardMaterial({ color: 0xFFE6A7, roughness: 0.35 })
+      new THREE.BoxGeometry(stepW + 4, 10.5, 3.2),
+      new THREE.MeshStandardMaterial({ color: 0xFFE6A7, roughness: 0.3 })
     );
-    bullnose.position.set(p3.x, p3.y, zHeight + 2);
+    bullnose.position.set(homeStoopX, stepY - 0.5, zTop + 1.2);
     stoopStepsGroup.add(bullnose);
+
+    // Glowing Gold 45-degree corner sweet-spot target beacon on the step edge
+    const beacon = new THREE.Mesh(
+      new THREE.SphereGeometry(4.2, 16, 16),
+      new THREE.MeshStandardMaterial({ color: 0xFFD166, emissive: 0xFF9F1C, emissiveIntensity: 0.9, metalness: 0.4, roughness: 0.15 })
+    );
+    beacon.position.set(homeStoopX - 18 + idx * 10, stepY - 4.8, zTop + 2.5);
+    stoopStepsGroup.add(beacon);
+    stoopTargetDots.push(beacon);
+  }
+
+  // Wrought-iron brownstone stoop cheek walls & handrails anchored to the sidewalk
+  const ironMat = new THREE.MeshStandardMaterial({ color: 0x1D1E2C, metalness: 0.78, roughness: 0.25 });
+  [-36, 36].forEach(dx => {
+    const balustrade = new THREE.Mesh(
+      new THREE.BoxGeometry(4.5, 42, 26),
+      new THREE.MeshStandardMaterial({ color: 0xC86D51, roughness: 0.55 })
+    );
+    balustrade.position.set(homeStoopX + dx, frontWallY - 21, 25);
+    stoopStepsGroup.add(balustrade);
+
+    const railBar = new THREE.Mesh(new THREE.BoxGeometry(3, 44, 3.5), ironMat);
+    railBar.position.set(homeStoopX + dx, frontWallY - 21, 41);
+    railBar.rotation.x = 0.42;
+    stoopStepsGroup.add(railBar);
+
+    const newelPost = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.8, 28, 12), ironMat);
+    newelPost.rotation.x = Math.PI / 2;
+    newelPost.position.set(homeStoopX + dx, frontWallY - 41, 26);
+    stoopStepsGroup.add(newelPost);
   });
 
   // =========================================================================
-  // 4. REAL 3D DYNAMIC ACTORS: CRUISER CARS, CAPS, MARBLES, SPALDEEN, JACKS
+  // 4. REAL 3D DYNAMIC ACTORS: ERA-AUTHENTIC 1978 CHECKER CAB & BROUGHAM CRUISER
   // =========================================================================
-  function create3DCruiser(bodyHex, roofHex) {
-    const car = new THREE.Group();
-    const chassis = new THREE.Mesh(
-      new THREE.BoxGeometry(122, 34, 15),
-      new THREE.MeshStandardMaterial({ color: bodyHex, metalness: 0.68, roughness: 0.2 })
-    );
-    chassis.position.set(60, 0, 12);
-    chassis.castShadow = true;
-    car.add(chassis);
+  function makeCheckerBeltTex() {
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 32;
+    const g = c.getContext('2d');
+    for (let r = 0; r < 2; r++) {
+      for (let col = 0; col < 16; col++) {
+        g.fillStyle = (r + col) % 2 === 0 ? '#1C1613' : '#FFFDF9';
+        g.fillRect(col * 16, r * 16, 16, 16);
+      }
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.needsUpdate = true;
+    return tex;
+  }
+  const checkerBeltTex = makeCheckerBeltTex();
 
-    const cabin = new THREE.Mesh(
-      new THREE.BoxGeometry(60, 30, 13),
-      new THREE.MeshStandardMaterial({ color: roofHex, roughness: 0.35, metalness: 0.3 })
-    );
-    cabin.position.set(62, 0, 25);
+  function create3DCruiser(bodyHex, roofHex, isTaxi) {
+    const car = new THREE.Group();
+    const paintMat = new THREE.MeshPhysicalMaterial({
+      color: bodyHex,
+      metalness: 0.48,
+      roughness: 0.2,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.12
+    });
+    const roofMat = new THREE.MeshStandardMaterial({ color: roofHex, roughness: 0.32, metalness: 0.2 });
+    const chromeMat = new THREE.MeshStandardMaterial({ color: 0xF8F9FA, metalness: 0.96, roughness: 0.08 });
+    const glassMat = new THREE.MeshPhysicalMaterial({
+      color: 0x1D3557,
+      emissive: 0x3D5A80,
+      emissiveIntensity: 0.18,
+      metalness: 0.18,
+      roughness: 0.08,
+      transmission: 0.35,
+      transparent: true,
+      opacity: 0.88
+    });
+
+    // Lower sculpted 1978 Checker Marathon / Brougham body
+    const lowerBody = new THREE.Mesh(new THREE.BoxGeometry(118, 36, 12.5), paintMat);
+    lowerBody.position.set(58, 0, 11.2);
+    lowerBody.castShadow = true;
+    lowerBody.receiveShadow = true;
+    car.add(lowerBody);
+
+    // Sculpted upper hood & rear decklid bevel with classic center hood crease
+    const hoodDeck = new THREE.Mesh(new THREE.BoxGeometry(114, 33.5, 4.2), paintMat);
+    hoodDeck.position.set(58, 0, 18.2);
+    hoodDeck.castShadow = true;
+    car.add(hoodDeck);
+
+    const hoodCrease = new THREE.Mesh(new THREE.BoxGeometry(34, 2.2, 1.4), chromeMat);
+    hoodCrease.position.set(98, 0, 20.4);
+    car.add(hoodCrease);
+
+    // Era-authentic side beltline: Black/White Checker Stripe for NYC Cab, or Woodgrain/Chrome Brougham Trim
+    [-18.4, 18.4].forEach(sy => {
+      if (isTaxi) {
+        const checkerStrip = new THREE.Mesh(
+          new THREE.BoxGeometry(112, 1.1, 3.6),
+          new THREE.MeshBasicMaterial({ map: checkerBeltTex })
+        );
+        checkerStrip.position.set(58, sy, 15.2);
+        car.add(checkerStrip);
+      } else {
+        const woodPanel = new THREE.Mesh(
+          new THREE.BoxGeometry(108, 1.0, 4.2),
+          new THREE.MeshStandardMaterial({ color: 0x7F4F24, roughness: 0.45 })
+        );
+        woodPanel.position.set(58, sy, 14.2);
+        car.add(woodPanel);
+      }
+      const trim = new THREE.Mesh(new THREE.BoxGeometry(112, 1.3, 1.8), chromeMat);
+      trim.position.set(58, sy, 11.8);
+      car.add(trim);
+    });
+
+    // Classic Greenhouse Cabin + Chrome A/B/C Pillars + Sloped Windshield & Rear Glass
+    const cabin = new THREE.Mesh(new THREE.BoxGeometry(56, 30.5, 12.5), roofMat);
+    cabin.position.set(56, 0, 25.5);
     cabin.castShadow = true;
     car.add(cabin);
 
-    const glass = new THREE.Mesh(
-      new THREE.BoxGeometry(62, 31, 9),
-      new THREE.MeshStandardMaterial({ color: 0xFFD166, emissive: 0xFF9F1C, emissiveIntensity: 0.55, metalness: 0.9, roughness: 0.1 })
-    );
-    glass.position.set(62, 0, 24);
-    car.add(glass);
+    const windshield = new THREE.Mesh(new THREE.BoxGeometry(16, 28.5, 11.2), glassMat);
+    windshield.position.set(85, 0, 24);
+    windshield.rotation.y = 0.38;
+    car.add(windshield);
 
-    const chromeMat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, metalness: 0.95, roughness: 0.08 });
-    const fBumper = new THREE.Mesh(new THREE.BoxGeometry(6, 36, 6), chromeMat);
-    fBumper.position.set(122, 0, 9);
-    const rBumper = new THREE.Mesh(new THREE.BoxGeometry(6, 36, 6), chromeMat);
-    rBumper.position.set(-2, 0, 9);
-    car.add(fBumper, rBumper);
+    const rearGlass = new THREE.Mesh(new THREE.BoxGeometry(14, 28.5, 11.2), glassMat);
+    rearGlass.position.set(27, 0, 24);
+    rearGlass.rotation.y = -0.35;
+    car.add(rearGlass);
 
-    const tireGeo = new THREE.CylinderGeometry(10, 10, 8, 18);
-    const tireMat = new THREE.MeshStandardMaterial({ color: 0x141218, roughness: 0.7 });
-    const rimGeo = new THREE.CylinderGeometry(5.5, 5.5, 8.6, 14);
-    [[26, -16], [96, -16], [26, 16], [96, 16]].forEach(([wx, wy]) => {
+    const sideWindows = new THREE.Mesh(new THREE.BoxGeometry(49, 31.6, 8.8), glassMat);
+    sideWindows.position.set(56, 0, 24.6);
+    car.add(sideWindows);
+
+    // Chrome Side Mirrors
+    [-19.5, 19.5].forEach(my => {
+      const mirror = new THREE.Mesh(new THREE.BoxGeometry(3.5, 4.2, 2.8), chromeMat);
+      mirror.position.set(78, my, 20.5);
+      car.add(mirror);
+    });
+
+    // Iconic NYC Medallion Taxi Roof Light Box (for yellow Checker cab)
+    if (isTaxi) {
+      const domeBase = new THREE.Mesh(new THREE.BoxGeometry(20, 14, 1.8), chromeMat);
+      domeBase.position.set(60, 0, 32.2);
+      const dome = new THREE.Mesh(
+        new THREE.BoxGeometry(17, 11.5, 5.5),
+        new THREE.MeshStandardMaterial({ color: 0xFFF3B0, emissive: 0xFFB703, emissiveIntensity: 1.0 })
+      );
+      dome.position.set(60, 0, 35.2);
+      car.add(domeBase, dome);
+    }
+
+    // Chrome Front Vertical-Slat Grille + Heavy 1970s Bumpers + Empire Gold License Plates
+    const grille = new THREE.Mesh(new THREE.BoxGeometry(3.2, 25, 8.4), chromeMat);
+    grille.position.set(117.2, 0, 12.2);
+    const fBumper = new THREE.Mesh(new THREE.BoxGeometry(6.5, 39, 5.8), chromeMat);
+    fBumper.position.set(119, 0, 8.6);
+    const rBumper = new THREE.Mesh(new THREE.BoxGeometry(6.5, 39, 5.8), chromeMat);
+    rBumper.position.set(-3, 0, 8.6);
+    car.add(grille, fBumper, rBumper);
+
+    const plateMat = new THREE.MeshStandardMaterial({ color: 0xF4C430, roughness: 0.35 });
+    const fPlate = new THREE.Mesh(new THREE.BoxGeometry(1.2, 9, 4.2), plateMat);
+    fPlate.position.set(122.2, 0, 8.2);
+    const rPlate = new THREE.Mesh(new THREE.BoxGeometry(1.2, 9, 4.2), plateMat);
+    rPlate.position.set(-6.2, 0, 8.2);
+    car.add(fPlate, rPlate);
+
+    // Dual Quad-Bezel Halogen Headlights & Ruby Taillights
+    const headMat = new THREE.MeshStandardMaterial({ color: 0xFFFDF7, emissive: 0xFFE066, emissiveIntensity: 1.4 });
+    const tailMat = new THREE.MeshStandardMaterial({ color: 0xD9381E, emissive: 0xE63946, emissiveIntensity: 1.15 });
+    [-12.2, 12.2].forEach(ly => {
+      const hl = new THREE.Mesh(new THREE.BoxGeometry(2.8, 7.2, 4.4), headMat);
+      hl.position.set(117.8, ly, 13.8);
+      const tl = new THREE.Mesh(new THREE.BoxGeometry(2.8, 8.0, 4.4), tailMat);
+      tl.position.set(-1.2, ly, 13.8);
+      car.add(hl, tl);
+    });
+
+    // Properly oriented Cylindrical Wheels with Chrome Hubcaps & Classic Whitewalls
+    const tireGeo = new THREE.CylinderGeometry(10.8, 10.8, 7.8, 24);
+    const tireMat = new THREE.MeshStandardMaterial({ color: 0x141218, roughness: 0.72 });
+    const whitewallGeo = new THREE.CylinderGeometry(8.2, 8.2, 8.1, 20);
+    const whitewallMat = new THREE.MeshStandardMaterial({ color: 0xF8F9FA, roughness: 0.38 });
+    const rimGeo = new THREE.CylinderGeometry(5.5, 5.5, 8.5, 16);
+    [[24, -18.6], [92, -18.6], [24, 18.6], [92, 18.6]].forEach(([wx, wy]) => {
+      const wheelGroup = new THREE.Group();
       const wheel = new THREE.Mesh(tireGeo, tireMat);
-      wheel.position.set(wx, wy, 10);
+      const ww = new THREE.Mesh(whitewallGeo, whitewallMat);
       const rim = new THREE.Mesh(rimGeo, chromeMat);
-      rim.position.set(wx, wy, 10);
-      car.add(wheel, rim);
+      wheelGroup.add(wheel, ww, rim);
+      wheelGroup.position.set(wx, wy, 10.8);
+      car.add(wheelGroup);
     });
     return car;
   }
 
-  const cruiserA = create3DCruiser(0xE63946, 0xFFFDF8);
-  const cruiserB = create3DCruiser(0x00B4D8, 0xFFD166);
+  const cruiserA = create3DCruiser(0xFFB703, 0x1C1613, true);  // Classic 80s NYC Yellow Medallion Cab
+  const cruiserB = create3DCruiser(0xE63946, 0xFFFDF8, false); // Cherry Red Two-Tone Brougham Cruiser
   scene.add(cruiserA, cruiserB);
 
   const capMeshes = new Map();
@@ -1180,15 +1410,25 @@
       }
     });
 
-    const c1x = ((Date.now() * 0.042) % 960) - 160;
-    const c2x = 840 - ((Date.now() * 0.031) % 980);
-    cruiserA.position.set(c1x, H - 92, 2);
-    cruiserB.position.set(c2x, H - 102, 2);
+    // Separate eastbound (south side of yellow line) and westbound (north side of yellow line) lanes so cars NEVER collide!
+    const c1x = ((Date.now() * 0.042) % 1080) - 220;
+    const c2x = 920 - ((Date.now() * 0.033) % 1080);
+    cruiserA.position.set(c1x, 360, 0);
+    cruiserB.position.set(c2x, 405, 0);
     cruiserB.rotation.z = Math.PI;
 
     const mode = (typeof currentMode !== 'undefined') ? currentMode : 'skully';
     stoopStepsGroup.visible = (mode === 'stoopball');
     manholeGroup.visible = (mode === 'stoopball');
+    if (mode === 'stoopball' && typeof stoopTargetDots !== 'undefined') {
+      const activeIdx = (typeof stoopMeter !== 'undefined')
+        ? (stoopMeter > 0.72 ? 0 : (stoopMeter > 0.52 ? 1 : (stoopMeter > 0.30 ? 2 : 3)))
+        : 1;
+      stoopTargetDots.forEach((dot, idx) => {
+        const s = idx === activeIdx ? (1.35 + Math.sin(t * 12) * 0.25) : 0.85;
+        dot.scale.setScalar(s);
+      });
+    }
     update3DCourtTexture(mode, t);
 
     capMeshes.forEach(m => { m.visible = false; });
@@ -1256,8 +1496,10 @@
     } else if (mode === 'stoopball' && typeof stoopBall !== 'undefined') {
       spaldeenMesh.visible = true;
       const p3 = to3D(stoopBall.x, stoopBall.y);
-      const arcZ = stoopBall.inFlight ? 34 + Math.max(0, (360 - stoopBall.y) * 0.45) : 22;
-      spaldeenMesh.position.set(p3.x, p3.y, Math.max(15, arcZ));
+      const zPos = (typeof stoopBall.z === 'number')
+        ? stoopBall.z
+        : (stoopBall.inFlight ? 34 + Math.max(0, (360 - stoopBall.y) * 0.45) : 22);
+      spaldeenMesh.position.set(p3.x, p3.y, Math.max(15, zPos));
     } else if (mode === 'jacks' && typeof jacksList !== 'undefined') {
       jacksList.forEach((j, idx) => {
         if (idx >= jackMeshes.length) return;
