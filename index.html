@@ -1622,6 +1622,8 @@
           <div class="hud-stat"><span>Target</span> <strong id="hudTarget">Box #1</strong></div>
           <div class="hud-stat"><span>Score</span> <strong id="hudScore">0</strong></div>
           <div class="hud-stat"><span>Streak</span> <strong id="hudStreak">0🔥</strong></div>
+          <div class="hud-stat" id="hudWalletStat" style="grid-column:span 2;" title="Local wallet — saved on this device only"><span>Wallet</span> <strong id="hudWallet">🪙 0 · 💎 0</strong></div>
+          <div class="hud-stat" id="hudDailyStat" style="grid-column:span 2;" title="Daily street streak (UTC day)"><span>Daily</span> <strong id="hudDaily">0d</strong></div>
         </div>
 
         <div class="canvas-wrap">
@@ -2389,6 +2391,8 @@
       document.getElementById('hudScore').textContent = score.toLocaleString();
       document.getElementById('hudStreak').textContent = streak + '🔥';
       if (targetText) document.getElementById('hudTarget').textContent = targetText;
+      // LiveOps economy tap: snapshot the run's score for the wallet payout.
+      if (window.AsphaltSystems) window.AsphaltSystems.noteScore(currentMode, score, streak);
     }
 
     function selectSkin(id, fill, stroke, btn) {
@@ -3244,6 +3248,8 @@
 
     function switchMode(mode) {
       if (!['skully', 'foursquare', 'stoopball', 'marbles', 'jacks'].includes(mode)) mode = 'skully';
+      // Bank the run that is ending (wallet payout + per-mode history) before the reset.
+      if (window.AsphaltSystems) window.AsphaltSystems.endRun(currentMode, score, streak);
       currentMode = mode;
       const sc = document.getElementById('skullyControls');
       if (sc) sc.hidden = (mode !== 'skully');
@@ -4871,5 +4877,7 @@ ${duelUrl}`;
 })();
 </script>
 <!-- === ASPHALT ENGAGEMENT & VIRAL DUEL ENGINE END === -->
+<!-- Zero-cost LiveOps / wallet / daily streak / local-only telemetry (localStorage 'asphalt.v1') -->
+<script src="./assets/systems.js"></script>
 </body>
 </html>
