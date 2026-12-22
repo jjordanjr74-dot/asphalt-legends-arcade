@@ -1,0 +1,517 @@
+{
+  "generated_at": "2026-12-22T04:03:08-0700",
+  "engine": "piper",
+  "voices": [
+    {
+      "speaker": "ash",
+      "model": "en_US-ryan-high",
+      "role": "block announcer"
+    },
+    {
+      "speaker": "hype",
+      "model": "en_US-amy-medium",
+      "role": "hype woman"
+    },
+    {
+      "speaker": "oldhead",
+      "model": "en_US-joe-medium",
+      "role": "old-head narrator"
+    },
+    {
+      "speaker": "kid",
+      "model": "en_US-amy-medium+pitch1.15",
+      "role": "rival kid"
+    }
+  ],
+  "count": 49,
+  "welcome": {
+    "file": "welcome.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "Yo. Welcome to the block. Chalk's already down, so step up and show us something.",
+    "duration_s": 4.772,
+    "lufs": -16.0,
+    "true_peak_dbtp": -2.1,
+    "sha256": "39aa95069f90368408ffba6875050eed883ac78bc18212af3bf23539a9ae3e65"
+  },
+  "intro_block": {
+    "file": "intro_block.mp3",
+    "speaker": "oldhead",
+    "voice_model": "en_US-joe-medium",
+    "text": "Before anybody carried a phone, this street was the stadium. Mother yelling out a window, chalk on the concrete. That was it. That was the whole league.",
+    "duration_s": 10.74,
+    "lufs": -16.0,
+    "true_peak_dbtp": -1.7,
+    "sha256": "d74909aedea4afffd6f47c7d423315db8a871c0f3c3c288cf2ef65e4dc823076"
+  },
+  "mode_skully": {
+    "file": "mode_skully.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "Skully. Thirteen boxes, one wax cap. Flick it clean box to box and don't leave it short.",
+    "duration_s": 5.664,
+    "lufs": -16.1,
+    "true_peak_dbtp": -2.1,
+    "sha256": "866dafd3bf6cd5bb09015abafcc80dd0615d4071bae397867e90149ba4d67438"
+  },
+  "skully_mode": {
+    "file": "skully_mode.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "This is skully, from before anybody could afford a real game. Penny in the cap so it flies straight. One through thirteen.",
+    "duration_s": 6.715,
+    "lufs": -16.1,
+    "true_peak_dbtp": -2.1,
+    "sha256": "92c78b68e1db3680d0fef3db4145c34b44b7840b90400984021a79756ba5697c"
+  },
+  "mode_foursquare": {
+    "file": "mode_foursquare.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "Four square, hot concrete, and the king's in the top box. He ain't giving it up for free.",
+    "duration_s": 5.41,
+    "lufs": -16.1,
+    "true_peak_dbtp": -2.1,
+    "sha256": "683a2fb6f645fbc73f6d8f5ea3d179192ef41aaa68c7bceb112c4d20bc7a7e24"
+  },
+  "foursquare_mode": {
+    "file": "foursquare_mode.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "King's got the top square and he's been there all summer. Bounce it in his box and send him to the back.",
+    "duration_s": 5.189,
+    "lufs": -15.9,
+    "true_peak_dbtp": -1.6,
+    "sha256": "10811d35c302aa0df921df0f4f3044b7bd67723533443a59a9d7ec04e337c80b"
+  },
+  "mode_stoopball": {
+    "file": "mode_stoopball.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "Stoop ball. Pink Spaldeen, brownstone steps, and you better know how to play the point.",
+    "duration_s": 5.236,
+    "lufs": -15.9,
+    "true_peak_dbtp": -1.9,
+    "sha256": "cbffafc6548b61cfbf9ccfa0ee99bc09da47d7164db1fa7d276fb9546c6145a4"
+  },
+  "stoopball_mode": {
+    "file": "stoopball_mode.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "Off the stoop and out past the hydrant. Hit the corner point and that ball's a triple.",
+    "duration_s": 4.527,
+    "lufs": -15.9,
+    "true_peak_dbtp": -2.0,
+    "sha256": "a93190ff9ad38260832431b53dab6fa6d7aca56b28ff2ae8f63dd1a154e8064d"
+  },
+  "mode_marbles": {
+    "file": "mode_marbles.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "Ring taw. Draw the circle in the dirt, knuckle down at the line, and shoot the glassies out.",
+    "duration_s": 5.027,
+    "lufs": -16.1,
+    "true_peak_dbtp": -2.0,
+    "sha256": "6d1ec3aa1625bddcd04da741cce6b9772c966ed22fd775e24cdc0d9d5dec8a01"
+  },
+  "marbles_mode": {
+    "file": "marbles_mode.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "Marble time. Whatever you knock out of the ring, you keep. Everything you leave, you lose.",
+    "duration_s": 4.798,
+    "lufs": -15.8,
+    "true_peak_dbtp": -2.1,
+    "sha256": "41ef342783214eabe779fe81b3cb5b4cd787cabfc2b8a663af04de99ac77f8ea"
+  },
+  "mode_jacks": {
+    "file": "mode_jacks.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "Jacks. Bounce the Spaldeen, scoop, catch. Ones first. Don't rush the ball.",
+    "duration_s": 5.638,
+    "lufs": -16.0,
+    "true_peak_dbtp": -2.0,
+    "sha256": "0502a4690430fa2e0bfc910a7f26a574fa1a1c2c58fa48dc86167c19977be27a"
+  },
+  "jacks_mode": {
+    "file": "jacks_mode.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "Sidewalk jacks. Pink ball, ten jacks, and hands faster than that mouth of yours.",
+    "duration_s": 5.27,
+    "lufs": -16.1,
+    "true_peak_dbtp": -2.1,
+    "sha256": "b8ad8ba1c381d7766d374e7a93794070d05bc9adc0b0317c757d4140aa0715a4"
+  },
+  "box_hit": {
+    "file": "box_hit.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "Clean money. Right in the box.",
+    "duration_s": 2.136,
+    "lufs": -15.9,
+    "true_peak_dbtp": -2.2,
+    "sha256": "e8c6238f239563179a299bd4267a125f8df2d5754f297a453ef826c0865b0b69"
+  },
+  "double_hit": {
+    "file": "double_hit.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "Off the point, two sewers. That's a double.",
+    "duration_s": 2.379,
+    "lufs": -15.9,
+    "true_peak_dbtp": -2.1,
+    "sha256": "deda62b3f42e2936a39c476452f2239f541f046c0492700d9f04714920e23beb"
+  },
+  "stoop_single": {
+    "file": "stoop_single.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "Clean liner. One sewer. That's a single.",
+    "duration_s": 2.511,
+    "lufs": -16.0,
+    "true_peak_dbtp": -2.1,
+    "sha256": "62d3ff4bb882c0b403c1d1a363da9453e40428528edeb2ef9a4e4c3a093ee6cb"
+  },
+  "stoop_double": {
+    "file": "stoop_double.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "Sharp off the edge, two sewers, that's a double down the block.",
+    "duration_s": 3.27,
+    "lufs": -16.1,
+    "true_peak_dbtp": -2.1,
+    "sha256": "29c8fcb132fa56f1bb8411fa9ff95dc33b4f0b7627ba5b8fd247ae4de6a18d9a"
+  },
+  "stoop_triple": {
+    "file": "stoop_triple.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "Rang off the railing, three, three bags, keep running.",
+    "duration_s": 3.595,
+    "lufs": -15.9,
+    "true_peak_dbtp": -2.1,
+    "sha256": "e3ca0e99c1ca03d8e1a93dd352e0350c05dca75a21ba5ee992cffa0acc89b10f"
+  },
+  "hydrant_splash": {
+    "file": "hydrant_splash.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "Johnny pump's open. Get in there before somebody's mother calls the cops.",
+    "duration_s": 3.947,
+    "lufs": -16.1,
+    "true_peak_dbtp": -2.1,
+    "sha256": "599d6057a92b51bed6ead6961ddb3f0741ec579b301d719c41243a313f9dd55d"
+  },
+  "marble_knockout": {
+    "file": "marble_knockout.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "Clack. Knocked that glassie clean out the ring.",
+    "duration_s": 1.908,
+    "lufs": -15.9,
+    "true_peak_dbtp": -2.0,
+    "sha256": "6fbab0eaf1ae4c54014594fde776119ea6a17fb8b884f4736d506c17208d4863"
+  },
+  "marbles_knock": {
+    "file": "marbles_knock.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "That's a keepsie. Glass on glass. Shoot again.",
+    "duration_s": 3.022,
+    "lufs": -16.0,
+    "true_peak_dbtp": -2.1,
+    "sha256": "3e2ff75147fb7cf5958448fe3af7a59fd50ecb9d4c72e5cd2b6c052f0da6cc15"
+  },
+  "jacks_sweep": {
+    "file": "jacks_sweep.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "Quick hands. Scooped it before the second bounce.",
+    "duration_s": 2.739,
+    "lufs": -15.9,
+    "true_peak_dbtp": -2.1,
+    "sha256": "78d5d8a35d3457c924706725ecd34a937248702fb2f43e3a7baeb2a555dec8c1"
+  },
+  "skully_hit": {
+    "file": "skully_hit.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "Wax flick, right in the box. Bonus turn. Go again.",
+    "duration_s": 3.835,
+    "lufs": -16.0,
+    "true_peak_dbtp": -2.1,
+    "sha256": "06a6c44d2f7d33437517a5373bca3ac5de499291017ce6325058b0159b694547"
+  },
+  "skully_killer": {
+    "file": "skully_killer.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "Killer. You ran one through thirteen, so now you hunt.",
+    "duration_s": 3.25,
+    "lufs": -16.0,
+    "true_peak_dbtp": -2.1,
+    "sha256": "73f57bacd50502234f4137d83d6bb1b522211ece25500352d128782f38c36d25"
+  },
+  "skully_skull": {
+    "file": "skully_skull.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "Uh oh. Skull pit. Three clean shots or you're sitting there a while.",
+    "duration_s": 3.443,
+    "lufs": -16.0,
+    "true_peak_dbtp": -2.4,
+    "sha256": "b57e8c7a4a841fc9ae819d97234183f3c222c1040ec48a049674b86c3aaa11bd"
+  },
+  "hood_brooklyn": {
+    "file": "hood_brooklyn.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "Brooklyn, eighty-four. Skully on the sidewalk and the Johnny pump working overtime. Pick your game.",
+    "duration_s": 5.855,
+    "lufs": -16.1,
+    "true_peak_dbtp": -1.8,
+    "sha256": "5ebf72f755f1a5c91cc4859a08beb827c41bbed924360e623a18320ce75ecdfb"
+  },
+  "hood_chicago": {
+    "file": "hood_chicago.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "Chicago, seventy-nine. Four square under the L tracks. Winner keeps that top box.",
+    "duration_s": 5.518,
+    "lufs": -16.0,
+    "true_peak_dbtp": -2.1,
+    "sha256": "be521f52becd8839a4fc7b6d1dcb7c773488016d8ab7db1f064d1fbff4bcbe21"
+  },
+  "hood_la": {
+    "file": "hood_la.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "Crenshaw, eighty-eight. Marbles in the dirt lot, lowriders rolling by slow. Watch your glassies.",
+    "duration_s": 5.808,
+    "lufs": -16.0,
+    "true_peak_dbtp": -2.1,
+    "sha256": "f005b8d7daba100b6e990c3527ce327692d7b5aebbb5bbb8585169a82785898d"
+  },
+  "hood_pueblo": {
+    "file": "hood_pueblo.mp3",
+    "speaker": "ash",
+    "voice_model": "en_US-ryan-high",
+    "text": "Pueblo, eighty-six. Jacks on the porch and green chile on the stove. Sun's still high, so play.",
+    "duration_s": 6.017,
+    "lufs": -16.0,
+    "true_peak_dbtp": -2.1,
+    "sha256": "449398ade1f25f57f9f0ba3749a0562ca20434789551e56b54e4d5cb17c98615"
+  },
+  "combo_fire": {
+    "file": "combo_fire.mp3",
+    "speaker": "hype",
+    "voice_model": "en_US-amy-medium",
+    "text": "Oh, you feelin' it now. Look at that touch.",
+    "duration_s": 3.537,
+    "lufs": -15.9,
+    "true_peak_dbtp": -2.0,
+    "sha256": "82c87e38d313b8c7d1b23d6913047ef86eec8948a58e578fbd6b6c02d08d8fc5"
+  },
+  "king_crowned": {
+    "file": "king_crowned.mp3",
+    "speaker": "hype",
+    "voice_model": "en_US-amy-medium",
+    "text": "New king on the block. Top square is his till somebody takes it.",
+    "duration_s": 4.531,
+    "lufs": -15.9,
+    "true_peak_dbtp": -1.8,
+    "sha256": "4fa55ab3f908ef0db667bc53fce39700d98e586a9a21071530b738e10cf2a841"
+  },
+  "fs_king": {
+    "file": "fs_king.mp3",
+    "speaker": "hype",
+    "voice_model": "en_US-amy-medium",
+    "text": "King of the block. Nobody's touching that top square today.",
+    "duration_s": 4.248,
+    "lufs": -16.1,
+    "true_peak_dbtp": -2.1,
+    "sha256": "a0cfb74a95e1784e55cef78ea57d3b5d542d7705be6e5122a2636412752cc129"
+  },
+  "fs_ace": {
+    "file": "fs_ace.mp3",
+    "speaker": "hype",
+    "voice_model": "en_US-amy-medium",
+    "text": "Cross court laser. Put some spin on it, that's an ace.",
+    "duration_s": 4.271,
+    "lufs": -15.9,
+    "true_peak_dbtp": -2.1,
+    "sha256": "b2c558e08e5c21c0da6c09bff9284c23e298803d192ec697a431e2391c09be1d"
+  },
+  "sewer_homer": {
+    "file": "sewer_homer.mp3",
+    "speaker": "hype",
+    "voice_model": "en_US-amy-medium",
+    "text": "That's gone. Three sewers, past the corner, gone.",
+    "duration_s": 3.912,
+    "lufs": -16.1,
+    "true_peak_dbtp": -2.2,
+    "sha256": "1aee1f5ef1f9f5cf3c5410e062028c7070c2316b486f8b80a0a2254596240e20"
+  },
+  "stoop_homer": {
+    "file": "stoop_homer.mp3",
+    "speaker": "hype",
+    "voice_model": "en_US-amy-medium",
+    "text": "That ball is gone. Three sewers and it ain't coming back.",
+    "duration_s": 4.308,
+    "lufs": -16.0,
+    "true_peak_dbtp": -2.1,
+    "sha256": "9c131b49646f0a63a1c4cc0bca4773a91f0c26825894200827075790fb368b1c"
+  },
+  "victory": {
+    "file": "victory.mp3",
+    "speaker": "hype",
+    "voice_model": "en_US-amy-medium",
+    "text": "That's the game. Whole block heard it. Get home before your mother comes out with the slipper.",
+    "duration_s": 5.996,
+    "lufs": -16.0,
+    "true_peak_dbtp": -1.9,
+    "sha256": "66d5bc20bc03f9872c1fa2be75f408951da82b53381e17af09208df192f3cdf5"
+  },
+  "skully_win": {
+    "file": "skully_win.mp3",
+    "speaker": "hype",
+    "voice_model": "en_US-amy-medium",
+    "text": "Board's clear. Every single box. Somebody get this kid a soda.",
+    "duration_s": 5.451,
+    "lufs": -16.5,
+    "true_peak_dbtp": -2.1,
+    "sha256": "157b9377aa734e9d015e3c5a285ac28c86d55bbc0261c353206ad33b01069623"
+  },
+  "marbles_clear": {
+    "file": "marbles_clear.mp3",
+    "speaker": "hype",
+    "voice_model": "en_US-amy-medium",
+    "text": "Seven in the pouch. You cleaned out the whole circle.",
+    "duration_s": 3.898,
+    "lufs": -15.9,
+    "true_peak_dbtp": -2.1,
+    "sha256": "3be578ec898c358bd96bfbb142c36655c427a952e2f8c7b1ae7da10e41863c8e"
+  },
+  "jacks_win": {
+    "file": "jacks_win.mp3",
+    "speaker": "hype",
+    "voice_model": "en_US-amy-medium",
+    "text": "Fivesies. Fastest hands on this stoop, I don't care who's arguing.",
+    "duration_s": 5.134,
+    "lufs": -15.7,
+    "true_peak_dbtp": -2.1,
+    "sha256": "b8447c5fc43125cc6a6a3e95b0f46cdd8f4c7a897e24ea3fd0ec92edd7426b2a"
+  },
+  "brooklyn_84": {
+    "file": "brooklyn_84.mp3",
+    "speaker": "oldhead",
+    "voice_model": "en_US-joe-medium",
+    "text": "Bed-Stuy, summer of eighty-four. Tar soft in the street, boombox on the stoop. Every kid out till the lights come on.",
+    "duration_s": 8.555,
+    "lufs": -16.0,
+    "true_peak_dbtp": -2.0,
+    "sha256": "8fa1d4a5c432e7ee439b089ba80f4eca1d3a6e8dfba496a9fbaeed132d3f288c"
+  },
+  "chicago_79": {
+    "file": "chicago_79.mp3",
+    "speaker": "oldhead",
+    "voice_model": "en_US-joe-medium",
+    "text": "South Side, seventy-nine. L train shaking the windows every ten minutes. Fastest chalk tables in the city right underneath it.",
+    "duration_s": 9.784,
+    "lufs": -16.0,
+    "true_peak_dbtp": -2.0,
+    "sha256": "4d3b465bb424130a8c1de79b186ea197ee30c8c6e05429215b489cca0595116c"
+  },
+  "crenshaw_88": {
+    "file": "crenshaw_88.mp3",
+    "speaker": "oldhead",
+    "voice_model": "en_US-joe-medium",
+    "text": "Crenshaw, eighty-eight. Sun going down orange behind the palms. Drop top rolling slow just because it can.",
+    "duration_s": 7.937,
+    "lufs": -15.9,
+    "true_peak_dbtp": -1.8,
+    "sha256": "fb115eff721c498cf5df799867c2757a90b9015251d56847a392a52c6e02c4f6"
+  },
+  "pueblo_86": {
+    "file": "pueblo_86.mp3",
+    "speaker": "oldhead",
+    "voice_model": "en_US-joe-medium",
+    "text": "Pueblo, eighty-six. Mill whistle blows at four and the whole Bessemer side comes outside. Sun's still high, so you get a game in.",
+    "duration_s": 9.899,
+    "lufs": -16.1,
+    "true_peak_dbtp": -2.1,
+    "sha256": "7605e584da211018de9e4404bb3f1bf5d2fd83718c2d7f5808e8ebb5f02f8f13"
+  },
+  "car_on_block": {
+    "file": "car_on_block.mp3",
+    "speaker": "kid",
+    "voice_model": "en_US-amy-medium",
+    "text": "Ay! Car, car on the block, ball's under the... okay, okay, let it through. Let the Monte Carlo through.",
+    "duration_s": 7.35,
+    "lufs": -15.9,
+    "true_peak_dbtp": -2.1,
+    "sha256": "859c316c20a39267b50d2ac3dab1fe627b004355023ccb218e07d88dedbd663e"
+  },
+  "rival_turn": {
+    "file": "rival_turn.mp3",
+    "speaker": "kid",
+    "voice_model": "en_US-amy-medium",
+    "text": "Watch this flick right here. I own this chalk line, you just live on it.",
+    "duration_s": 5.293,
+    "lufs": -16.0,
+    "true_peak_dbtp": -2.1,
+    "sha256": "0ca88d7cbc4c751db9645b00d3a7ccc72040cc91bd6bf26702a5508301b732e5"
+  },
+  "skully_bump": {
+    "file": "skully_bump.mp3",
+    "speaker": "kid",
+    "voice_model": "en_US-amy-medium",
+    "text": "Bumped you out the box. Line's mine now, back up off it.",
+    "duration_s": 4.699,
+    "lufs": -16.1,
+    "true_peak_dbtp": -2.1,
+    "sha256": "23514726b9d71608d2d6e5c4ef4402e429fa58bebb532e607fe56d0b8eed8df2"
+  },
+  "fs_out": {
+    "file": "fs_out.mp3",
+    "speaker": "kid",
+    "voice_model": "en_US-amy-medium",
+    "text": "Double bounce in your square. Back to Jack, and work your way up.",
+    "duration_s": 4.555,
+    "lufs": -16.7,
+    "true_peak_dbtp": -2.3,
+    "sha256": "38f5f2a961c9323d340efea994a7b60d474c06b75b413abbd0ba30cd449a6e24"
+  },
+  "marbles_miss": {
+    "file": "marbles_miss.mp3",
+    "speaker": "kid",
+    "voice_model": "en_US-amy-medium",
+    "text": "Rolled right through the dust. Hand 'em over. My turn.",
+    "duration_s": 4.964,
+    "lufs": -15.8,
+    "true_peak_dbtp": -2.1,
+    "sha256": "ce8583525d48df7046c1d6cb9867a486483b60dccb4f24546ae9389884246d8f"
+  },
+  "jacks_fumble": {
+    "file": "jacks_fumble.mp3",
+    "speaker": "kid",
+    "voice_model": "en_US-amy-medium",
+    "text": "Ooh, you scattered 'em. Missed the catch, that's a foul.",
+    "duration_s": 4.185,
+    "lufs": -15.8,
+    "true_peak_dbtp": -2.1,
+    "sha256": "ddb64e194fe7f7a53e13df6299eab28b232455a6046bc7a72ad697d1bc27b1be"
+  },
+  "stoop_out": {
+    "file": "stoop_out.mp3",
+    "speaker": "kid",
+    "voice_model": "en_US-amy-medium",
+    "text": "Popped it up. Caught it. Sit down, you're out.",
+    "duration_s": 4.365,
+    "lufs": -16.0,
+    "true_peak_dbtp": -2.0,
+    "sha256": "bffa2a43c621800ac5e7fead1d2c1bf7993f0ab455b551a42a4ff449ca1ec4a1"
+  }
+}

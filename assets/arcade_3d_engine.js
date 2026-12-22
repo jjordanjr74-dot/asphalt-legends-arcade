@@ -648,6 +648,7 @@
   worldGroup.add(hoodGroup);
   let activeHoodKey = '';
   let dynamicLandmarks = [];
+  // NOSTALGIA-HOOK-MARKER (board/prop builders are defined below)
 
   // Helper: Build a detailed 3D Building with Cornice, 3D Windows, Stoop, or Bodega Awning
   function createDetailedBuilding(opts) {
@@ -831,11 +832,577 @@
     return pg;
   }
 
+  // =========================================================================
+  // 1b. NOSTALGIA BILLBOARDS & ERA PROPS (driven by window.AsphaltNostalgia)
+  // Every board is procedural — a CanvasTexture painted at build time — and is
+  // pinned to a real facade (x / front-face / height read off the building that
+  // owns it), so a board can never float in the sky or drift off its wall.
+  // =========================================================================
+  function nostApi() {
+    return (typeof window !== 'undefined' && window.AsphaltNostalgia) ? window.AsphaltNostalgia : null;
+  }
+
+  const FALLBACK_BOARDS = {
+    brooklyn: [
+      { id: 'fb1', text: 'COLD SODA · NO CREDIT', brand: "Papi's Bodega", colors: ['#1f6b3a', '#f4e6b8'], tilt_deg: 2 },
+      { id: 'fb2', text: '90-MINUTE TAPES · TWO FOR FIVE', brand: 'Fulton Tapes', colors: ['#20242b', '#e8c547'], tilt_deg: -3 },
+      { id: 'fb3', text: 'RUN THE COURT · ALL SIZES', brand: 'Sneaker Rack', colors: ['#1c3f74', '#f2f0e6'], tilt_deg: 0 },
+      { id: 'fb4', text: 'NOW SHOWING · ONE WEEK ONLY', brand: 'Fulton Theater', colors: ['#4d1220', '#e9d59a'], tilt_deg: 0 }
+    ],
+    chicago: [
+      { id: 'fc1', text: 'SOUL ALL DAY · 1450 ON YOUR DIAL', brand: 'Soul Radio', colors: ['#c8102e', '#f2e3c4'], tilt_deg: 0 },
+      { id: 'fc2', text: '45s · LPS · CUTOUT BIN · 99 CENTS', brand: 'Record Bin', colors: ['#2b1b4d', '#f2d34a'], tilt_deg: 3 },
+      { id: 'fc3', text: 'RIB TIPS · MILD SAUCE · TILL TWO', brand: 'South Side Pit', colors: ['#6b1f12', '#f0c46a'], tilt_deg: 0 },
+      { id: 'fc4', text: 'GYM SHOES · LAYAWAY OK', brand: 'Shoe Rack', colors: ['#1b4d3e', '#f4f1e6'], tilt_deg: -4 }
+    ],
+    la: [
+      { id: 'fl1', text: 'DAYTON WIRE · HYDRAULICS', brand: 'Crenshaw Custom', colors: ['#111827', '#ffd166'], tilt_deg: 0 },
+      { id: 'fl2', text: 'ROLLER RINK · BOOGIE NIGHTS · $3', brand: 'Slauson Skate', colors: ['#44107a', '#ffe066'], tilt_deg: -3 },
+      { id: 'fl3', text: 'TACOS & DONUTS · OPEN 24 HRS', brand: 'Corner Stand', colors: ['#fb8500', '#2b2118'], tilt_deg: 2 },
+      { id: 'fl4', text: 'NOW SHOWING · ONE WEEK ONLY', brand: 'Vision Theater', colors: ['#4d1220', '#e9d59a'], tilt_deg: 0 }
+    ],
+    pueblo: [
+      { id: 'fp1', text: 'ROASTED GREEN CHILE · PUEBLO GROWN', brand: 'Sloper Diner', colors: ['#38b000', '#fefae0'], tilt_deg: 0 },
+      { id: 'fp2', text: 'STEEL CITY PRIDE · UNION MADE', brand: 'Bessemer Club', colors: ['#0077b6', '#ffd166'], tilt_deg: -2 },
+      { id: 'fp3', text: 'DEPOT CAFE · PIE BY THE SLICE', brand: 'Union Ave Depot', colors: ['#d90429', '#f2e8cf'], tilt_deg: 0 },
+      { id: 'fp4', text: 'HIGH DESERT SUN · SWIM ALL DAY', brand: 'City Pool', colors: ['#0096c7', '#ffe066'], tilt_deg: 3 }
+    ]
+  };
+
+  const billboardGroup = new THREE.Group();
+  const eraPropGroup = new THREE.Group();
+  let facadeAnchors = [];
+  let billboardsBuiltFor = '';
+  let billboardsStamp = -1;
+  let propsBuiltFor = '';
+  let propsStamp = -1;
+
+  /**
+   * Reads the real facade of every building just placed: the front wall plane is
+   * (building y - depth/2), and the board seat is up near the cornice. Anchors
+   * come from the buildings themselves, never from a hand-typed table, so boards
+   * always sit ON a wall.
+   */
+  function collectFacade(bDefs) {
+    facadeAnchors = (Array.isArray(bDefs) ? bDefs : []).map((b) => {
+      const h = b.h || 175;
+      return {
+        x: b.x,
+        yFront: b.y - (b.d || 82) / 2,
+        w: b.w || 120,
+        h,
+        z: Math.max(92, Math.min(h - 40, h * 0.72))
+      };
+    }).filter((a) => a.w > 0 && a.h > 90);
+  }
+
+  let billboardSig = '';
+  let propSig = '';
+
+  /** Cheap identity of the current board/prop content, so boards rebuild only
+   *  when the block or the pack behind it actually changes (not on every drop). */
+  function boardSignature(api) {
+    if (!api || typeof api.billboardSet !== 'function') return 'fallback';
+    const set = api.billboardSet();
+    const first = set[0] ? set[0].id : '';
+    const last = set[set.length - 1] ? set[set.length - 1].id : '';
+    return [api.current, set.length, first, last].join('|');
+  }
+
+  function propSignature(api) {
+    if (!api || typeof api.currentProps !== 'function') return 'fallback';
+    const list = api.currentProps();
+    return [api.current, list.length, list[0] ? list[0].id : ''].join('|');
+  }
+
+  const capParts = new Map();
+  const capTint = new Map();
+
+  /** Recolors an existing cap token in place (outfit locker → street token). */
+  function tintCap(id, fill, rim) {
+    const parts = capParts.get(id);
+    if (!parts) return;
+    const key = String(fill) + '|' + String(rim);
+    if (capTint.get(id) === key) return;
+    capTint.set(id, key);
+    try {
+      if (parts.wax && parts.wax.material) parts.wax.material.color.set(fill);
+      if (parts.skirt && parts.skirt.material) parts.skirt.material.color.set(rim);
+    } catch (e) { /* a bad hex just leaves the token colored as it was */ }
+  }
+
+  let paletteKey = '';
+  const scratchColor = new THREE.Color();
+
+  /** Paints the pack palette onto the world: sky wash + asphalt base. */
+  function applyNostalgiaPalette(api) {
+    const pal = (api && typeof api.palette === 'function') ? api.palette() : null;
+    if (!pal) return;
+    const key = [pal.asphalt, pal.sky, pal.accent].join('|');
+    if (key === paletteKey) return;
+    paletteKey = key;
+    asphaltTint = /^#[0-9a-f]{3,8}$/i.test(pal.asphalt) ? pal.asphalt : '';
+    if (/^#[0-9a-f]{3,8}$/i.test(pal.sky)) {
+      scratchColor.set(0xffffff).lerp(new THREE.Color(pal.sky), 0.42);
+      skyMat.color.copy(scratchColor);
+    }
+  }
+
+  let asphaltTint = '';
+
+  function hashStr(s) {
+    let h = 2166136261;
+    const str = String(s);
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  // Stable-per-seed noise so a board's wear pattern never re-rolls between frames.
+  function seededRand(seed) {
+    let x = seed || 1;
+    return () => {
+      x ^= x << 13; x >>>= 0;
+      x ^= x >> 17;
+      x ^= x << 5; x >>>= 0;
+      return (x % 10000) / 10000;
+    };
+  }
+
+  function drawTrackedText(g, text, cx, y, tracking) {
+    let total = 0;
+    for (let i = 0; i < text.length; i++) total += g.measureText(text[i]).width + tracking;
+    let x = cx - (total - tracking) / 2;
+    for (let i = 0; i < text.length; i++) {
+      const w = g.measureText(text[i]).width;
+      g.fillText(text[i], x + w / 2, y);
+      x += w + tracking;
+    }
+  }
+
+  function wrapBoardText(g, text, maxWidth, maxLines) {
+    const words = String(text || '').split(/\s+/).filter(Boolean);
+    const lines = [];
+    let line = '';
+    for (const w of words) {
+      const next = line ? line + ' ' + w : w;
+      if (g.measureText(next).width > maxWidth && line) {
+        lines.push(line);
+        line = w;
+      } else {
+        line = next;
+      }
+    }
+    if (line) lines.push(line);
+    return lines.slice(0, maxLines);
+  }
+
+  /**
+   * Paints one period billboard: enamel ground, accent lettering in an era face,
+   * bulbs and a double rule, plus honest wear (faded paint, chips, rust, staples)
+   * so it reads as street stock rather than a flat decal.
+   */
+  function makeBillboardTexture(bb, era) {
+    const c = document.createElement('canvas');
+    c.width = 512;
+    c.height = 220;
+    const g = c.getContext('2d');
+    const cols = (bb.colors && bb.colors.length > 1) ? bb.colors : ['#20242b', '#e8c547'];
+    const bg = /^#[0-9a-f]{3,8}$/i.test(cols[0]) ? cols[0] : '#20242b';
+    const ink = /^#[0-9a-f]{3,8}$/i.test(cols[1]) ? cols[1] : '#e8c547';
+    const rnd = seededRand(hashStr(bb.id || bb.text || 'board'));
+
+    g.fillStyle = bg;
+    g.fillRect(0, 0, 512, 220);
+
+    const sheen = g.createLinearGradient(0, 0, 0, 220);
+    sheen.addColorStop(0, 'rgba(255,246,214,0.20)');
+    sheen.addColorStop(0.5, 'rgba(255,255,255,0.02)');
+    sheen.addColorStop(1, 'rgba(0,0,0,0.30)');
+    g.fillStyle = sheen;
+    g.fillRect(0, 0, 512, 220);
+
+    g.strokeStyle = ink;
+    g.globalAlpha = 0.88;
+    g.lineWidth = 5;
+    g.strokeRect(9, 9, 494, 202);
+    g.globalAlpha = 0.4;
+    g.lineWidth = 1.5;
+    g.strokeRect(18, 18, 476, 184);
+    g.globalAlpha = 1;
+
+    // Era faces: pre-'80s boards got a heavy slab serif, '80s boards a tight grotesque.
+    const serif = era < 1980;
+    const text = String(bb.text || '').toUpperCase();
+    let size = 46;
+    let lines = [];
+    for (;;) {
+      g.font = (serif ? '900 ' : '800 ') + size + 'px ' +
+        (serif ? '"Fraunces", Georgia, serif' : '"Plus Jakarta Sans", "Arial Black", sans-serif');
+      lines = wrapBoardText(g, text, 444, 3);
+      if (lines.length <= 2 || size <= 24) break;
+      size -= 4;
+    }
+    g.fillStyle = ink;
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    const tracking = serif ? 1.2 : 2.6;
+    const lineH = size * 0.98;
+    const startY = 104 - ((lines.length - 1) * lineH) / 2;
+    lines.forEach((ln, i) => drawTrackedText(g, ln, 256, startY + i * lineH, tracking));
+
+    if (bb.brand) {
+      g.font = '700 17px "Plus Jakarta Sans", Arial, sans-serif';
+      g.globalAlpha = 0.82;
+      drawTrackedText(g, String(bb.brand).toUpperCase(), 256, 184, 1.4);
+      g.globalAlpha = 1;
+    }
+
+    // Bulb row along the top rail, one bulb always burnt out.
+    for (let i = 0; i < 13; i++) {
+      const on = ((i * 7 + Math.floor(rnd() * 13)) % 6) !== 0;
+      g.beginPath();
+      g.arc(26 + i * 38, 15, 3.4, 0, Math.PI * 2);
+      g.fillStyle = on ? ink : 'rgba(0,0,0,0.45)';
+      g.fill();
+    }
+
+    // Wear: chipped paint, rust bleed, staples, a scuff or two.
+    for (let i = 0; i < 46; i++) {
+      g.fillStyle = rnd() > 0.55 ? 'rgba(0,0,0,0.16)' : 'rgba(255,250,235,0.13)';
+      g.fillRect(rnd() * 512, 12 + rnd() * 196, 1 + rnd() * 7, 1 + rnd() * 3);
+    }
+    for (let i = 0; i < 5; i++) {
+      const rx = rnd() * 512;
+      const ry = 8 + rnd() * 20;
+      const rr = 4 + rnd() * 10;
+      const rust = g.createRadialGradient(rx, ry, 1, rx, ry, rr);
+      rust.addColorStop(0, 'rgba(120,58,22,0.55)');
+      rust.addColorStop(1, 'rgba(120,58,22,0)');
+      g.fillStyle = rust;
+      g.fillRect(rx - rr, ry - rr, rr * 2, rr * 2);
+    }
+    g.strokeStyle = 'rgba(20,16,14,0.35)';
+    g.lineWidth = 2;
+    for (let i = 0; i < 3; i++) {
+      const sx = 20 + rnd() * 470;
+      const sy = 30 + rnd() * 150;
+      g.beginPath();
+      g.moveTo(sx, sy);
+      g.lineTo(sx + 18 + rnd() * 24, sy + 4 + rnd() * 8);
+      g.stroke();
+    }
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.anisotropy = 2;
+    // Boards are flat signage: no mip chain needed, which keeps the texture upload
+    // cheap on software renderers and the pixels crisp at this size.
+    tex.generateMipmaps = false;
+    tex.minFilter = THREE.LinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    return tex;
+  }
+
+  const boardBracketMat = new THREE.MeshStandardMaterial({ color: 0x23282c, metalness: 0.7, roughness: 0.4 });
+  const boardSlabMat = new THREE.MeshStandardMaterial({ color: 0x191512, roughness: 0.9 });
+
+  /** One board, mounted flush on the facade it belongs to. */
+  function makeBillboardMesh(bb, anchor, era) {
+    const w = Math.max(52, Math.min(anchor.w - 26, 116));
+    const h = Math.round(w * 0.43);
+    const g = new THREE.Group();
+
+    const face = new THREE.Mesh(
+      new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({
+        map: makeBillboardTexture(bb, era)
+      })
+    );
+    face.rotation.x = Math.PI / 2;
+    face.position.y = -0.9;
+    face.userData.label = bb.text || '';
+    g.add(face);
+
+    // Backing slab + iron arms pin the board to the wall (nothing floats).
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(w + 5, 2.6, h + 5), boardSlabMat);
+    slab.position.set(0, 0.9, 0);
+    g.add(slab);
+
+    [-w / 3, w / 3].forEach((bx) => {
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(2.6, 7.6, 2.6), boardBracketMat);
+      arm.position.set(bx, 4.4, h * 0.24);
+      g.add(arm);
+      const plate = new THREE.Mesh(new THREE.BoxGeometry(9, 1.4, 5), boardBracketMat);
+      plate.position.set(bx, 7.6, h * 0.24);
+      g.add(plate);
+    });
+
+    g.position.set(anchor.x, anchor.yFront - 2.6, anchor.z);
+    g.rotation.z = Math.max(-0.35, Math.min(0.35, ((bb.tilt_deg || 0) * Math.PI) / 180));
+    return g;
+  }
+
+  function disposeGroup(group) {
+    while (group.children.length) {
+      const child = group.children.pop();
+      child.traverse((o) => {
+        if (o.isMesh) {
+          if (o.geometry) o.geometry.dispose();
+          const mats = Array.isArray(o.material) ? o.material : [o.material];
+          mats.forEach((m) => {
+            if (!m) return;
+            if (m.map && m.map.dispose) m.map.dispose();
+            m.dispose();
+          });
+        }
+      });
+    }
+  }
+
+  /** Pick `n` anchors spread across the block so boards ring the whole street. */
+  function spreadAnchors(anchors, n) {
+    const sorted = anchors.slice().sort((a, b) => a.x - b.x);
+    if (n >= sorted.length) return sorted.slice(0, n);
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      out.push(sorted[Math.round((i * (sorted.length - 1)) / Math.max(1, n - 1))]);
+    }
+    return out;
+  }
+
+  function buildBillboards(hoodKey) {
+    const api = nostApi();
+    const pack = (api && typeof api.currentPack === 'function') ? api.currentPack() : null;
+    const era = (pack && pack.era) || 1984;
+    const fromPack = (api && typeof api.billboardSet === 'function') ? api.billboardSet() : [];
+    const list = (Array.isArray(fromPack) && fromPack.length
+      ? fromPack
+      : (FALLBACK_BOARDS[hoodKey] || FALLBACK_BOARDS.brooklyn)).slice(0, 6);
+    disposeGroup(billboardGroup);
+    billboardsBuiltFor = hoodKey;
+    billboardsStamp = api ? api.version : -1;
+    billboardSig = boardSignature(api);
+    if (!list.length || !facadeAnchors.length) return;
+
+    // Boards only go on fronts wide enough to carry one, spread across the block.
+    const wide = facadeAnchors.filter((a) => a.w >= 90);
+    const pool = wide.length >= 2 ? wide : facadeAnchors;
+    const anchors = spreadAnchors(pool, Math.min(list.length, pool.length));
+    list.slice(0, anchors.length).forEach((bb, i) => {
+      billboardGroup.add(makeBillboardMesh(bb, anchors[i], era));
+    });
+  }
+
+  // ------------------------------------------------------------- era props
+  function accentColor(fallback) {
+    const api = nostApi();
+    const pal = (api && typeof api.palette === 'function') ? api.palette() : null;
+    return new THREE.Color((pal && pal.accent) || fallback);
+  }
+
+  function makeCrateProp() {
+    const g = new THREE.Group();
+    const mat = new THREE.MeshStandardMaterial({ color: 0x2f6f4f, roughness: 0.65 });
+    const mk = (w, h, d, x, y, z) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      m.position.set(x, y, z);
+      m.castShadow = true;
+      return m;
+    };
+    g.add(mk(28, 3, 21, 0, 9.5, 10.5));
+    g.add(mk(3, 20, 21, -12.5, 0, 10.5));
+    g.add(mk(3, 20, 21, 12.5, 0, 10.5));
+    const bucket = new THREE.Mesh(
+      new THREE.CylinderGeometry(8, 7, 9, 14),
+      new THREE.MeshStandardMaterial({ color: 0xd9c9a3, roughness: 0.55 })
+    );
+    bucket.rotation.x = Math.PI / 2;
+    bucket.position.set(-2, 4.5, 4);
+    g.add(bucket);
+    const board = new THREE.Mesh(
+      new THREE.BoxGeometry(22, 1.6, 22),
+      new THREE.MeshStandardMaterial({ color: 0x1d1a17, roughness: 0.8 })
+    );
+    board.rotation.x = 0.04;
+    board.position.set(0, 10.4, 10.5);
+    g.add(board);
+    return g;
+  }
+
+  function makeBoomboxProp(accent) {
+    const g = new THREE.Group();
+    const body = new THREE.Mesh(
+      new THREE.BoxGeometry(28, 10, 16),
+      new THREE.MeshStandardMaterial({ color: accent.clone().offsetHSL(0, 0.05, -0.05), roughness: 0.4, metalness: 0.25 })
+    );
+    body.position.set(0, 0, 8);
+    body.castShadow = true;
+    g.add(body);
+    [-8, 8].forEach((x) => {
+      const w = new THREE.Mesh(
+        new THREE.CylinderGeometry(5.2, 5.2, 2, 14),
+        new THREE.MeshStandardMaterial({ color: 0x161311, metalness: 0.6, roughness: 0.3 })
+      );
+      w.rotation.x = Math.PI / 2;
+      w.position.set(x, 0, 8.4);
+      g.add(w);
+    });
+    const handle = new THREE.Mesh(new THREE.TorusGeometry(6, 1.1, 6, 14, Math.PI), boardBracketMat);
+    handle.position.set(0, 0, 18);
+    g.add(handle);
+    return g;
+  }
+
+  function makePhoneProp() {
+    const g = new THREE.Group();
+    const post = new THREE.Mesh(new THREE.BoxGeometry(4, 4, 30), boardBracketMat);
+    post.position.set(0, 0, 15);
+    g.add(post);
+    const boxM = new THREE.Mesh(
+      new THREE.BoxGeometry(15, 8, 24),
+      new THREE.MeshStandardMaterial({ color: 0x2b3a44, roughness: 0.5, metalness: 0.35 })
+    );
+    boxM.position.set(0, 0, 38);
+    boxM.castShadow = true;
+    g.add(boxM);
+    const handset = new THREE.Mesh(
+      new THREE.BoxGeometry(4, 3, 15),
+      new THREE.MeshStandardMaterial({ color: 0x14181c, roughness: 0.6 })
+    );
+    handset.position.set(-5.5, -5, 40);
+    g.add(handset);
+    return g;
+  }
+
+  function makeChairProp() {
+    const g = new THREE.Group();
+    const seatMat = new THREE.MeshStandardMaterial({ color: 0x8c9a3b, roughness: 0.7 });
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(18, 16, 2), seatMat);
+    seat.position.set(0, 0, 18);
+    g.add(seat);
+    const back = new THREE.Mesh(new THREE.BoxGeometry(18, 2, 15), seatMat);
+    back.position.set(0, 7, 27);
+    g.add(back);
+    [[-7, -7], [7, -7], [-7, 7], [7, 7]].forEach(([x, y]) => {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 18), boardBracketMat);
+      leg.position.set(x, y, 9);
+      g.add(leg);
+    });
+    return g;
+  }
+
+  function makeGrillProp(accent) {
+    const g = new THREE.Group();
+    const bowl = new THREE.Mesh(
+      new THREE.CylinderGeometry(13, 10, 12, 16),
+      new THREE.MeshStandardMaterial({ color: 0x1f2224, roughness: 0.45, metalness: 0.55 })
+    );
+    bowl.rotation.x = Math.PI / 2;
+    bowl.position.set(0, 0, 12);
+    bowl.castShadow = true;
+    g.add(bowl);
+    const lid = new THREE.Mesh(
+      new THREE.SphereGeometry(12.5, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2),
+      new THREE.MeshStandardMaterial({ color: accent.clone().offsetHSL(0, 0, -0.1), roughness: 0.4, metalness: 0.5 })
+    );
+    lid.rotation.x = -Math.PI / 2;
+    lid.position.set(0, 0, 18);
+    g.add(lid);
+    [[-8, -8], [8, -8], [-8, 8], [8, 8]].forEach(([x, y]) => {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 8), boardBracketMat);
+      leg.position.set(x, y, 4);
+      g.add(leg);
+    });
+    return g;
+  }
+
+  function makeEraProp(name, accent) {
+    const n = String(name || '').toLowerCase();
+    if (n.indexOf('boombox') !== -1 || n.indexOf('radio') !== -1) return makeBoomboxProp(accent);
+    if (n.indexOf('phone') !== -1) return makePhoneProp();
+    if (n.indexOf('chair') !== -1) return makeChairProp();
+    if (n.indexOf('grill') !== -1 || n.indexOf('charcoal') !== -1) return makeGrillProp(accent);
+    return makeCrateProp();
+  }
+
+  function buildEraProps(hoodKey) {
+    const api = nostApi();
+    const list = (api && typeof api.currentProps === 'function') ? api.currentProps() : [];
+    disposeGroup(eraPropGroup);
+    propsBuiltFor = hoodKey;
+    propsStamp = api ? api.version : -1;
+    propSig = propSignature(api);
+    if (!Array.isArray(list) || !list.length) return;
+    const accent = accentColor(0xd94f30);
+    const slots = [{ x: 150, y: 412 }, { x: 300, y: 410 }, { x: 468, y: 410 }];
+    list.slice(0, 3).forEach((prop, i) => {
+      const mesh = makeEraProp(prop.name, accent);
+      mesh.position.set(slots[i].x, slots[i].y, 4);
+      mesh.rotation.z = (i % 2 === 0 ? 0.05 : -0.04);
+      eraPropGroup.add(mesh);
+    });
+  }
+
+  // Debug surface for the release / UI gates: what got hung, and exactly where.
+  window.__asphalt3d = {
+    boards: () => billboardGroup.children.map((g) => {
+      const face = g.children.find((c) => c.isMesh && c.material && c.material.map);
+      const box = new THREE.Box3().setFromObject(face || g);
+      const size = new THREE.Vector3();
+      box.getSize(size);
+      return {
+        text: (face && face.userData && face.userData.label) || '',
+        x: Math.round(g.position.x * 10) / 10,
+        y: Math.round(g.position.y * 10) / 10,
+        z: Math.round(g.position.z * 10) / 10,
+        w: Math.round(size.x),
+        h: Math.round(size.z),
+        tiltDeg: Math.round((g.rotation.z * 180) / Math.PI)
+      };
+    }),
+    boardCount: () => billboardGroup.children.length,
+    propCount: () => eraPropGroup.children.length,
+    // Live colors of the 3D player token, so a test can prove the outfit locker
+    // actually repaints the cap on the street (not just the DOM).
+    playerToken: () => {
+      const parts = capParts.get('player_cap');
+      if (!parts || !parts.wax || !parts.skirt) return null;
+      return {
+        fill: '#' + parts.wax.material.color.getHexString(),
+        rim: '#' + parts.skirt.material.color.getHexString()
+      };
+    },
+    anchors: () => facadeAnchors.slice(),
+    setBoardsVisible: (v) => { billboardGroup.visible = !!v; },
+    // Reads the actual framebuffer at every board's projected center, so a test
+    // can prove the boards paint pixels (and that they vanish when hidden).
+    sampleBoardCenters: () => {
+      renderer.render(scene, camera);
+      const gl = renderer.getContext();
+      const bw = gl.drawingBufferWidth;
+      const bh = gl.drawingBufferHeight;
+      return billboardGroup.children.map((g) => {
+        const v = new THREE.Vector3(g.position.x, g.position.y, g.position.z).project(camera);
+        const px = Math.max(0, Math.min(bw - 1, Math.round((v.x * 0.5 + 0.5) * bw)));
+        const py = Math.max(0, Math.min(bh - 1, Math.round((v.y * 0.5 + 0.5) * bh)));
+        const buf = new Uint8Array(4);
+        gl.readPixels(px, py, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+        return { onScreen: v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1, rgb: [buf[0], buf[1], buf[2]] };
+      });
+    }
+  };
+
   function rebuildHoodDiorama(hoodKey) {
+    // NOSTALGIA_DIORAMA_ENTRY
     while (hoodGroup.children.length > 0) {
       hoodGroup.remove(hoodGroup.children[0]);
     }
     dynamicLandmarks = [];
+    // Boards + era props live inside the diorama group so a rebuild clears them too.
+    hoodGroup.add(billboardGroup, eraPropGroup);
+
     updateSkyTexture(hoodKey);
     skyTex.needsUpdate = true;
 
@@ -891,6 +1458,7 @@
         { x: 765, y: 505, w: 115, d: 80, h: 175, wallHex: 0x9E3F29, trimHex: 0xDDB892, rows: 3, cols: 3, hasStoop: true, fireEscape: false }
       ];
       bDefs.forEach(b => hoodGroup.add(createDetailedBuilding(b)));
+      collectFacade(bDefs);
       hoodGroup.add(createRooftopWaterTower(228, 505, 198));
       hoodGroup.add(createRooftopWaterTower(500, 505, 200));
       hoodGroup.add(createStreetTree(160, 418));
@@ -940,6 +1508,7 @@
         { x: 680, y: 520, w: 140, d: 82, h: 195, wallHex: 0x5C677D, trimHex: 0xDEE2E6, rows: 3, cols: 3, awningText: "SOUTH SIDE BARBER", awningSub: "FADES • RECORD SHOP", awningHex: 0x00B4D8, fireEscape: false }
       ];
       bDefs.forEach(b => hoodGroup.add(createDetailedBuilding(b)));
+      collectFacade(bDefs);
       hoodGroup.add(createRooftopWaterTower(360, 520, 240));
 
     } else if (hoodKey === 'la') {
@@ -950,6 +1519,7 @@
         { x: 585, y: 510, w: 165, d: 84, h: 158, wallHex: 0xE76F51, trimHex: 0xFFF3B0, rows: 2, cols: 3, awningText: "TACOS & DONUTS", awningSub: "24 HR DRIVE-IN • ORANGE BANG", awningHex: 0xFB8500, fireEscape: false }
       ];
       bDefs.forEach(b => hoodGroup.add(createDetailedBuilding(b)));
+      collectFacade(bDefs);
       const spire = new THREE.Mesh(
         new THREE.CylinderGeometry(6, 12, 85, 12),
         new THREE.MeshStandardMaterial({ color: 0x00F5D4, emissive: 0x00F5D4, emissiveIntensity: 0.7 })
@@ -980,9 +1550,14 @@
         { x: 615, y: 510, w: 160, d: 84, h: 175, wallHex: 0xB56576, trimHex: 0xF2E8CF, rows: 3, cols: 3, hasStoop: true, fireEscape: false }
       ];
       bDefs.forEach(b => hoodGroup.add(createDetailedBuilding(b)));
+      collectFacade(bDefs);
       hoodGroup.add(createStreetTree(155, 418));
       hoodGroup.add(createStreetTree(525, 418));
     }
+
+    // Boards + props hang off the freshly built facades.
+    buildBillboards(hoodKey);
+    buildEraProps(hoodKey);
   }
 
   rebuildHoodDiorama('brooklyn');
@@ -1274,6 +1849,7 @@
 
     scene.add(g);
     capMeshes.set(id, g);
+    capParts.set(id, { skirt, wax, penny });
     return g;
   }
 
@@ -1389,8 +1965,23 @@
       rebuildHoodDiorama(hoodKey);
     }
 
+    // Content packs can land after boot (fetch) and the player can swap blocks:
+    // refresh boards, era props and palette only when the content really changed.
+    const nost = nostApi();
+    if (nost) {
+      const bSig = boardSignature(nost);
+      if (bSig !== billboardSig || billboardGroup.children.length === 0) buildBillboards(hoodKey);
+      const pSig = propSignature(nost);
+      if (pSig !== propSig) buildEraProps(hoodKey);
+      applyNostalgiaPalette(nost);
+    }
+
     if (typeof currentSurface !== 'undefined' && surfaceColors[currentSurface]) {
       asphaltMat.color.setHex(surfaceColors[currentSurface]);
+      // The block's palette owns the asphalt tone (era-true tar, sun-bleached, etc).
+      if (currentSurface === 'asphalt' && asphaltTint) {
+        asphaltMat.color.lerp(scratchColor.set(asphaltTint), 0.6);
+      }
       asphaltMat.roughness = currentSurface === 'marble' ? 0.18 : (currentSurface === 'gym' ? 0.3 : 0.76);
     }
 
@@ -1438,7 +2029,9 @@
     jackMeshes.forEach(m => { m.visible = false; });
 
     if (mode === 'skully' && typeof skullyCap !== 'undefined') {
-      const playerCap = getOrCreateCapMesh('player_cap', '#FF2A54', '#FFD166');
+      const fit = (nost && typeof nost.capColors === 'function') ? nost.capColors() : null;
+      const playerCap = getOrCreateCapMesh('player_cap', (fit && fit.fill) || '#FF2A54', (fit && fit.stroke) || '#FFD166');
+      if (fit) tintCap('player_cap', fit.fill, fit.stroke);
       playerCap.visible = true;
       const p3 = to3D(skullyCap.x, skullyCap.y);
       playerCap.position.set(p3.x, p3.y, 1);

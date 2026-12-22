@@ -1536,6 +1536,205 @@
       text-shadow: none !important;
     }
 
+    /* ===================================================================
+       NOSTALGIA DECK — block picker, outfit locker, Top & Marble cabinet
+       Same paper/ink language as the cabinet: 2px ink borders, 44px targets.
+       =================================================================== */
+    .block-picker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1 1 240px;
+    }
+    .block-picker label {
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #5C4B40;
+    }
+    #blockSwitcher {
+      min-height: 44px;
+      max-width: 100%;
+      min-width: 0;
+      flex: 1 1 150px;
+      padding: 0 10px;
+      border: 2px solid #1C1613;
+      border-radius: 10px;
+      background: #FFFDF8;
+      color: #1C1613;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 0.82rem;
+      box-shadow: 2px 2px 0 #1C1613;
+      cursor: pointer;
+    }
+    #blockPickerMeta {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #6B5B4E;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .nostalgia-deck {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+      min-width: 0;
+    }
+    @media (max-width: 780px) {
+      .nostalgia-deck { grid-template-columns: minmax(0, 1fr); }
+    }
+    .nost-panel {
+      min-width: 0;
+      background: linear-gradient(180deg, #FFFDF6 0%, #FDF3DA 100%);
+      border: 2.5px solid #1C1613;
+      border-radius: 14px;
+      box-shadow: 4px 4px 0 #1C1613;
+      overflow: hidden;
+    }
+    .nost-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      min-height: 44px;
+      padding: 6px 10px;
+      border: 0;
+      border-bottom: 2px solid #1C1613;
+      background: #FFE9A8;
+      color: #1C1613;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 900;
+      font-size: 0.82rem;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      text-align: left;
+    }
+    .nost-head.collapsed { border-bottom: 0; }
+    .nost-head:focus-visible,
+    .nost-card:focus-visible,
+    #blockSwitcher:focus-visible {
+      outline: 3px solid #0F4C5C;
+      outline-offset: 2px;
+    }
+    .nost-head-meta {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #7A2E12;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+    .nost-body { padding: 8px; min-width: 0; }
+    .nost-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      min-height: 132px;
+    }
+    .nost-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-width: 0;
+      min-height: 64px;
+      padding: 6px 8px;
+      border: 2px solid #1C1613;
+      border-radius: 10px;
+      background: #FFFDF8;
+      color: #1C1613;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 #1C1613;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    button.nost-card:hover { transform: translateY(-1px); }
+    .nost-card.selected {
+      background: #F4C430;
+      box-shadow: 3px 3px 0 #7A2E12;
+    }
+    .nost-card.collectible {
+      cursor: default;
+      box-shadow: none;
+      position: relative;
+    }
+    .nost-card.collectible.locked { opacity: 0.62; }
+    .nost-card.collectible.owned { background: #EAF6E6; border-color: #1B7A43; }
+    .nost-card-head { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .nost-card-name {
+      font-weight: 900;
+      font-size: 0.74rem;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+    .nost-card-sub {
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: #5C4B40;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+    .nost-card-meta {
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: #7A6A5C;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+    .nost-cap {
+      display: inline-block;
+      flex: 0 0 auto;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--cap-rim, #1C1613);
+      background: var(--cap-fill, #F4C430);
+    }
+    .nost-orb {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid #1C1613;
+      background: var(--orb, radial-gradient(circle at 34% 30%, #fff 0 18%, #ffb703 18% 60%, #b5651d 60%));
+      font-size: 0.7rem;
+      line-height: 1;
+    }
+    .nost-state {
+      margin-top: auto;
+      font-size: 0.6rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: #7A2E12;
+    }
+    .nost-card.collectible.owned .nost-state { color: #1B7A43; }
+    .nost-note {
+      margin: 6px 0 0;
+      font-size: 0.66rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #4A3C31;
+    }
+    .nost-drop-line {
+      margin: 4px 0 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: #7A2E12;
+    }
+
   </style>
 </head>
 <body>
@@ -1571,6 +1770,11 @@
       <div class="arcade-cabinet">
         <!-- Studio Top Deck with Active Block & Turf Pill + Instant Drawer -->
         <div class="studio-top-deck">
+          <div class="block-picker">
+            <label for="blockSwitcher">Block</label>
+            <select id="blockSwitcher" aria-label="Choose your neighborhood block and era"></select>
+            <span id="blockPickerMeta" aria-live="polite">Brooklyn · 1984</span>
+          </div>
           <button type="button" class="turf-Summary-pill" onclick="document.getElementById('turfDrawer').classList.toggle('open')">
             <span>🌇 <strong id="activeBlockBadge">Brooklyn '84</strong> • <span id="activeSurfaceBadge">Asphalt / Sun</span></span>
             <span style="color:#E04724;">⚙️ Block & Turf ▾</span>
@@ -1649,6 +1853,32 @@
             <button type="button" class="ctrl-btn" onclick="resetCurrentGame()">↺ Fresh Chalk</button>
             <button type="button" class="ctrl-btn" id="btnAudioToggle" onclick="toggleSound()">🔊 SFX: ON</button>
           </div>
+        </div>
+
+        <!-- NOSTALGIA DECK: era outfits and the Top & Marble cabinet, fed by data/nostalgia/<pack>.json -->
+        <div class="nostalgia-deck" id="nostalgiaDeck">
+          <section class="nost-panel" aria-labelledby="lockerToggle">
+            <button type="button" class="nost-head" id="lockerToggle" aria-expanded="true" aria-controls="lockerBody">
+              <span>🧥 Outfit Locker</span>
+              <span class="nost-head-meta" id="lockerMeta">street clothes</span>
+            </button>
+            <div class="nost-body" id="lockerBody">
+              <div class="nost-grid" id="lockerGrid" role="group" aria-label="Outfits from this block"></div>
+              <p class="nost-note" id="lockerNote">Pick a fit — your bottlecap token takes its colors onto the street.</p>
+            </div>
+          </section>
+
+          <section class="nost-panel" aria-labelledby="cabinetToggle">
+            <button type="button" class="nost-head" id="cabinetToggle" aria-expanded="true" aria-controls="cabinetBody">
+              <span>🔵 Top &amp; Marble Cabinet</span>
+              <span class="nost-head-meta" id="cabinetMeta">0 owned</span>
+            </button>
+            <div class="nost-body" id="cabinetBody">
+              <ul class="nost-grid" id="cabinetGrid" aria-label="Marbles and tops from this block"></ul>
+              <p class="nost-drop-line" id="cabinetDropLine">2 drops left today</p>
+              <p class="nost-note" id="cabinetNote">A personal best or a 3-in-a-row streak turns over one marble or top from this block.</p>
+            </div>
+          </section>
         </div>
       </div>
 
@@ -2221,12 +2451,23 @@
     function switchHood(hoodKey, btn) {
       if (!HOODS[hoodKey]) return;
       currentHood = hoodKey;
-      document.querySelectorAll('.hood-btn[data-hood]').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
+      // Keep the drawer pills and the top-deck selector pointing at the same block.
+      const pills = document.querySelectorAll('.hood-btn[data-hood]');
+      const target = btn || document.querySelector('.hood-btn[data-hood="' + hoodKey + '"]');
+      pills.forEach(b => b.classList.toggle('active', b === target));
+      // Content packs own the palette, boards, props and era lines for this block.
+      if (window.AsphaltNostalgia && window.AsphaltNostalgia.setHood) {
+        window.AsphaltNostalgia.setHood(hoodKey);
+      }
       updateTurfSummaryPill();
       flashMessage(HOODS[hoodKey].name);
       playChord();
-      announce('hood', hoodKey);
+      // Era announcer: the pack's own slang line if it has one, else the hood recording.
+      let spoke = false;
+      if (window.AsphaltNostalgia && window.AsphaltNostalgia.speakSlang) {
+        spoke = !!window.AsphaltNostalgia.speakSlang('entry');
+      }
+      if (!spoke) announce('hood', hoodKey);
     }
 
     // =========================================================================
@@ -2320,7 +2561,9 @@
         pueblo: ['Pueblo, Colorado, eighty-six — Bessemer steel-mill pride and high-sunshine neighborhood courts.']
       }
     };
-    // Studio recording per event (49 human OpenAI gpt-4o-mini-tts MP3s in assets/voice/).
+    // Performance per event: 49 recorded lines in assets/voice_human/ (44.1kHz mono, -16 LUFS,
+    // rendered locally with Piper). Drop-in replacements recorded by real people go here first:
+    // tools/voice-studio.html writes files with these exact keys.
     const ANNOUNCER_CLIPS = {
       'marbles:intro': 'mode_marbles',
       'marbles:keepsie': 'marbles_knock', 'marbles:ringclear': 'marbles_clear',
@@ -2344,7 +2587,7 @@
       if (typeof Audio === 'undefined') return false;
       try {
         if (activeClip) activeClip.pause();
-        activeClip = new Audio('./assets/voice/' + name + '.mp3');
+        activeClip = new Audio('./assets/voice_human/' + name + '.mp3');
         activeClip.volume = 0.95;
         const p = activeClip.play();
         if (p && typeof p.catch === 'function') p.catch(() => {});
@@ -2355,17 +2598,35 @@
       const cap = document.getElementById('announcerCaption');
       if (cap) { cap.textContent = text; cap.hidden = false; clearTimeout(cap._t); cap._t = setTimeout(() => { cap.hidden = true; }, 3800); }
       if (!announcerOn) return;
-      // Real browsers: play the studio recording. Speech-synth fallback only where Audio is unavailable.
+      // A studio recording wins when one exists for this beat; otherwise the
+      // browser's own speech engine reads the line (local, offline, no cost).
       if (clip && playClip(clip)) return;
-      if (typeof Audio !== 'undefined') return;
-      if (!('speechSynthesis' in window)) return;
-      try {
-        const u = new SpeechSynthesisUtterance(text);
-        u.rate = 1.05; u.pitch = 1.1; u.volume = 0.9;
-        speechSynthesis.cancel();
-        speechSynthesis.speak(u);
-      } catch (e) { /* caption still shows */ }
+      speakLocal(text);
     }
+
+    // Local speech. Only fires after the player has interacted once, so the
+    // browser never blocks audio or complains about autoplay.
+    function speakLocal(text) {
+      if (!text || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
+      try {
+        if (navigator.userActivation && navigator.userActivation.hasBeenActive === false) return;
+      } catch (e) { /* older browsers: no userActivation, let it try */ }
+      try {
+        var msg = new SpeechSynthesisUtterance(text);
+        msg.rate = 1.03;
+        msg.pitch = 1.05;
+        msg.volume = 0.95;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(msg);
+      } catch (e) { /* caption already shown */ }
+    }
+
+    // Bridge for the era packs (assets/nostalgia.js): the pack owns the words and
+    // says whether an existing studio recording covers them.
+    window.__asphaltAnnounce = function (text, audioKey) {
+      speakLine(String(text || ''), typeof audioKey === 'string' ? audioKey : '');
+    };
+
     function announce(mode, key) {
       const pool = (ANNOUNCER_LINES[mode] || {})[key];
       if (!pool || !pool.length) return;
@@ -2393,16 +2654,59 @@
       if (targetText) document.getElementById('hudTarget').textContent = targetText;
       // LiveOps economy tap: snapshot the run's score for the wallet payout.
       if (window.AsphaltSystems) window.AsphaltSystems.noteScore(currentMode, score, streak);
+      // Nostalgia reward rule: a personal best or a 3-in-a-row turns over a marble/top.
+      if (window.AsphaltNostalgia && window.AsphaltNostalgia.notePlay) {
+        const dropped = window.AsphaltNostalgia.notePlay(currentMode, score, streak);
+        if (dropped && dropped.drop && dropped.drop.item) {
+          const kind = dropped.drop.kind === 'tops' ? 'TOP' : 'MARBLE';
+          flashMessage('★ ' + kind + ' FOUND: ' + String(dropped.drop.item.name || '').toUpperCase() + ' — CABINET');
+          spawnParticles(canvas.width / 2, canvas.height * 0.34, '#F4C430', 24);
+          playChord();
+          if (window.AsphaltNostalgia.speakSlang) {
+            window.AsphaltNostalgia.speakSlang(dropped.best ? 'best' : 'streak');
+          }
+        }
+      }
     }
 
     function selectSkin(id, fill, stroke, btn) {
       skinFill = fill;
       skinStroke = stroke;
       document.querySelectorAll('.skin-chip').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
+      if (btn) btn.classList.add('selected');
       playChord();
       spawnParticles(canvas.width / 2, canvas.height / 2, fill, 22);
     }
+
+    // The outfit locker publishes its palette here: the 2D bottlecap and the 3D
+    // token both read it, so an equipped fit is visible out on the street.
+    window.addEventListener('asphalt:outfit', function (ev) {
+      const d = (ev && ev.detail) || {};
+      if (!d.fill || !d.stroke) return;
+      skinFill = d.fill;
+      skinStroke = d.stroke;
+      document.querySelectorAll('.skin-chip').forEach(b => b.classList.remove('selected'));
+      flashMessage('FIT: ' + String(d.name || '').toUpperCase());
+      playChord();
+      spawnParticles(canvas.width / 2, canvas.height / 2, d.fill, 20);
+    });
+
+    // Called by assets/nostalgia.js once the packs have settled (loaded or not).
+    window.__asphaltAfterPacks = function () {
+      if (!window.AsphaltNostalgia) return;
+      const n = window.AsphaltNostalgia;
+      const p = n.currentPack ? n.currentPack() : null;
+      // The player may have left the game on another block: bring the cabinet,
+      // the billboards and the sky back to that block instead of Brooklyn.
+      try {
+        const hood = n.hoodForPack ? n.hoodForPack(n.current) : null;
+        if (hood && typeof currentHood !== 'undefined' && currentHood !== hood && typeof switchHood === 'function') {
+          switchHood(hood, document.querySelector('.hood-btn[data-hood="' + hood + '"]'));
+        }
+      } catch (e) { /* a stuck restore must not break boot */ }
+      if (p && p.city) flashMessage(String(p.city).toUpperCase() + ' · ' + p.era);
+      if (n.speakSlang) n.speakSlang('entry');
+    };
 
     // Draw Sculpted 1970s/80s Classic Brougham Cruiser with Metallic Sheen, Headlight Beams & Whitewalls
     function drawVintageCruiser(x, y, bodyCol, roofCol, labelText) {
@@ -4879,5 +5183,11 @@ ${duelUrl}`;
 <!-- === ASPHALT ENGAGEMENT & VIRAL DUEL ENGINE END === -->
 <!-- Zero-cost LiveOps / wallet / daily streak / local-only telemetry (localStorage 'asphalt.v1') -->
 <script src="./assets/systems.js"></script>
+<script src="./assets/nostalgia.js"></script>
+<!-- Engagement loop: ghost-duel links, shareable result cards, daily block challenge, family league.
+     All local: no network calls, no accounts. -->
+<script src="./assets/duel.js"></script>
+<script src="./assets/engagement.js"></script>
+<script src="./assets/sharecard.js"></script>
 </body>
 </html>
