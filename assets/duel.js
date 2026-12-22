@@ -53,7 +53,9 @@
 
   function normMode(value) {
     var s = strip(value, 32).toLowerCase().replace(/[ _-]/g, '');
-    return MODE_ALIASES[s] || 'skully';
+    // Own-property check: 'constructor' / '__proto__' / 'toString' are inherited keys that
+    // would otherwise pass the alias lookup and return a Function where a mode string belongs.
+    return Object.prototype.hasOwnProperty.call(MODE_ALIASES, s) ? MODE_ALIASES[s] : 'skully';
   }
 
   function normHood(value) {

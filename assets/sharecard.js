@@ -98,7 +98,9 @@
 
   function normHood(raw) {
     var s = String(raw == null ? '' : raw).toLowerCase().replace(/[^a-z]/g, '');
-    return HOODS[s] ? s : 'brooklyn';
+    // Own-property check only: 'constructor' is inherited from Object.prototype and is truthy,
+    // which used to pass the whitelist and then throw on hoodInfo.sky.
+    return Object.prototype.hasOwnProperty.call(HOODS, s) ? s : 'brooklyn';
   }
 
   function dateLabel(ms) {
@@ -122,7 +124,7 @@
     var hood = normHood(s.hood !== undefined ? s.hood : s.neighborhood);
     var score = clampInt(s.score, 0, 99999999, 0);
     var streak = clampInt(s.streak, 0, 999, 0);
-    var badgeKey = s.badge && BADGES[s.badge] ? s.badge : (s.best ? 'pb' : 'card');
+    var badgeKey = (s.badge && Object.prototype.hasOwnProperty.call(BADGES, s.badge)) ? s.badge : (s.best ? 'pb' : 'card');
     var hoodInfo = HOODS[hood];
     var line = typeof s.line === 'string' && s.line ? s.line.slice(0, 96) : pickLine({ mode: mode, score: score, hood: hood, badge: badgeKey });
     var handle = normHandle(s.handle) || 'A NEIGHBOR';

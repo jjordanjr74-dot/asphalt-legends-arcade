@@ -962,7 +962,10 @@
         live.score = v.score;
         live.streak = v.streak || live.streak;
       } else if (v.score < live.score) {
-        finishRun();
+        // A mid-run penalty is not the end of a run: the Marbles foul does score -= 25, which
+        // used to bank the run mid-play and then bank it again at the real end (double rewards).
+        // Only a drop to zero is a reset worth finishing.
+        if (v.score === 0) finishRun();
         live.score = v.score;
       } else if (v.streak !== null) {
         live.streak = Math.max(live.streak, v.streak);
