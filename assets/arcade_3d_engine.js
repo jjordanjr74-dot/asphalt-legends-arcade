@@ -1,5 +1,5 @@
 /**
- * ASPHALT LEGENDS — TOP-25 APP (MONOPOLY GO! STYLE) 100% 3D ICONIC CITYSCAPE & BOARD ENGINE
+ * STREET CLASSICS — TOP-25 APP (MONOPOLY GO! STYLE) 100% 3D ICONIC CITYSCAPE & BOARD ENGINE
  * Zero mixed 2D/3D flatness: WebGL renders the full 3D iconic street block, landmark architecture,
  * animated 3D cruisers, elevated trains, palm trees, water towers, hydrant geysers, and 3D tokens.
  * The 2D overlay canvas is 100% transparent outside the chalk board decals & slingshot aim lines.

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Release gate for the Asphalt Legends street-arcade build.
+ * Release gate for the Street Classics street-arcade build.
  *
  *   node tests/gate.mjs            # gate the real build
  *   node tests/gate.mjs --selftest  # prove the gate can go red (injected runtime error)

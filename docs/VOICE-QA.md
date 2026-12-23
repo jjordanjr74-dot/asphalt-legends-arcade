@@ -1,4 +1,4 @@
-# Voice + copy QA — Asphalt Legends: Street Arcade
+# Voice + copy QA — Street Classics: Street Arcade
 
 Two gates guard the announcer: one for the audio files, one for the words in them.
 

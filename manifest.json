@@ -1,6 +1,6 @@
 {
-  "name": "Asphalt Legends: 3-in-1 Street Game Arcade",
-  "short_name": "AsphaltLegends",
+  "name": "Street Classics: 3-in-1 Street Game Arcade",
+  "short_name": "StreetClassics",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#FAF6F0",

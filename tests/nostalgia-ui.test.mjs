@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Asphalt Legends — NOSTALGIA UI CONTRACT TEST
+ * Street Classics — NOSTALGIA UI CONTRACT TEST
  * ---------------------------------------------------------------------------
  * Drives the real page (same approach as gate.mjs) and asserts the behaviour
  * the nostalgia pack work is supposed to deliver:

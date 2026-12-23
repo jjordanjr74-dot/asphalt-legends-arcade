@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asphalt-legends-v6-heritage';
+const CACHE_NAME = 'street-classics-v7-heritage';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './api/tools.json', './assets/arcade_3d_engine.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

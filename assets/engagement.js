@@ -1,5 +1,5 @@
 /* ============================================================================
- * Asphalt Legends Arcade — zero-cost engagement layer
+ * Street Classics Arcade — zero-cost engagement layer
  * ----------------------------------------------------------------------------
  *  a) Block Party: a daily 3-goal card derived deterministically from the UTC
  *     date (same date = same card on every device, no server, no A/B service),
@@ -1027,7 +1027,7 @@
 
     function receiptFor(run) {
       var modeLabel = { skully: 'Skully', foursquare: 'Four Square', stoopball: 'Stoop Ball', marbles: 'Marbles', jacks: 'Bocce Jacks' }[run.mode] || run.mode;
-      return '🏆 ASPHALT LEGENDS · BLOCK DUEL\n' +
+      return '🏆 STREET CLASSICS · BLOCK DUEL\n' +
         '🕹️ ' + modeLabel + ' · ' + run.mode.toUpperCase() + '\n' +
         '🔥 Score to beat: ' + fmt(run.score) + ' PTS' + (run.streak ? ' (' + run.streak + '🔥 streak)' : '') + '\n' +
         '👉 ' + (root.AsphaltDuel ? root.AsphaltDuel.toUrl(run) : '');

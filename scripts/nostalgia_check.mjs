@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Nostalgia pack gate for Asphalt Legends Arcade.
+ * Nostalgia pack gate for Street Classics Arcade.
  * ---------------------------------------------------------------------------
  * Validates every data/nostalgia/*.json pack against SCHEMA CONTRACT v1 and the
  * era-authenticity rules (no anachronisms, no modern-tech tokens, no profanity,

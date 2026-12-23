@@ -1,4 +1,4 @@
-# Voice Recording Guide — Asphalt Legends
+# Voice Recording Guide — Street Classics
 
 Everything here is free, uses the phone you already have, and ends with the exact files the game plays. The studio is `tools/voice-studio.html`; the script is `assets/voice_human/script.json`; the game loads `assets/voice/<key>.mp3`.
 
@@ -77,21 +77,21 @@ The studio never uploads anything; the audio stays in the browser until you down
 
 **Ask, plainly, and cover these four points:**
 
-1. **What it is:** a free browser street-game called Asphalt Legends, with the voice files stored in the project's `assets/voice/` folder.
+1. **What it is:** a free browser street-game called Street Classics, with the voice files stored in the project's `assets/voice/` folder.
 2. **Where it can appear:** the game, the project repo, and promotional clips of the game. If the repo is public, say so.
 3. **What they get:** credit by the name they choose, or no name. There is no payment. Do not imply one.
 4. **How to withdraw:** name a person and a way to reach them. If they withdraw, delete their `<key>.mp3` files and their manifest entries and re-record with another voice; tell them that copies already downloaded, cached, or forked cannot be recalled.
 
 A simple release note, kept in `docs/` or with the takes:
 
-> I, ______________________, agree that recordings of my voice made on __________ may be used in the Asphalt Legends browser game, its repository, and promotional material for the game. I understand I will be credited as ______________________ and that I can withdraw by contacting ______________________, after which the recordings will be removed from the project. Parent/guardian (if under 18): ______________________
+> I, ______________________, agree that recordings of my voice made on __________ may be used in the Street Classics browser game, its repository, and promotional material for the game. I understand I will be credited as ______________________ and that I can withdraw by contacting ______________________, after which the recordings will be removed from the project. Parent/guardian (if under 18): ______________________
 
 Keep the signed note or a recorded verbal "yes, you can use this, credit me as ___" with the session. For minors, the guardian signs or says it on the recording, and the kid agrees too.
 
 **Credit block** for the project (add it wherever the game credits live, or in this guide's appendix):
 
 ```
-Voice cast — Asphalt Legends
+Voice cast — Street Classics
 ash ...... [name]
 hype ..... [name]
 oldhead .. [name]
