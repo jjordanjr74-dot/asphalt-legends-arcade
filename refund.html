@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; form-action 'none'" />
+  <title>Refunds — Street Classics</title>
+  <meta name="description" content="Refund policy for Street Classics. Nothing is for sale yet; when it is, digital unlocks are refundable on request." />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <meta name="theme-color" content="#D94E28" />
+  <style>
+    :root { --paper:#FAF3E3; --card:#FFFDF8; --ink:#1C1613; --ink2:#3E332C; --accent:#D94E28; --teal:#0F4C5C; --border:#D8C7A8; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:"Segoe UI",system-ui,sans-serif; line-height:1.6; }
+    .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+    header { border-bottom:3px solid var(--ink); padding-bottom:14px; margin-bottom:26px; }
+    .kicker { font-size:0.72rem; font-weight:800; letter-spacing:0.1em; color:var(--accent); text-transform:uppercase; }
+    h1 { font-size:clamp(1.6rem,4vw,2.3rem); margin:6px 0 4px; }
+    .updated { font-size:0.85rem; color:var(--ink2); font-weight:600; }
+    h2 { font-size:1.15rem; margin:28px 0 8px; }
+    p, li { color:var(--ink2); }
+    a { color:var(--ink); }
+    .note { background:var(--card); border:2.5px solid var(--ink); border-radius:16px; padding:14px 16px; margin:18px 0; }
+    ol li, ul li { margin-bottom:6px; }
+    nav.pages { display:flex; gap:10px; flex-wrap:wrap; margin:22px 0 0; }
+    nav.pages a { background:var(--card); border:2px solid var(--ink); border-radius:999px; padding:8px 14px; text-decoration:none; font-size:0.9rem; color:var(--ink); }
+    nav.pages a[aria-current="page"] { background:var(--ink); color:var(--paper); }
+    footer { margin-top:36px; border-top:2px solid var(--border); padding-top:14px; font-size:0.85rem; color:var(--ink2); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="kicker">Street Classics</div>
+      <h1>Refunds</h1>
+      <div class="updated">Last updated: 2026-12-22</div>
+      <nav class="pages" aria-label="Legal pages">
+        <a href="index.html">Back to the game</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="refund.html" aria-current="page">Refunds</a>
+      </nav>
+    </header>
+
+    <div class="note">
+      <p><strong>Right now: nothing is for sale, so there is nothing to refund.</strong> Checkout is switched off while the game is unfinished. If you believe you were charged for Street Classics, treat that as an error and contact us using §5 — there is no charge we would consider valid at this time.</p>
+    </div>
+
+    <h2>1. What was sold, and what will be</h2>
+    <p>The game sells <strong>cosmetic unlocks and optional pass tiers</strong> — vintage bottlecap skins, locker bundles, streak shields and a family pass. It does not sell ranks, scores, or the ability to win. Everything that decides a game is free.</p>
+
+    <h2>2. The policy once sales open</h2>
+    <ul>
+      <li><strong>14 days, no questions.</strong> Any digital unlock can be refunded on request within 14 days of purchase, whether or not you used it.</li>
+      <li><strong>Faulty or not delivered:</strong> refunded in full at any time — if an unlock does not appear, or the game will not run on your device.</li>
+      <li><strong>Accidental purchase by a child:</strong> refunded in full. No argument, no proof needed. Tell us it was a kid and we will reverse it.</li>
+      <li><strong>After 14 days:</strong> refunds are at our discretion, but a broken unlock is always covered.</li>
+    </ul>
+
+    <h2>3. How a refund is paid</h2>
+    <p>Refunds go back to the original payment method through Stripe, the payment processor. We cannot send a refund to a different card, and Stripe's own processing time (typically 5–10 business days) applies. Nothing is charged to process a refund.</p>
+
+    <h2>3a. What we will never do</h2>
+    <p>We will never ask for your card number, a one-time code, or a "verification payment" to issue a refund. Refunds never require you to pay anything first.</p>
+
+    <h2>4. Purchases made by mistake, or by a child</h2>
+    <p>The game puts a parent/guardian confirmation step in front of every buy button on purpose. If it was still clicked through by a child, that is on us, not on the family: say so and the payment is reversed.</p>
+
+    <h2>5. How to ask</h2>
+    <p>Open an issue at <a href="https://github.com/jjordanjr74-dot/asphalt-legends-arcade/issues" target="_blank" rel="noopener">github.com/jjordanjr74-dot/asphalt-legends-arcade/issues</a> with the date of purchase and the email used at checkout. Do not post card details anywhere; we do not need them, and a public issue is the wrong place for them.</p>
+
+    <h2>6. Before sales open — what is still missing here</h2>
+    <p>This page has to name <strong>the seller entity and a private contact address</strong> before any payment is taken, and the site has to show the price and the seller at the point of sale. Both are recorded as open items in <code>docs/COMMERCE-TODO.md</code> in the project repository. Until they are done, checkout stays closed — the refund policy above describes what will apply, not a live service.</p>
+
+    <footer>
+      <p>Street Classics — free street-game arcade. See also <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy</a>.</p>
+    </footer>
+  </div>
+</body>
+</html>

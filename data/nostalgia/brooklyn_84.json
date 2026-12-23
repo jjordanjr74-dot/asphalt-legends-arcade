@@ -1,0 +1,542 @@
+{
+  "pack": "brooklyn_84",
+  "city": "Brooklyn",
+  "era": 1984,
+  "palette": {
+    "asphalt": "#3b3f45",
+    "sky": "#f0b27a",
+    "accent": "#d94f30"
+  },
+  "billboards": [
+    {
+      "id": "bb_bk_cola",
+      "text": "ICE COLD · TAKE THE TRAIN HOME",
+      "brand": "Kingsboro Cola",
+      "era": 1984,
+      "colors": ["#a51c1c", "#f7ecd8"],
+      "tilt_deg": 0
+    },
+    {
+      "id": "bb_bk_malt",
+      "text": "SMOOTH · SLOW · AFTER HOURS",
+      "brand": "Brownstone Malt",
+      "era": 1984,
+      "colors": ["#4a2a12", "#d8a648"],
+      "tilt_deg": -4
+    },
+    {
+      "id": "bb_bk_sneaker",
+      "text": "RUN THE COURT · ALL SIZES · LAYAWAY",
+      "brand": "Flatbush Flyers",
+      "era": 1984,
+      "colors": ["#1c3f74", "#f2f0e6"],
+      "tilt_deg": 3
+    },
+    {
+      "id": "bb_bk_tape",
+      "text": "90-MINUTE TAPES · TWO FOR FIVE",
+      "brand": "Deckhand Cassette",
+      "era": 1984,
+      "colors": ["#20242b", "#e8c547"],
+      "tilt_deg": 0
+    },
+    {
+      "id": "bb_bk_hair",
+      "text": "PRESSED AND LAYERED · WALK-INS WELCOME",
+      "brand": "Gold Crown Hair Studio",
+      "era": 1983,
+      "colors": ["#6b1f4a", "#e6c86a"],
+      "tilt_deg": 5
+    },
+    {
+      "id": "bb_bk_radio",
+      "text": "ALL REQUESTS NOON TO TWO · 92.7",
+      "brand": "WBKX The Block",
+      "era": 1984,
+      "colors": ["#111827", "#e04a2f"],
+      "tilt_deg": 0
+    },
+    {
+      "id": "bb_bk_bodega",
+      "text": "COLD SODA · LOOSE CHANGE · NO CREDIT",
+      "brand": "Los Hermanos Grocery",
+      "era": 1984,
+      "colors": ["#1f6b3a", "#f4e6b8"],
+      "tilt_deg": -2
+    },
+    {
+      "id": "bb_bk_laundry",
+      "text": "WASH · DRY · FOLD · AND THE NEWS",
+      "brand": "Suds and Sons Laundromat",
+      "era": 1982,
+      "colors": ["#25506b", "#f1f5f7"],
+      "tilt_deg": 0
+    },
+    {
+      "id": "bb_bk_cinema",
+      "text": "NOW SHOWING · ONE WEEK ONLY",
+      "brand": "Kingsway Twin Cinema",
+      "era": 1984,
+      "colors": ["#4d1220", "#e9d59a"],
+      "tilt_deg": 0
+    }
+  ],
+  "outfits": [
+    {
+      "id": "of_bk_rope",
+      "name": "Double-Dutch Ready",
+      "desc": "Ponytail with two barrettes, jeans rolled once at the ankle, and the good sneakers saved until the rope turns. Rope calluses are a badge, not a problem.",
+      "era": 1984,
+      "parts": {
+        "top": "Knit tank with a windbreaker tied at the waist",
+        "bottom": "Jeans rolled to the ankle, iron-on patch on the knee",
+        "shoes": "High-top canvas sneakers, white toe cap",
+        "accessory": "Two plastic barrettes and a knotted rope carried in a milk crate"
+      },
+      "culturally_from": "Brooklyn double-dutch teams, the ones that practice on Eastern Parkway until the lights come on"
+    },
+    {
+      "id": "of_bk_stoop",
+      "name": "Stoop Regular",
+      "desc": "House dress and terry slippers at six, a folding chair dragged to the rail by seven, and a running commentary on every car that comes down the block.",
+      "era": 1983,
+      "parts": {
+        "top": "Housedress with a cardigan over it",
+        "bottom": "Same housedress, hem let out twice",
+        "shoes": "Terry-cloth slippers with a hard sole for the steps",
+        "accessory": "Reading glasses on a chain, church fan from the funeral home"
+      },
+      "culturally_from": "The stoop as living room — the grandmothers who hold the block together and know whose car that is"
+    },
+    {
+      "id": "of_bk_chess",
+      "name": "Corner Chess",
+      "desc": "Folded cap, short-sleeve button-up, and a soda kept off the board so nobody's bishop gets baptized. The milk crate is the table; the argument is the game.",
+      "era": 1984,
+      "parts": {
+        "top": "Short-sleeve button-up, two buttons open",
+        "bottom": "Pressed slacks, no belt loop wasted",
+        "shoes": "Loafers with a penny in the slot",
+        "accessory": "Folded cap, plastic chessmen in a drawstring bag"
+      },
+      "culturally_from": "The chess tables and crate games run by older men on the corner, who will let you lose for free"
+    },
+    {
+      "id": "of_bk_dj",
+      "name": "Park-Jam DJ",
+      "desc": "Tracksuit zipped to the collar, glasses with a gold brow bar, and one turntable case carried like a briefcase because it is one.",
+      "era": 1984,
+      "parts": {
+        "top": "Zip tracksuit jacket, sleeves pushed up",
+        "bottom": "Matching track pants, cuff over the sneaker",
+        "shoes": "Shell-toe leather sneakers, laces tucked",
+        "accessory": "Gold-brow glasses, headphones around the neck, crate of records"
+      },
+      "culturally_from": "Park-jam and block-party DJs carrying their own sound from Bed-Stuy to Fort Greene"
+    },
+    {
+      "id": "of_bk_sunday",
+      "name": "Sunday Best",
+      "desc": "Pressed slacks, a hat with a feather, and patent leather that gets wiped down with a sock before the doors open.",
+      "era": 1984,
+      "parts": {
+        "top": "Wool suit jacket over a white shirt",
+        "bottom": "Slacks pressed to a line, cuffed",
+        "shoes": "Patent leather lace-ups carried in a bag until the corner",
+        "accessory": "Felt hat with a feather, gloves in the pocket"
+      },
+      "culturally_from": "Sunday morning on the avenue — hats, gloves, and the walk to church in the good shoes"
+    },
+    {
+      "id": "of_bk_fresh",
+      "name": "Fresh Pair",
+      "desc": "New sneakers stay in the box until the corner, then get laced on the spot with the box handed to whoever is standing closest.",
+      "era": 1984,
+      "parts": {
+        "top": "Clean crew sweatshirt, sleeves pushed to the elbow",
+        "bottom": "Dark jeans, crease pressed with an iron",
+        "shoes": "Box-fresh white leather sneakers, worn out the door",
+        "accessory": "Toothbrush in the back pocket for the toe cap"
+      },
+      "culturally_from": "The first-day-of-school sneaker ritual, and the toothbrush kept for keeping them white"
+    },
+    {
+      "id": "of_bk_shift",
+      "name": "Shift Change",
+      "desc": "Utility jacket, work boots, and a thermos under the arm. Transit, sanitation, or the Navy Yard — the jacket says which without anybody asking.",
+      "era": 1982,
+      "parts": {
+        "top": "Utility jacket over a hooded sweatshirt",
+        "bottom": "Work pants with a reflective stripe",
+        "shoes": "Lace-up work boots, steel toe, mud at the welt",
+        "accessory": "Thermos, lunch bag, transit pass in the breast pocket"
+      },
+      "culturally_from": "The city-job families of Bed-Stuy and Red Hook — shift work that kept the block standing"
+    }
+  ],
+  "cars": [
+    {
+      "id": "car_bk_checker",
+      "name": "The Checker",
+      "year": 1978,
+      "make": "Checker",
+      "model": "Marathon",
+      "colors": ["#e8c33c", "#1a1a1a"],
+      "fact": "Production stopped in 1982, so by '84 every one on the avenue was a survivor with a rebuilt transmission and a story."
+    },
+    {
+      "id": "car_bk_monte",
+      "name": "Monte",
+      "year": 1979,
+      "make": "Chevrolet",
+      "model": "Monte Carlo",
+      "colors": ["#6d1c1c", "#121212"],
+      "fact": "Swivel bucket seats, a center console, and a nose that looked fast parked. Everybody's older cousin had one and would not let you drive it."
+    },
+    {
+      "id": "car_bk_impala",
+      "name": "Box Impala",
+      "year": 1983,
+      "make": "Chevrolet",
+      "model": "Impala",
+      "colors": ["#2c4a6b", "#ddd8c6"],
+      "fact": "The last body-on-frame Impala — the livery drivers bought them new, then bought each other's for parts."
+    },
+    {
+      "id": "car_bk_elcamino",
+      "name": "El Camino",
+      "year": 1980,
+      "make": "Chevrolet",
+      "model": "El Camino",
+      "colors": ["#7a5a24", "#f0ead6"],
+      "fact": "Half car, half truck, all Brooklyn: one week it hauls somebody's sheetrock, the next it hauls somebody's speakers."
+    },
+    {
+      "id": "car_bk_brougham",
+      "name": "Brougham",
+      "year": 1985,
+      "make": "Cadillac",
+      "model": "Brougham",
+      "colors": ["#8f7b4a", "#29231a"],
+      "fact": "The last of the big rear-drive sedans, with a diesel option that a lot of owners regretted and a trunk that swallowed a full grocery run."
+    },
+    {
+      "id": "car_bk_cutlass",
+      "name": "Cutlass",
+      "year": 1977,
+      "make": "Oldsmobile",
+      "model": "Cutlass Supreme",
+      "colors": ["#3f4a2c", "#e2dcc4"],
+      "fact": "Colonnade body, split grille, and a back seat that held four cousins on the way to Coney Island without anybody complaining."
+    },
+    {
+      "id": "car_bk_van",
+      "name": "Sound Van",
+      "year": 1979,
+      "make": "Ford",
+      "model": "Econoline",
+      "colors": ["#20303f", "#c9a227"],
+      "fact": "The block-party van: two speaker cabinets bolted where the back seats used to be, and an extension cord coiled by the door."
+    }
+  ],
+  "collectibles": {
+    "marbles": [
+      {
+        "id": "mb_bk_blueeye",
+        "name": "Bed-Stuy Cat's-Eye",
+        "style": "cat's-eye",
+        "era": 1984
+      },
+      {
+        "id": "mb_bk_swirl",
+        "name": "Carnival Swirl",
+        "style": "swirl",
+        "era": 1983
+      },
+      {
+        "id": "mb_bk_cleary",
+        "name": "Clearie",
+        "style": "clearie",
+        "era": 1982
+      },
+      {
+        "id": "mb_bk_bumble",
+        "name": "Bumblebee",
+        "style": "bumblebee",
+        "era": 1984
+      },
+      {
+        "id": "mb_bk_peewee",
+        "name": "Pee-Wee Shooter",
+        "style": "peewee",
+        "era": 1984
+      },
+      {
+        "id": "mb_bk_steelie",
+        "name": "Ball-Bearing Steelie",
+        "style": "steelie",
+        "era": 1980
+      },
+      {
+        "id": "mb_bk_onion",
+        "name": "Onion Skin",
+        "style": "onion skin",
+        "era": 1978
+      },
+      {
+        "id": "mb_bk_toothpaste",
+        "name": "Toothpaste Twister",
+        "style": "toothpaste",
+        "era": 1984
+      },
+      {
+        "id": "mb_bk_agate",
+        "name": "Bodega Agate",
+        "style": "agate",
+        "era": 1979
+      }
+    ],
+    "tops": [
+      {
+        "id": "tp_bk_peg",
+        "name": "Peg Top",
+        "material": "wood",
+        "era": 1978
+      },
+      {
+        "id": "tp_bk_whip",
+        "name": "Whip Top",
+        "material": "wood",
+        "era": 1979
+      },
+      {
+        "id": "tp_bk_tin",
+        "name": "Lithographed Tin Top",
+        "material": "tin",
+        "era": 1976
+      },
+      {
+        "id": "tp_bk_hum",
+        "name": "Humming Top",
+        "material": "metal",
+        "era": 1980
+      },
+      {
+        "id": "tp_bk_rack",
+        "name": "Bodega Rack Top",
+        "material": "plastic",
+        "era": 1984
+      },
+      {
+        "id": "tp_bk_fighter",
+        "name": "Maple Fighter Top",
+        "material": "wood",
+        "era": 1981
+      },
+      {
+        "id": "tp_bk_chalk",
+        "name": "Chalkware Top",
+        "material": "clay",
+        "era": 1975
+      }
+    ]
+  },
+  "slang": [
+    {
+      "id": "sl_bk_bond",
+      "line": "Word is bond.",
+      "meaning": "A promise that carries weight — my word is my guarantee.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_bk_son",
+      "line": "Son, you buggin'.",
+      "meaning": "You're not thinking straight. Said to a close friend, with no disrespect in it.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_bk_ill",
+      "line": "That rope routine was ill.",
+      "meaning": "The highest praise on the block — impressive, effortless, a little unfair.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_bk_fresh",
+      "line": "Fresh.",
+      "meaning": "Clean, sharp, brand new — for sneakers, a haircut, or a car that just got waxed.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_bk_def",
+      "line": "Def.",
+      "meaning": "Excellent. Delivered flat with a nod, never shouted.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_bk_fly",
+      "line": "That jacket is fly.",
+      "meaning": "Good-looking and worn with confidence.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_bk_wack",
+      "line": "That's wack.",
+      "meaning": "Weak, a letdown, not worth the walk down the block.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_bk_frontin",
+      "line": "Stop frontin'.",
+      "meaning": "Stop pretending to be something you're not.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_bk_sonned",
+      "line": "He got sonned.",
+      "meaning": "He was outplayed and then had to hear about it, usually at Four Square.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_bk_word",
+      "line": "What's the word?",
+      "meaning": "What's going on? The standard greeting at the top of the block.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_bk_knowwhat",
+      "line": "Know what I'm sayin'?",
+      "meaning": "Right? You follow? A question that is really an invitation to agree.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_bk_getlive",
+      "line": "Get live!",
+      "meaning": "Bring the energy up — what the DJ says when the crowd goes quiet.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_bk_jonesin",
+      "line": "I'm jonesin' for a quarter water.",
+      "meaning": "Craving something badly, and about to go find a dollar.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_bk_peace",
+      "line": "Peace.",
+      "meaning": "Goodbye and good will, said with two fingers off the brow.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_bk_clean",
+      "line": "Clean money!",
+      "meaning": "A perfect skully shot — the cap dropped in the box without touching a line.",
+      "audio_key": "box_hit"
+    },
+    {
+      "id": "sl_bk_sewer",
+      "line": "Sewer homer!",
+      "meaning": "A stoop-ball hit that cleared the last sewer — a block-length home run.",
+      "audio_key": "sewer_homer"
+    },
+    {
+      "id": "sl_bk_king",
+      "line": "King of the Block.",
+      "meaning": "Holder of the top square, until the next challenger takes the chalk line.",
+      "audio_key": "king_crowned"
+    },
+    {
+      "id": "sl_bk_sweep",
+      "line": "Sweep!",
+      "meaning": "All the jacks off the ground in one grab, and the ball caught on the bounce.",
+      "audio_key": "jacks_sweep"
+    }
+  ],
+  "props": [
+    {
+      "id": "pr_bk_boombox",
+      "name": "Boombox balanced on the stoop rail",
+      "era": 1984,
+      "placement": "stoop"
+    },
+    {
+      "id": "pr_bk_hydrant",
+      "name": "Hydrant opened with a sprinkler cap, water to the curb",
+      "era": 1984,
+      "placement": "street"
+    },
+    {
+      "id": "pr_bk_crate",
+      "name": "Milk crate chess table with two upturned buckets",
+      "era": 1984,
+      "placement": "street"
+    },
+    {
+      "id": "pr_bk_icecream",
+      "name": "Ice-cream truck idling with the chime on a loop",
+      "era": 1983,
+      "placement": "street"
+    },
+    {
+      "id": "pr_bk_payphone",
+      "name": "Pay phone with a chewed cord and a dime taped to the shelf",
+      "era": 1984,
+      "placement": "wall"
+    },
+    {
+      "id": "pr_bk_clothesline",
+      "name": "Clothesline across the alley, sheets snapping in the heat",
+      "era": 1982,
+      "placement": "wall"
+    },
+    {
+      "id": "pr_bk_antenna",
+      "name": "Rabbit-ear antenna wired to the fire escape",
+      "era": 1981,
+      "placement": "roof"
+    },
+    {
+      "id": "pr_bk_skully",
+      "name": "Thirteen-box skully grid chalked on the sidewalk",
+      "era": 1984,
+      "placement": "street"
+    },
+    {
+      "id": "pr_bk_casita",
+      "name": "Casita built on the vacant lot, flag painted on the plywood",
+      "era": 1984,
+      "placement": "street"
+    }
+  ],
+  "homes": [
+    {
+      "id": "hm_bk_brownstone",
+      "style": "brownstone",
+      "era": 1892,
+      "detail": "Four risers of stoop, an iron handrail worn smooth, and a parlor-floor window with lace that has been there longer than anyone living."
+    },
+    {
+      "id": "hm_bk_limestone",
+      "style": "limestone row house",
+      "era": 1905,
+      "detail": "Pale limestone front with a carved lintel, a shared areaway, and a basement door that would not close all the way since the flood."
+    },
+    {
+      "id": "hm_bk_walkup",
+      "style": "walk-up tenement",
+      "era": 1911,
+      "detail": "Four flights, one bathroom per floor, and a radiator that knocks twice before it delivers heat."
+    },
+    {
+      "id": "hm_bk_vinyl",
+      "style": "vinyl-sided two-family",
+      "era": 1968,
+      "detail": "Aluminum awning over the door, plastic shutters over the brick, and an intercom buzzer that only the second floor can hear."
+    },
+    {
+      "id": "hm_bk_painted",
+      "style": "painted limestone with a red stoop",
+      "era": 1898,
+      "detail": "Stoop painted fire-engine red every other summer, with a plastic lawn chair parked at the top landing like a reserved seat."
+    }
+  ]
+}

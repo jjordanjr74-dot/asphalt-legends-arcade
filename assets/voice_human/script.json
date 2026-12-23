@@ -1,0 +1,394 @@
+[
+  {
+    "key": "welcome",
+    "speaker": "ash",
+    "text": "Yo. Welcome to the block. Chalk's already down, so step up and show us something.",
+    "neighborhood": "any",
+    "era": "any",
+    "direction_note": "Warm, unhurried. Drop 'Yo' low, land 'something' and stop. No radio voice."
+  },
+  {
+    "key": "intro_block",
+    "speaker": "oldhead",
+    "text": "Before anybody carried a phone, this street was the stadium. Mother yelling out a window, chalk on the concrete. That was it. That was the whole league.",
+    "neighborhood": "any",
+    "era": "1984",
+    "direction_note": "Slow. Let 'That was it' sit a beat before 'That was the whole league.' Memory, not sales copy."
+  },
+  {
+    "key": "mode_skully",
+    "speaker": "ash",
+    "text": "Skully. Thirteen boxes, one wax cap. Flick it clean box to box and don't leave it short.",
+    "neighborhood": "brooklyn",
+    "era": "1984",
+    "direction_note": "Instructional but bored-cool, like you've explained this a hundred times."
+  },
+  {
+    "key": "skully_mode",
+    "speaker": "ash",
+    "text": "This is skully, from before anybody could afford a real game. Penny in the cap so it flies straight. One through thirteen.",
+    "neighborhood": "brooklyn",
+    "era": "1984",
+    "direction_note": "Amused. 'Penny in the cap' is the insider detail, lean on it slightly."
+  },
+  {
+    "key": "mode_foursquare",
+    "speaker": "ash",
+    "text": "Four square, hot concrete, and the king's in the top box. He ain't giving it up for free.",
+    "neighborhood": "chicago",
+    "era": "1979",
+    "direction_note": "Flat and dry on the first half, then a push on 'ain't giving it up.'"
+  },
+  {
+    "key": "foursquare_mode",
+    "speaker": "ash",
+    "text": "King's got the top square and he's been there all summer. Bounce it in his box and send him to the back.",
+    "neighborhood": "chicago",
+    "era": "1979",
+    "direction_note": "A little grin. 'All summer' gets a little length."
+  },
+  {
+    "key": "mode_stoopball",
+    "speaker": "ash",
+    "text": "Stoop ball. Pink Spaldeen, brownstone steps, and you better know how to play the point.",
+    "neighborhood": "brooklyn",
+    "era": "1984",
+    "direction_note": "Two beats: the setup flat, the warning sharp. Don't rush 'Spaldeen'."
+  },
+  {
+    "key": "stoopball_mode",
+    "speaker": "ash",
+    "text": "Off the stoop and out past the hydrant. Hit the corner point and that ball's a triple.",
+    "neighborhood": "brooklyn",
+    "era": "1984",
+    "direction_note": "Matter of fact. Slight push on 'triple'."
+  },
+  {
+    "key": "mode_marbles",
+    "speaker": "ash",
+    "text": "Ring taw. Draw the circle in the dirt, knuckle down at the line, and shoot the glassies out.",
+    "neighborhood": "chicago",
+    "era": "1979",
+    "direction_note": "Patient. This one is a how-to, so keep it even and clear."
+  },
+  {
+    "key": "marbles_mode",
+    "speaker": "ash",
+    "text": "Marble time. Whatever you knock out of the ring, you keep. Everything you leave, you lose.",
+    "neighborhood": "chicago",
+    "era": "1979",
+    "direction_note": "Deadpan. The two sentences are the whole rule, so let them breathe."
+  },
+  {
+    "key": "mode_jacks",
+    "speaker": "ash",
+    "text": "Jacks. Bounce the Spaldeen, scoop, catch. Ones first. Don't rush the ball.",
+    "neighborhood": "brooklyn",
+    "era": "1984",
+    "direction_note": "Clipped, practical. Almost tired."
+  },
+  {
+    "key": "jacks_mode",
+    "speaker": "ash",
+    "text": "Sidewalk jacks. Pink ball, ten jacks, and hands faster than that mouth of yours.",
+    "neighborhood": "pueblo",
+    "era": "1986",
+    "direction_note": "First half neutral, then the jab on 'that mouth of yours.'"
+  },
+  {
+    "key": "box_hit",
+    "speaker": "ash",
+    "text": "Clean money. Right in the box.",
+    "neighborhood": "brooklyn",
+    "era": "1984",
+    "direction_note": "Two short punches. Under three seconds. No whoop."
+  },
+  {
+    "key": "double_hit",
+    "speaker": "ash",
+    "text": "Off the point, two sewers. That's a double.",
+    "neighborhood": "brooklyn",
+    "era": "1984",
+    "direction_note": "Quick, confirming. You're reading it off the street."
+  },
+  {
+    "key": "stoop_single",
+    "speaker": "ash",
+    "text": "Clean liner. One sewer. That's a single.",
+    "neighborhood": "brooklyn",
+    "era": "1984",
+    "direction_note": "Short and flat. Don't oversell a single."
+  },
+  {
+    "key": "stoop_double",
+    "speaker": "ash",
+    "text": "Sharp off the edge, two sewers, that's a double down the block.",
+    "neighborhood": "brooklyn",
+    "era": "1984",
+    "direction_note": "Slight rise on 'sharp'. Let the block distance show in the pause."
+  },
+  {
+    "key": "stoop_triple",
+    "speaker": "ash",
+    "text": "Rang off the railing, three, three bags, keep running.",
+    "neighborhood": "brooklyn",
+    "era": "1984",
+    "direction_note": "The stutter on 'three' is intentional. Do not smooth it out. Keep running with it."
+  },
+  {
+    "key": "hydrant_splash",
+    "speaker": "ash",
+    "text": "Johnny pump's open. Get in there before somebody's mother calls the cops.",
+    "neighborhood": "brooklyn",
+    "era": "1984",
+    "direction_note": "Dry and fast, like you're the one who opened it. Do not sound scandalized."
+  },
+  {
+    "key": "marble_knockout",
+    "speaker": "ash",
+    "text": "Clack. Knocked that glassie clean out the ring.",
+    "neighborhood": "chicago",
+    "era": "1979",
+    "direction_note": "Let 'Clack' be the hit. Everything after is flat."
+  },
+  {
+    "key": "marbles_knock",
+    "speaker": "ash",
+    "text": "That's a keepsie. Glass on glass. Shoot again.",
+    "neighborhood": "chicago",
+    "era": "1979",
+    "direction_note": "Satisfied, not excited. 'Shoot again' is an order, not a cheer."
+  },
+  {
+    "key": "jacks_sweep",
+    "speaker": "ash",
+    "text": "Quick hands. Scooped it before the second bounce.",
+    "neighborhood": "pueblo",
+    "era": "1986",
+    "direction_note": "Low-key respect. Under three seconds."
+  },
+  {
+    "key": "skully_hit",
+    "speaker": "ash",
+    "text": "Wax flick, right in the box. Bonus turn. Go again.",
+    "neighborhood": "brooklyn",
+    "era": "1984",
+    "direction_note": "Fast, three beats. No pause between 'turn' and 'go'."
+  },
+  {
+    "key": "skully_killer",
+    "speaker": "ash",
+    "text": "Killer. You ran one through thirteen, so now you hunt.",
+    "neighborhood": "brooklyn",
+    "era": "1984",
+    "direction_note": "Cool menace. 'Hunt' lands hard, then cut."
+  },
+  {
+    "key": "skully_skull",
+    "speaker": "ash",
+    "text": "Uh oh. Skull pit. Three clean shots or you're sitting there a while.",
+    "neighborhood": "brooklyn",
+    "era": "1984",
+    "direction_note": "Sympathetic but entertained. 'A while' gets stretched."
+  },
+  {
+    "key": "hood_brooklyn",
+    "speaker": "ash",
+    "text": "Brooklyn, eighty-four. Skully on the sidewalk and the Johnny pump working overtime. Pick your game.",
+    "neighborhood": "brooklyn",
+    "era": "1984",
+    "direction_note": "Announcing a place, not a product. The last line is a shrug."
+  },
+  {
+    "key": "hood_chicago",
+    "speaker": "ash",
+    "text": "Chicago, seventy-nine. Four square under the L tracks. Winner keeps that top box.",
+    "neighborhood": "chicago",
+    "era": "1979",
+    "direction_note": "Two flat sentences, then the rule. Don't sing 'Chicago'."
+  },
+  {
+    "key": "hood_la",
+    "speaker": "ash",
+    "text": "Crenshaw, eighty-eight. Marbles in the dirt lot, lowriders rolling by slow. Watch your glassies.",
+    "neighborhood": "crenshaw",
+    "era": "1988",
+    "direction_note": "Loose and warm. 'Slow' should actually be slow."
+  },
+  {
+    "key": "hood_pueblo",
+    "speaker": "ash",
+    "text": "Pueblo, eighty-six. Jacks on the porch and green chile on the stove. Sun's still high, so play.",
+    "neighborhood": "pueblo",
+    "era": "1986",
+    "direction_note": "Relaxed, a little dusty. 'So play' is a nudge, not an order."
+  },
+  {
+    "key": "combo_fire",
+    "speaker": "hype",
+    "text": "Oh, you feelin' it now. Look at that touch.",
+    "neighborhood": "brooklyn",
+    "era": "1984",
+    "direction_note": "Genuine delight, talking to a friend. Not an ad read."
+  },
+  {
+    "key": "king_crowned",
+    "speaker": "hype",
+    "text": "New king on the block. Top square is his till somebody takes it.",
+    "neighborhood": "chicago",
+    "era": "1979",
+    "direction_note": "Loud then flat on the warning. One breath, no build."
+  },
+  {
+    "key": "fs_king",
+    "speaker": "hype",
+    "text": "King of the block. Nobody's touching that top square today.",
+    "neighborhood": "chicago",
+    "era": "1979",
+    "direction_note": "Confident, hands on hips. Slight scoff on 'Nobody's'."
+  },
+  {
+    "key": "fs_ace",
+    "speaker": "hype",
+    "text": "Cross court laser. Put some spin on it, that's an ace.",
+    "neighborhood": "brooklyn",
+    "era": "1984",
+    "direction_note": "Fast. 'Laser' gets the hit, the rest falls away."
+  },
+  {
+    "key": "sewer_homer",
+    "speaker": "hype",
+    "text": "That's gone. Three sewers, past the corner, gone.",
+    "neighborhood": "brooklyn",
+    "era": "1984",
+    "direction_note": "The repeat of 'gone' is the joke. Land it dry, don't squeal."
+  },
+  {
+    "key": "stoop_homer",
+    "speaker": "hype",
+    "text": "That ball is gone. Three sewers and it ain't coming back.",
+    "neighborhood": "brooklyn",
+    "era": "1984",
+    "direction_note": "Laughing underneath. 'Ain't coming back' is delighted."
+  },
+  {
+    "key": "victory",
+    "speaker": "hype",
+    "text": "That's the game. Whole block heard it. Get home before your mother comes out with the slipper.",
+    "neighborhood": "brooklyn",
+    "era": "1984",
+    "direction_note": "Big finish then a warm drop. The slipper line is affection, not a threat."
+  },
+  {
+    "key": "skully_win",
+    "speaker": "hype",
+    "text": "Board's clear. Every single box. Somebody get this kid a soda.",
+    "neighborhood": "brooklyn",
+    "era": "1984",
+    "direction_note": "Impressed and a little funny. 'A soda' is the period detail, keep it offhand."
+  },
+  {
+    "key": "marbles_clear",
+    "speaker": "hype",
+    "text": "Seven in the pouch. You cleaned out the whole circle.",
+    "neighborhood": "chicago",
+    "era": "1979",
+    "direction_note": "Satisfied, quick. Don't count the seven like a list."
+  },
+  {
+    "key": "jacks_win",
+    "speaker": "hype",
+    "text": "Fivesies. Fastest hands on this stoop, I don't care who's arguing.",
+    "neighborhood": "pueblo",
+    "era": "1986",
+    "direction_note": "Loud, playful, talking over somebody. Let the last clause run together."
+  },
+  {
+    "key": "brooklyn_84",
+    "speaker": "oldhead",
+    "text": "Bed-Stuy, summer of eighty-four. Tar soft in the street, boombox on the stoop. Every kid out till the lights come on.",
+    "neighborhood": "brooklyn",
+    "era": "1984",
+    "direction_note": "Slow, low. You were there. Pause after 'stoops' like you're looking at it."
+  },
+  {
+    "key": "chicago_79",
+    "speaker": "oldhead",
+    "text": "South Side, seventy-nine. L train shaking the windows every ten minutes. Fastest chalk tables in the city right underneath it.",
+    "neighborhood": "chicago",
+    "era": "1979",
+    "direction_note": "Weathered. 'Every ten minutes' is tired and fond at once."
+  },
+  {
+    "key": "crenshaw_88",
+    "speaker": "oldhead",
+    "text": "Crenshaw, eighty-eight. Sun going down orange behind the palms. Drop top rolling slow just because it can.",
+    "neighborhood": "crenshaw",
+    "era": "1988",
+    "direction_note": "Easy, warm. The last clause is a small private joke."
+  },
+  {
+    "key": "pueblo_86",
+    "speaker": "oldhead",
+    "text": "Pueblo, eighty-six. Mill whistle blows at four and the whole Bessemer side comes outside. Sun's still high, so you get a game in.",
+    "neighborhood": "pueblo",
+    "era": "1986",
+    "direction_note": "Gravelly, unhurried. 'Bessemer' is local, say it plain, not fancy."
+  },
+  {
+    "key": "car_on_block",
+    "speaker": "kid",
+    "text": "Ay! Car, car on the block, ball's under the... okay, okay, let it through. Let the Monte Carlo through.",
+    "neighborhood": "brooklyn",
+    "era": "1984",
+    "direction_note": "Shout the first half, then calm down mid-sentence. The stumble is real, keep it."
+  },
+  {
+    "key": "rival_turn",
+    "speaker": "kid",
+    "text": "Watch this flick right here. I own this chalk line, you just live on it.",
+    "neighborhood": "brooklyn",
+    "era": "1984",
+    "direction_note": "Cocky kid. Fast, front of the mouth, no breath before the second line."
+  },
+  {
+    "key": "skully_bump",
+    "speaker": "kid",
+    "text": "Bumped you out the box. Line's mine now, back up off it.",
+    "neighborhood": "brooklyn",
+    "era": "1984",
+    "direction_note": "Smug and quick. 'Back up' is a real warning."
+  },
+  {
+    "key": "fs_out",
+    "speaker": "kid",
+    "text": "Double bounce in your square. Back to Jack, and work your way up.",
+    "neighborhood": "chicago",
+    "era": "1979",
+    "direction_note": "Matter of fact, a little bored. You've called this a hundred times."
+  },
+  {
+    "key": "marbles_miss",
+    "speaker": "kid",
+    "text": "Rolled right through the dust. Hand 'em over. My turn.",
+    "neighborhood": "chicago",
+    "era": "1979",
+    "direction_note": "Impatient. Short. Don't sound pleased, sound owed."
+  },
+  {
+    "key": "jacks_fumble",
+    "speaker": "kid",
+    "text": "Ooh, you scattered 'em. Missed the catch, that's a foul.",
+    "neighborhood": "pueblo",
+    "era": "1986",
+    "direction_note": "Delighted at somebody else's mistake. The 'Ooh' is the whole line."
+  },
+  {
+    "key": "stoop_out",
+    "speaker": "kid",
+    "text": "Popped it up. Caught it. Sit down, you're out.",
+    "neighborhood": "brooklyn",
+    "era": "1984",
+    "direction_note": "Three quick hits, flat. No glee in the voice, just the rule."
+  }
+]

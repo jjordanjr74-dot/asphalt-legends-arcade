@@ -1,13 +1,18 @@
 {
   "schema_version": "1.0",
-  "name": "asphalt-legends-street-arcade",
-  "title": "Asphalt Legends: 3-in-1 + 5-in-1 Vintage Street Game Arcade & Vertex Argon Stoop Engine",
+  "name": "street-classics-arcade",
+  "title": "Street Classics: 5-in-1 Vintage Street Game Arcade & Vertex Argon Stoop Engine",
   "description": "Playable 60fps HTML5 Physics Street Game Arcade featuring Skully (Bottlecap Golf), Four Square (Ace-King-Queen), Stoop Ball (3-Sewers Derby), Ring Taw Marbles (Knuckles Down Keepsies), and Street Jacks (Onesies-to-Sixes Spaldeen Bounce), powered by Vertex Gemini-4-Argon Stoop Announcer & Custom Block Builder.",
   "url": "https://jjordanjr74-dot.github.io/asphalt-legends-arcade/",
+  "commerce": {
+    "status": "disabled",
+    "reason": "The game is not published. No checkout links, prices or purchasable tiers are advertised here until it is, and until the build can verify a payment before granting an unlock.",
+    "see": "docs/COMMERCE-TODO.md"
+  },
   "tools": [
     {
       "name": "get_arcade_catalog",
-      "description": "Return the playable street games (Skully, Four Square, Stoop Ball, Ring Taw Marbles, Street Jacks), physics specs, and live Stripe tournament/bundle links.",
+      "description": "Return the playable street games (Skully, Four Square, Stoop Ball, Ring Taw Marbles, Street Jacks) and their physics specs.",
       "input_schema": {
         "type": "object",
         "properties": {}
@@ -64,72 +69,6 @@
           "street_input"
         ]
       }
-    },
-    {
-      "name": "get_leaderboard",
-      "description": "Fetch top scores and streaks across all 5 street game modes.",
-      "input_schema": {
-        "type": "object",
-        "properties": {
-          "mode": {
-            "type": "string",
-            "enum": [
-              "skully",
-              "foursquare",
-              "stoopball",
-              "marbles",
-              "jacks"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "name": "submit_score",
-      "description": "Record a verified arcade match score or streak.",
-      "input_schema": {
-        "type": "object",
-        "properties": {
-          "player": {
-            "type": "string"
-          },
-          "mode": {
-            "type": "string",
-            "enum": [
-              "skully",
-              "foursquare",
-              "stoopball",
-              "marbles",
-              "jacks"
-            ]
-          },
-          "score": {
-            "type": "integer"
-          }
-        },
-        "required": [
-          "player",
-          "mode",
-          "score"
-        ]
-      }
-    }
-  ],
-  "offers": [
-    {
-      "tier": "Competitive Tournament & Streak Shield Pass",
-      "price_usd": 1.99,
-      "checkout_url": "https://buy.stripe.com/dRm5kwchtcL91L6c0N08g1u"
-    },
-    {
-      "tier": "Founders Bottlecap, Pink Spaldeen, Aggie Marbles & Chrome Jacks Locker",
-      "price_usd": 4.99,
-      "checkout_url": "https://buy.stripe.com/5kQ6oA81d26v4XiaWJ08g1v"
-    },
-    {
-      "tier": "All-Access Street Kings VIP Club Pass",
-      "price_usd": 9.99,
-      "checkout_url": "https://buy.stripe.com/7sYcMY95hh1p75q6Gt08g1w"
     }
   ]
 }

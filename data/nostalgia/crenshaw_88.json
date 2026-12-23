@@ -1,0 +1,530 @@
+{
+  "pack": "crenshaw_88",
+  "city": "Crenshaw, Los Angeles",
+  "era": 1988,
+  "palette": {
+    "asphalt": "#3a3733",
+    "sky": "#f5c98a",
+    "accent": "#2f7d8c"
+  },
+  "billboards": [
+    {
+      "id": "bb_cr_lowrider",
+      "text": "LOW AND SLOW · SHOW SUNDAY · GATE OPENS SIX",
+      "brand": "Slauson Hydraulics",
+      "era": 1988,
+      "colors": ["#5b1f4a", "#e8c547"],
+      "tilt_deg": 0
+    },
+    {
+      "id": "bb_cr_cola",
+      "text": "ICE COLD · CRENSHAW TO THE HARBOR",
+      "brand": "Baldwin Hills Cola",
+      "era": 1988,
+      "colors": ["#a8201a", "#f6ecd9"],
+      "tilt_deg": -3
+    },
+    {
+      "id": "bb_cr_malt",
+      "text": "EIGHTY-EIGHT · SLOW POUR · NO HURRY",
+      "brand": "Leimert Malt",
+      "era": 1988,
+      "colors": ["#43260f", "#d9a441"],
+      "tilt_deg": 2
+    },
+    {
+      "id": "bb_cr_sneaker",
+      "text": "FRESH FOR THE FIRST DAY · ALL SIZES",
+      "brand": "Slauson Sneaker Co.",
+      "era": 1988,
+      "colors": ["#123f5f", "#f2efe4"],
+      "tilt_deg": 4
+    },
+    {
+      "id": "bb_cr_tape",
+      "text": "BLANK TAPES 90 MIN · MIX TAPES MADE WHILE YOU WAIT",
+      "brand": "Crenshaw Audio",
+      "era": 1988,
+      "colors": ["#161616", "#d9b43a"],
+      "tilt_deg": 0
+    },
+    {
+      "id": "bb_cr_barber",
+      "text": "FADE · LINE · SHAPE UP · NO APPOINTMENT",
+      "brand": "Imperial Cuts",
+      "era": 1988,
+      "colors": ["#1f2b4a", "#e6e0d2"],
+      "tilt_deg": 3
+    },
+    {
+      "id": "bb_cr_burger",
+      "text": "BURGERS · FRIES · OPEN TILL MIDNIGHT",
+      "brand": "Slauson Grill",
+      "era": 1988,
+      "colors": ["#8c2417", "#f0c548"],
+      "tilt_deg": -5
+    },
+    {
+      "id": "bb_cr_taco",
+      "text": "TACOS · TORTAS · OPEN LATE",
+      "brand": "Taqueria La Paloma",
+      "era": 1987,
+      "colors": ["#1f6b3a", "#f4e6b8"],
+      "tilt_deg": 0
+    },
+    {
+      "id": "bb_cr_swapmeet",
+      "text": "SWAP MEET · SUNDAYS · GATE FOUR",
+      "brand": "Crenshaw Swap Meet",
+      "era": 1988,
+      "colors": ["#2a2a2a", "#e04a2f"],
+      "tilt_deg": 0
+    }
+  ],
+  "outfits": [
+    {
+      "id": "of_cr_show",
+      "name": "Show-Day Fit",
+      "desc": "Pressed khakis, a starched white tee, and the good leather kept in the trunk until the lot fills up. Nothing creases before the photo.",
+      "era": 1988,
+      "parts": {
+        "top": "Starched white tee under an open short-sleeve shirt",
+        "bottom": "Khakis pressed to a crease, cuffed above the shoe",
+        "shoes": "White leather sneakers, wiped with a rag kept in the glove box",
+        "accessory": "Club card in the wallet, rag in the pocket, gold chain tucked"
+      },
+      "culturally_from": "Lowrider club show days on Slauson and Crenshaw — the fit is part of the car"
+    },
+    {
+      "id": "of_cr_club",
+      "name": "Club Jacket",
+      "desc": "Jacket with the club name embroidered across the back in chain stitch, and creased work pants that hold the line all night.",
+      "era": 1987,
+      "parts": {
+        "top": "Club jacket, chain-stitched back panel",
+        "bottom": "Work pants with a hard crease, hem stacked on the shoe",
+        "shoes": "Low-top leather, clean as the day they were bought",
+        "accessory": "Club plaque for the dash, pocket comb, keys on a long chain"
+      },
+      "culturally_from": "LA lowrider car clubs, where the plaque and the jacket carry the family name"
+    },
+    {
+      "id": "of_cr_skate",
+      "name": "Crenshaw Skate",
+      "desc": "Baggy shorts, high-tops laced to the top, and knee pads worn on the outside of the jeans because that is where they belong.",
+      "era": 1988,
+      "parts": {
+        "top": "Oversized tee over a long-sleeve shirt",
+        "bottom": "Baggy shorts to the knee, board rash on the shin",
+        "shoes": "High-top canvas, toe patched with shoe glue",
+        "accessory": "Knee pads, wrist guards, a deck with the graphic sanded off"
+      },
+      "culturally_from": "The Leimert and Crenshaw sidewalk-skate crews who claimed the school blacktop after hours"
+    },
+    {
+      "id": "of_cr_sunday",
+      "name": "Sunday Hat",
+      "desc": "Wide-brim hat, a suit with the jacket buttoned once, and gloves carried until the doors. The hat goes on the rack, never the pew.",
+      "era": 1988,
+      "parts": {
+        "top": "Single-breasted suit over a white shirt",
+        "bottom": "Matching slacks, hem breaking once",
+        "shoes": "Leather lace-ups, heel replaced twice",
+        "accessory": "Wide-brim hat, gloves, a fan from the funeral home in the purse"
+      },
+      "culturally_from": "Sunday service in Leimert Park and West Adams, where the hat is the announcement"
+    },
+    {
+      "id": "of_cr_dj",
+      "name": "House Party DJ",
+      "desc": "Tracksuit, a cap pulled low, and a bag of cassettes labeled in marker by tempo. One speaker in the living room, one in the garage.",
+      "era": 1988,
+      "parts": {
+        "top": "Zip tracksuit jacket over a plain tee",
+        "bottom": "Matching track pants, cuff stacked",
+        "shoes": "Leather sneakers, laces tucked in",
+        "accessory": "Cap, headphones, cassette bag labeled by tempo"
+      },
+      "culturally_from": "Backyard and living-room parties where the DJ was whoever owned two tape decks"
+    },
+    {
+      "id": "of_cr_shift",
+      "name": "Aerospace Shift",
+      "desc": "Badge on a lanyard, safety glasses pushed up on the forehead, boots with a year of ramp dust in the welt.",
+      "era": 1988,
+      "parts": {
+        "top": "Company jacket over a collared shirt, badge clipped on",
+        "bottom": "Work pants, ruler in the thigh pocket",
+        "shoes": "Steel-toe boots, toes scuffed to gray",
+        "accessory": "Safety glasses, badge, insulated cup, a pencil behind the ear"
+      },
+      "culturally_from": "The Black and Latino machinists and inspectors who built aircraft in Inglewood and El Segundo"
+    },
+    {
+      "id": "of_cr_blacktop",
+      "name": "Blacktop",
+      "desc": "Mesh shorts, a cut-off tank, and a sweatband worn like a crown. The ball is short three pounds of air and everybody knows it.",
+      "era": 1988,
+      "parts": {
+        "top": "Cut-off tank, sleeves long gone",
+        "bottom": "Mesh shorts with a drawstring tied twice",
+        "shoes": "Canvas high-tops, sole worn at the pivot",
+        "accessory": "Sweatband, towel over the fence, quarter in the sock"
+      },
+      "culturally_from": "The blacktop at the park — two-on-two until the lights cut, then one more game"
+    }
+  ],
+  "cars": [
+    {
+      "id": "car_cr_impala",
+      "name": "Sixty-Four",
+      "year": 1964,
+      "make": "Chevrolet",
+      "model": "Impala",
+      "colors": ["#7b1e3a", "#e8dcc0"],
+      "fact": "The lowrider standard: three pumps in the trunk, candy paint laid in six coats, and a ride height measured in fingers."
+    },
+    {
+      "id": "car_cr_monte",
+      "name": "Monte",
+      "year": 1979,
+      "make": "Chevrolet",
+      "model": "Monte Carlo",
+      "colors": ["#1b2a3f", "#c8a24a"],
+      "fact": "Swivel buckets and a long hood — the car everybody swore they would own by twenty-five, and half of them did."
+    },
+    {
+      "id": "car_cr_regal",
+      "name": "Blacked-Out Regal",
+      "year": 1987,
+      "make": "Buick",
+      "model": "Regal",
+      "colors": ["#101010", "#3c3c3c"],
+      "fact": "Black on black, badges shaved, and a turbo V6 that made it the fastest thing on Crenshaw that nobody would race for pink slips."
+    },
+    {
+      "id": "car_cr_elcamino",
+      "name": "El Camino",
+      "year": 1985,
+      "make": "Chevrolet",
+      "model": "El Camino",
+      "colors": ["#6b4a1f", "#efe6cf"],
+      "fact": "Half car, half truck — surfboards, speaker boxes, or somebody's grandmother's couch, sometimes all three in one weekend."
+    },
+    {
+      "id": "car_cr_cutlass",
+      "name": "Cutlass",
+      "year": 1978,
+      "make": "Oldsmobile",
+      "model": "Cutlass Supreme",
+      "colors": ["#2f4a3a", "#ddd5c0"],
+      "fact": "The dependable one: 350 under the hood, a vinyl top going chalky, and a back seat that has carried four generations to the same church."
+    },
+    {
+      "id": "car_cr_coupe",
+      "name": "Coupe de Ville",
+      "year": 1984,
+      "make": "Cadillac",
+      "model": "Coupe de Ville",
+      "colors": ["#c9b383", "#2c2018"],
+      "fact": "Two doors, a landau roof, and a horn you could hear three blocks over — the car that announced somebody's grandmother had arrived."
+    },
+    {
+      "id": "car_cr_riviera",
+      "name": "Boat-Tail",
+      "year": 1972,
+      "make": "Buick",
+      "model": "Riviera",
+      "colors": ["#1f4a5f", "#e2d8bf"],
+      "fact": "Pointed nose, boat-tail rear, and a ride like a waterbed. The uncles who kept one kept it perfect and drove it forty miles a month."
+    }
+  ],
+  "collectibles": {
+    "marbles": [
+      {
+        "id": "mb_cr_slauson",
+        "name": "Slauson Cat's-Eye",
+        "style": "cat's-eye",
+        "era": 1988
+      },
+      {
+        "id": "mb_cr_candy",
+        "name": "Candy Swirl",
+        "style": "swirl",
+        "era": 1988
+      },
+      {
+        "id": "mb_cr_cleary",
+        "name": "Swap Meet Clearie",
+        "style": "clearie",
+        "era": 1987
+      },
+      {
+        "id": "mb_cr_bumble",
+        "name": "Bumblebee",
+        "style": "bumblebee",
+        "era": 1988
+      },
+      {
+        "id": "mb_cr_peewee",
+        "name": "Pee-Wee Shooter",
+        "style": "peewee",
+        "era": 1988
+      },
+      {
+        "id": "mb_cr_steelie",
+        "name": "Ball-Bearing Steelie",
+        "style": "steelie",
+        "era": 1984
+      },
+      {
+        "id": "mb_cr_onion",
+        "name": "Onion Skin",
+        "style": "onion skin",
+        "era": 1982
+      },
+      {
+        "id": "mb_cr_toothpaste",
+        "name": "Toothpaste Twister",
+        "style": "toothpaste",
+        "era": 1988
+      },
+      {
+        "id": "mb_cr_agate",
+        "name": "Pulga Agate",
+        "style": "agate",
+        "era": 1981
+      }
+    ],
+    "tops": [
+      {
+        "id": "tp_cr_peg",
+        "name": "Peg Top",
+        "material": "wood",
+        "era": 1982
+      },
+      {
+        "id": "tp_cr_whip",
+        "name": "Whip Top",
+        "material": "wood",
+        "era": 1983
+      },
+      {
+        "id": "tp_cr_tin",
+        "name": "Lithographed Tin Top",
+        "material": "tin",
+        "era": 1980
+      },
+      {
+        "id": "tp_cr_hum",
+        "name": "Humming Top",
+        "material": "metal",
+        "era": 1984
+      },
+      {
+        "id": "tp_cr_rack",
+        "name": "Pulga Rack Top",
+        "material": "plastic",
+        "era": 1988
+      },
+      {
+        "id": "tp_cr_fighter",
+        "name": "Maple Fighter Top",
+        "material": "wood",
+        "era": 1985
+      },
+      {
+        "id": "tp_cr_chalk",
+        "name": "Chalkware Top",
+        "material": "clay",
+        "era": 1979
+      }
+    ]
+  },
+  "slang": [
+    {
+      "id": "sl_cr_kickin",
+      "line": "We're just kickin' it.",
+      "meaning": "Hanging out with no plan and no hurry, usually on a porch or a bumper.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_cr_dope",
+      "line": "That's dope.",
+      "meaning": "Genuinely good — the standard approval for a car, a fit, or a move on the court.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_cr_dip",
+      "line": "We 'bout to dip.",
+      "meaning": "We're leaving — said while everybody is still standing around.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_cr_nodoubt",
+      "line": "No doubt.",
+      "meaning": "Absolutely, without question.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_cr_holler",
+      "line": "Holler at me.",
+      "meaning": "Get in touch, come find me, let me know.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_cr_orale",
+      "line": "Orale.",
+      "meaning": "Right on, let's go, come on — the all-purpose Chicano go-ahead.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_cr_simon",
+      "line": "Simon.",
+      "meaning": "Yes, for sure, that's right.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_cr_queonda",
+      "line": "Que onda?",
+      "meaning": "What's up? How's it going?",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_cr_holmes",
+      "line": "Holmes, check the ride.",
+      "meaning": "Friend, dude — the word you put at the end of a sentence to hand it to somebody.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_cr_forreal",
+      "line": "For real?",
+      "meaning": "Seriously? Said when somebody claims a number you don't believe.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_cr_schooled",
+      "line": "He got schooled.",
+      "meaning": "He was outplayed so badly it counted as a lesson.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_cr_fresh",
+      "line": "Fresh.",
+      "meaning": "Clean and sharp — car waxed, sneakers white, crease holding.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_cr_peace",
+      "line": "Peace.",
+      "meaning": "Goodbye, and take care of yourself.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_cr_clean",
+      "line": "Clean money!",
+      "meaning": "A skully shot with no contact — cap straight into the box.",
+      "audio_key": "box_hit"
+    },
+    {
+      "id": "sl_cr_knockout",
+      "line": "Knockout!",
+      "meaning": "Shooter cleared the ring — every marble out of the chalk circle.",
+      "audio_key": "marble_knockout"
+    },
+    {
+      "id": "sl_cr_king",
+      "line": "King of the Block.",
+      "meaning": "The one holding the top square until somebody takes it off him.",
+      "audio_key": "king_crowned"
+    }
+  ],
+  "props": [
+    {
+      "id": "pr_cr_pumps",
+      "name": "Hydraulic pumps stacked in an open trunk",
+      "era": 1988,
+      "placement": "street"
+    },
+    {
+      "id": "pr_cr_bike",
+      "name": "Lowrider bicycle with a bent fork and a chain steering wheel",
+      "era": 1988,
+      "placement": "street"
+    },
+    {
+      "id": "pr_cr_crates",
+      "name": "Milk crates of cassettes at the swap meet",
+      "era": 1988,
+      "placement": "street"
+    },
+    {
+      "id": "pr_cr_tacotruck",
+      "name": "Taco truck with the generator running and the window fogged",
+      "era": 1988,
+      "placement": "street"
+    },
+    {
+      "id": "pr_cr_paletero",
+      "name": "Paletero cart with a bell and a sun-faded umbrella",
+      "era": 1988,
+      "placement": "street"
+    },
+    {
+      "id": "pr_cr_hydrant",
+      "name": "Hydrant with a sprinkler cap and a wet half-circle of curb",
+      "era": 1988,
+      "placement": "street"
+    },
+    {
+      "id": "pr_cr_barberpole",
+      "name": "Barber pole spinning over a hand-painted window",
+      "era": 1987,
+      "placement": "wall"
+    },
+    {
+      "id": "pr_cr_fan",
+      "name": "Funeral-home fan on a wooden stick, left on every pew",
+      "era": 1988,
+      "placement": "wall"
+    },
+    {
+      "id": "pr_cr_drum",
+      "name": "Djembe and congas set up in the park on Sunday",
+      "era": 1988,
+      "placement": "street"
+    }
+  ],
+  "homes": [
+    {
+      "id": "hm_cr_craftsman",
+      "style": "craftsman bungalow",
+      "era": 1921,
+      "detail": "Deep front porch under a low gable, river-rock chimney, and a porch swing rehung every spring."
+    },
+    {
+      "id": "hm_cr_stucco",
+      "style": "stucco duplex",
+      "era": 1948,
+      "detail": "Two units, one driveway, and a chain-link gate that announces every visitor with a clang."
+    },
+    {
+      "id": "hm_cr_dingbat",
+      "style": "dingbat apartment",
+      "era": 1962,
+      "detail": "Carports at street level, apartments stacked over them, and a name in script on the facade like a movie theater."
+    },
+    {
+      "id": "hm_cr_spanish",
+      "style": "Spanish-revival fourplex",
+      "era": 1928,
+      "detail": "Red tile roof, arched entry, and a courtyard with a lemon tree that everybody claims to water."
+    },
+    {
+      "id": "hm_cr_bungalow",
+      "style": "California bungalow with a palm in front",
+      "era": 1936,
+      "detail": "Picture window with venetian blinds, a date palm planted too close to the walk, and a mail slot that eats letters."
+    }
+  ]
+}

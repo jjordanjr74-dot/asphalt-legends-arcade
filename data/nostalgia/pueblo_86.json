@@ -1,0 +1,524 @@
+{
+  "pack": "pueblo_86",
+  "city": "Pueblo",
+  "era": 1986,
+  "palette": {
+    "asphalt": "#3c3a36",
+    "sky": "#a8bcc4",
+    "accent": "#d4762a"
+  },
+  "billboards": [
+    {
+      "id": "bb_pb_steel",
+      "text": "SHIFT WORK · GOOD PAY · ASK AT THE GATE",
+      "brand": "Bessemer Works",
+      "era": 1986,
+      "colors": ["#33383d", "#e0b23c"],
+      "tilt_deg": 0
+    },
+    {
+      "id": "bb_pb_chile",
+      "text": "PUEBLO CHILE · ROASTED OUT FRONT",
+      "brand": "Arkansas Valley Chile Co.",
+      "era": 1986,
+      "colors": ["#7a1f12", "#f0c46a"],
+      "tilt_deg": -3
+    },
+    {
+      "id": "bb_pb_cola",
+      "text": "ICE COLD · MILL GATE · ALL DAY",
+      "brand": "Bessemer Cola",
+      "era": 1986,
+      "colors": ["#a51c1c", "#f6ecd9"],
+      "tilt_deg": 2
+    },
+    {
+      "id": "bb_pb_beer",
+      "text": "AFTER SHIFT · COLD DRAFT · POOL TABLE",
+      "brand": "Union Hall Lager",
+      "era": 1986,
+      "colors": ["#1f3a24", "#e2c877"],
+      "tilt_deg": 0
+    },
+    {
+      "id": "bb_pb_fair",
+      "text": "COUNTY FAIR · AUG 22 TO 31 · PRAIRIE AVE",
+      "brand": "Prairie Avenue Fairgrounds",
+      "era": 1986,
+      "colors": ["#2b3f6b", "#f2d34a"],
+      "tilt_deg": 4
+    },
+    {
+      "id": "bb_pb_boots",
+      "text": "WORK BOOTS · STEEL TOE · RESOLED HERE",
+      "brand": "Bessemer Boot and Shoe",
+      "era": 1986,
+      "colors": ["#4a2c17", "#d8a648"],
+      "tilt_deg": 0
+    },
+    {
+      "id": "bb_pb_tire",
+      "text": "RECAPS · TRADE-INS · SATURDAY HOURS",
+      "brand": "Mill Gate Tire",
+      "era": 1985,
+      "colors": ["#111111", "#e0b23c"],
+      "tilt_deg": -6
+    },
+    {
+      "id": "bb_pb_dance",
+      "text": "TEJANO AND COUNTRY · SATURDAY NIGHT",
+      "brand": "El Rancho Ballroom",
+      "era": 1986,
+      "colors": ["#5b1f4a", "#e8c547"],
+      "tilt_deg": 0
+    },
+    {
+      "id": "bb_pb_bowling",
+      "text": "LEAGUE NIGHT · NINE O'CLOCK · SHOES IN BACK",
+      "brand": "Belmont Lanes",
+      "era": 1986,
+      "colors": ["#1f4a5f", "#f2efe4"],
+      "tilt_deg": 3
+    }
+  ],
+  "outfits": [
+    {
+      "id": "of_pb_shift",
+      "name": "Mill-Gate Layers",
+      "desc": "Denim jacket over two shirts, hard hat under the arm, wool socks in steel-toed boots, and a lunch pail that has ridden the same truck for a decade.",
+      "era": 1986,
+      "parts": {
+        "top": "Denim jacket over a flannel, collar up against the river cold",
+        "bottom": "Double-knee work pants, cuffs rolled once",
+        "shoes": "Steel-toe boots, resoled at the shop on Northern",
+        "accessory": "Hard hat, lunch pail, thermos with the lid dented shut"
+      },
+      "culturally_from": "Shift change at the Bessemer gate — families who tracked their whole lives on one seniority board"
+    },
+    {
+      "id": "of_pb_friday",
+      "name": "Friday Night Denim",
+      "desc": "Starched jeans with a sharp crease, pearl-snap shirt pressed flat, and boots polished with the same rag used on the truck.",
+      "era": 1986,
+      "parts": {
+        "top": "Pearl-snap Western shirt, sleeves rolled once",
+        "bottom": "Starched jeans, creased with an iron and a wet cloth",
+        "shoes": "Pull-on boots, heel worn on the outside edge",
+        "accessory": "Belt buckle won at a roping, hat left in the truck"
+      },
+      "culturally_from": "Friday night on Union Avenue — rodeo families and mill families in the same room"
+    },
+    {
+      "id": "of_pb_roast",
+      "name": "Chile Roast Crew",
+      "desc": "Apron, cotton gloves, and a mesh cap. The drum turns outside the grocery all August, and somebody has to bag it while it's still steaming.",
+      "era": 1986,
+      "parts": {
+        "top": "T-shirt with an apron over it, sleeves short",
+        "bottom": "Work jeans with roast blisters on the thigh",
+        "shoes": "Rubber-soled work shoes for standing on concrete",
+        "accessory": "Cotton gloves, mesh cap, a paper bag folded twice"
+      },
+      "culturally_from": "The late-summer chile roast outside Pueblo grocery stores, a smell that means the season turned"
+    },
+    {
+      "id": "of_pb_sunday",
+      "name": "Sunday Mass",
+      "desc": "Short-sleeve guayabera, pressed slacks, and cologne from the drugstore counter. The whole family walks, because it is four blocks and nobody is late.",
+      "era": 1985,
+      "parts": {
+        "top": "Guayabera with the pleats pressed, top button open",
+        "bottom": "Slacks pressed to a line, cuffed",
+        "shoes": "Leather lace-ups, shined on Saturday",
+        "accessory": "Rosary in the pocket, drugstore cologne, hair parted with water"
+      },
+      "culturally_from": "Mexican-American parish life in Bessemer and Mesa Junction, four generations in the same pew"
+    },
+    {
+      "id": "of_pb_rodeo",
+      "name": "Rodeo Stands",
+      "desc": "Boots, a hat shaped by hand, and a buckle that gets wiped with a thumb before every picture. The stands are aluminum and the sun is not forgiving.",
+      "era": 1986,
+      "parts": {
+        "top": "Snap shirt with the collar open, tan line at the wrist",
+        "bottom": "Starched jeans over boot tops",
+        "shoes": "Boots with a riding heel and dust in the stitching",
+        "accessory": "Felt hat, trophy buckle, sunscreen in the truck"
+      },
+      "culturally_from": "County fair rodeo stands, where half the county knows your family's brand"
+    },
+    {
+      "id": "of_pb_pool",
+      "name": "Mineral Palace Pool",
+      "desc": "Trunks, a towel over the shoulder, and zinc on the nose. The concrete is too hot and the water is too cold and nobody wants to leave.",
+      "era": 1986,
+      "parts": {
+        "top": "Bare shoulders, towel over one",
+        "bottom": "Trunks with a drawstring, sun-faded",
+        "shoes": "Flip-flops, one missing at the bottom of the bag",
+        "accessory": "Towel, zinc on the nose, dime for the locker"
+      },
+      "culturally_from": "Summers at the city pool, when the whole neighborhood cooled off in the same water"
+    },
+    {
+      "id": "of_pb_band",
+      "name": "Marching Band",
+      "desc": "Uniform pressed by a parent the night before, plume in a box, and shoes that will be blackened with polish in the parking lot before kickoff.",
+      "era": 1984,
+      "parts": {
+        "top": "Marching jacket with the school crest, collar hooked",
+        "bottom": "Uniform trousers with the stripe down the seam",
+        "shoes": "Black marching shoes, polish in the case",
+        "accessory": "Plume in a box, white gloves, a lyre to hold the music"
+      },
+      "culturally_from": "Friday night high-school football in Pueblo, where the band outlasts the bleachers"
+    }
+  ],
+  "cars": [
+    {
+      "id": "car_pb_f150",
+      "name": "The Truck",
+      "year": 1978,
+      "make": "Ford",
+      "model": "F-150",
+      "colors": ["#3f5a3a", "#d9d2be"],
+      "fact": "Hauls everybody's everything: firewood, a washer, somebody's cousin's couch. The bed has never once been empty for a full week."
+    },
+    {
+      "id": "car_pb_elcamino",
+      "name": "El Camino",
+      "year": 1980,
+      "make": "Chevrolet",
+      "model": "El Camino",
+      "colors": ["#7a5a24", "#efe6cf"],
+      "fact": "Half car, half truck, and in Pueblo that means a ladder rack in the week and a cooler in the back on Saturday."
+    },
+    {
+      "id": "car_pb_caprice",
+      "name": "Box Caprice",
+      "year": 1985,
+      "make": "Chevrolet",
+      "model": "Caprice",
+      "colors": ["#2c4a6b", "#ddd8c6"],
+      "fact": "Bench seat, column shift, and a trunk that held four cases of chile and still closed on the first try."
+    },
+    {
+      "id": "car_pb_pinto",
+      "name": "The Pinto",
+      "year": 1974,
+      "make": "Ford",
+      "model": "Pinto",
+      "colors": ["#c08a2a", "#2b2b2b"],
+      "fact": "Cheap, loud, and everybody's first car. The carb was rebuilt in a driveway by somebody's uncle who charged a six-pack."
+    },
+    {
+      "id": "car_pb_datsun",
+      "name": "Little Truck",
+      "year": 1979,
+      "make": "Datsun",
+      "model": "620",
+      "colors": ["#8c3f1a", "#e8e2d0"],
+      "fact": "Small enough to park anywhere, good on gas during the price spikes, and it ran for two hundred thousand miles on neglect alone."
+    },
+    {
+      "id": "car_pb_impala",
+      "name": "Impala",
+      "year": 1977,
+      "make": "Chevrolet",
+      "model": "Impala",
+      "colors": ["#4a2a3f", "#dcd6c4"],
+      "fact": "The family car — vinyl top, three kids in the back, and a route to the reservoir that everybody knew by heart."
+    },
+    {
+      "id": "car_pb_cutlass",
+      "name": "Jacked Cutlass",
+      "year": 1979,
+      "make": "Oldsmobile",
+      "model": "Cutlass Supreme",
+      "colors": ["#1f2a3f", "#c8a24a"],
+      "fact": "Raised in the back with whitewalls and a chain steering wheel — the Chicano club car of the neighborhood, waxed every Sunday."
+    }
+  ],
+  "collectibles": {
+    "marbles": [
+      {
+        "id": "mb_pb_bessemer",
+        "name": "Bessemer Cat's-Eye",
+        "style": "cat's-eye",
+        "era": 1986
+      },
+      {
+        "id": "mb_pb_river",
+        "name": "Arkansas River Swirl",
+        "style": "swirl",
+        "era": 1986
+      },
+      {
+        "id": "mb_pb_cleary",
+        "name": "Dime-Store Clearie",
+        "style": "clearie",
+        "era": 1984
+      },
+      {
+        "id": "mb_pb_bumble",
+        "name": "Bumblebee",
+        "style": "bumblebee",
+        "era": 1986
+      },
+      {
+        "id": "mb_pb_peewee",
+        "name": "Pee-Wee Shooter",
+        "style": "peewee",
+        "era": 1986
+      },
+      {
+        "id": "mb_pb_steelie",
+        "name": "Smelter Steelie",
+        "style": "steelie",
+        "era": 1982
+      },
+      {
+        "id": "mb_pb_onion",
+        "name": "Onion Skin",
+        "style": "onion skin",
+        "era": 1980
+      },
+      {
+        "id": "mb_pb_toothpaste",
+        "name": "Toothpaste Twister",
+        "style": "toothpaste",
+        "era": 1986
+      },
+      {
+        "id": "mb_pb_agate",
+        "name": "Chile-Red Agate",
+        "style": "agate",
+        "era": 1981
+      }
+    ],
+    "tops": [
+      {
+        "id": "tp_pb_peg",
+        "name": "Peg Top",
+        "material": "wood",
+        "era": 1980
+      },
+      {
+        "id": "tp_pb_whip",
+        "name": "Whip Top",
+        "material": "wood",
+        "era": 1981
+      },
+      {
+        "id": "tp_pb_tin",
+        "name": "Lithographed Tin Top",
+        "material": "tin",
+        "era": 1978
+      },
+      {
+        "id": "tp_pb_hum",
+        "name": "Humming Top",
+        "material": "metal",
+        "era": 1982
+      },
+      {
+        "id": "tp_pb_rack",
+        "name": "Drugstore Rack Top",
+        "material": "plastic",
+        "era": 1986
+      },
+      {
+        "id": "tp_pb_fighter",
+        "name": "Maple Fighter Top",
+        "material": "wood",
+        "era": 1983
+      },
+      {
+        "id": "tp_pb_chalk",
+        "name": "Chalkware Top",
+        "material": "clay",
+        "era": 1976
+      }
+    ]
+  },
+  "slang": [
+    {
+      "id": "sl_pb_whistle",
+      "line": "There goes the whistle.",
+      "meaning": "Shift change. The mill's clock, not yours — everything on the block runs on it.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_pb_board",
+      "line": "He's high on the board.",
+      "meaning": "Seniority. The layoff list is posted and everybody knows exactly where they sit.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_pb_graveyard",
+      "line": "I'm on graveyard this month.",
+      "meaning": "The midnight shift. Sleep becomes a rumor and dinner happens at breakfast.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_pb_double",
+      "line": "I picked up a double.",
+      "meaning": "Two shifts back to back, for the overtime and because the bills said so.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_pb_orale",
+      "line": "Orale pues.",
+      "meaning": "All right then — let's go, enough talking.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_pb_simon",
+      "line": "Simon.",
+      "meaning": "Yes, that's right, for sure.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_pb_quehubo",
+      "line": "Que hubo?",
+      "meaning": "What's up? How have you been? The greeting that expects a real answer.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_pb_chale",
+      "line": "Chale.",
+      "meaning": "No way, forget it, not happening.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_pb_chido",
+      "line": "That's chido.",
+      "meaning": "That's cool — said about a car, a bike, or a clean shot.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_pb_neta",
+      "line": "La neta.",
+      "meaning": "The truth, honestly, no exaggeration.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_pb_guey",
+      "line": "Guey, come on.",
+      "meaning": "Man, come on — the word that nudges a friend mid-sentence.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_pb_redgreen",
+      "line": "Red or green?",
+      "meaning": "The only question that matters at a counter: which chile goes on it.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_pb_slopper",
+      "line": "Order me a slopper.",
+      "meaning": "Open-faced burger drowned in green chile, eaten with a knife and fork, no argument.",
+      "audio_key": ""
+    },
+    {
+      "id": "sl_pb_clean",
+      "line": "Clean money!",
+      "meaning": "A skully shot with no contact — bottle cap straight into the box.",
+      "audio_key": "box_hit"
+    },
+    {
+      "id": "sl_pb_homer",
+      "line": "Sewer homer!",
+      "meaning": "Stoop-ball hit that cleared the last sewer — a block-length home run.",
+      "audio_key": "sewer_homer"
+    },
+    {
+      "id": "sl_pb_sweep",
+      "line": "Sweep!",
+      "meaning": "Every jack off the ground in one grab, ball caught on the bounce.",
+      "audio_key": "jacks_sweep"
+    }
+  ],
+  "props": [
+    {
+      "id": "pr_pb_stack",
+      "name": "Mill stack on the skyline, steam off the top",
+      "era": 1986,
+      "placement": "roof"
+    },
+    {
+      "id": "pr_pb_roaster",
+      "name": "Chile roaster drum turning outside the grocery",
+      "era": 1986,
+      "placement": "street"
+    },
+    {
+      "id": "pr_pb_hydrant",
+      "name": "Hydrant with a sprinkler cap, water running to the gutter",
+      "era": 1986,
+      "placement": "street"
+    },
+    {
+      "id": "pr_pb_paleta",
+      "name": "Paletero cart with a bell and a cooler of ice",
+      "era": 1986,
+      "placement": "street"
+    },
+    {
+      "id": "pr_pb_bleachers",
+      "name": "Wooden bleachers at the ballfield, splinters free",
+      "era": 1984,
+      "placement": "street"
+    },
+    {
+      "id": "pr_pb_drumgrill",
+      "name": "Oil-drum grill in the driveway, lid hinged with wire",
+      "era": 1986,
+      "placement": "street"
+    },
+    {
+      "id": "pr_pb_sunporch",
+      "name": "Enclosed sun porch with a swamp cooler in the window",
+      "era": 1985,
+      "placement": "stoop"
+    },
+    {
+      "id": "pr_pb_ristra",
+      "name": "Chile ristra hanging from the store awning",
+      "era": 1986,
+      "placement": "wall"
+    }
+  ],
+  "homes": [
+    {
+      "id": "hm_pb_millhouse",
+      "style": "brick mill house",
+      "era": 1918,
+      "detail": "Two-story brick built for mill families, four square porch posts, and a coal room in the basement nobody has opened since 1962."
+    },
+    {
+      "id": "hm_pb_bungalow",
+      "style": "bungalow with a sun porch",
+      "era": 1925,
+      "detail": "Low porch glassed in sometime in the fifties, a swamp cooler in the window, and a front walk poured by hand."
+    },
+    {
+      "id": "hm_pb_ranch",
+      "style": "stucco ranch",
+      "era": 1958,
+      "detail": "One story, carport instead of a garage, chain-link fence with a gate that drags on the concrete."
+    },
+    {
+      "id": "hm_pb_fourplex",
+      "style": "brick fourplex near the mill",
+      "era": 1912,
+      "detail": "Four doors off one stoop, a shared laundry sink in the basement, and windows that rattle when the shift truck goes by."
+    },
+    {
+      "id": "hm_pb_adobe",
+      "style": "adobe-style stucco with a portal",
+      "era": 1938,
+      "detail": "Flat roof with viga ends showing, a portal deep enough for two chairs, and a ristra hung by the door every fall."
+    }
+  ]
+}

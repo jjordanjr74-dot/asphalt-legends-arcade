@@ -1,0 +1,2677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Street Classics — Voice Booth</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<meta name="description" content="Zero-dependency recording studio for the Street Classics announcer lines. Records, trims, processes and exports <key>.wav takes with the exact filenames the game expects.">
+<style>
+  :root {
+    --paper: #FAF3E3;
+    --sand: #F1E4CA;
+    --card: #FFFDF9;
+    --ink: #1C1613;
+    --ink-2: #3D312A;
+    --muted: #5C4B40;
+    --line: #D8C7A8;
+    --terracotta: #B53214;
+    --terracotta-dark: #6D1D0C;
+    --gold: #F4C430;
+    --gold-bg: #FEF3D1;
+    --teal: #0F6E7A;
+    --green: #1B7A43;
+    --green-bg: #E4F3E8;
+    --radius: 16px;
+    --shadow: 0 1px 0 rgba(28,22,19,.18), 0 8px 24px rgba(28,22,19,.07);
+    --font-body: ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-display: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; padding: 0; max-width: 100%; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background:
+      radial-gradient(circle at 12% -10%, rgba(244,196,48,.22), transparent 42%),
+      radial-gradient(circle at 100% 0%, rgba(15,110,122,.10), transparent 36%),
+      var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.45;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body.studio-open { overflow: hidden; }
+  .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  .sr-only {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+
+  /* ---------- header ---------- */
+  .app-header {
+    background: var(--ink);
+    color: #FFF8E1;
+    padding: 22px 0 18px;
+    border-bottom: 6px solid var(--gold);
+  }
+  .eyebrow {
+    margin: 0 0 6px;
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 7vw, 2.55rem);
+    line-height: 1.08;
+    letter-spacing: -.015em;
+  }
+  .subhead {
+    margin: 8px 0 16px;
+    max-width: 62ch;
+    color: #EDE2C8;
+    font-size: .93rem;
+  }
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    align-items: center;
+  }
+  .stat {
+    background: rgba(255,248,225,.10);
+    border: 1px solid rgba(255,248,225,.26);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: .82rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .stat b { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .progress-shell {
+    width: 100%;
+    height: 8px;
+    margin-top: 12px;
+    border-radius: 99px;
+    background: rgba(255,248,225,.18);
+    overflow: hidden;
+  }
+  .progress-shell > i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--gold), #FFE89A);
+    border-radius: inherit;
+    transition: width .25s ease;
+  }
+
+  /* ---------- toolbar ---------- */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(250,243,227,.97);
+    border-bottom: 2px solid var(--line);
+    padding: 10px 0;
+    backdrop-filter: blur(6px);
+  }
+  .toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .toolbar-row + .toolbar-row { margin-top: 8px; }
+  .search {
+    flex: 1 1 100%;
+    min-width: 0;
+    min-height: 46px;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--ink);
+    font: 700 .95rem var(--font-body);
+    padding: 0 14px;
+  }
+  .search::placeholder { color: #7A6758; font-weight: 600; }
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+  }
+  .filter-btn {
+    flex: 1 1 auto;
+    min-width: 74px;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 2px solid var(--line);
+    border-radius: 11px;
+    background: var(--card);
+    color: var(--ink-2);
+    font: 800 .8rem var(--font-body);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .filter-btn .n {
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .filter-btn[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #FFF8E1;
+  }
+  .filter-btn[aria-pressed="true"] .n { color: var(--gold); }
+
+  .source-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    margin: 14px 0 0;
+    background: var(--gold-bg);
+    border: 2px solid #E7CE8A;
+    border-radius: 12px;
+    font-size: .84rem;
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
+  }
+  .source-bar strong { color: var(--ink); }
+  .source-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    -webkit-appearance: none;
+    appearance: none;
+    min-height: 46px;
+    min-width: 44px;
+    padding: 0 14px;
+    border: 2px solid var(--ink);
+    border-radius: 11px;
+    background: var(--card);
+    color: var(--ink);
+    font: 800 .87rem var(--font-body);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    text-align: center;
+    touch-action: manipulation;
+    box-shadow: 0 2px 0 rgba(28,22,19,.22);
+    transition: transform .06s ease, box-shadow .06s ease, background .15s ease;
+  }
+  .btn:active { transform: translateY(2px); box-shadow: 0 0 0 rgba(28,22,19,.22); }
+  .btn:disabled { opacity: .42; cursor: not-allowed; transform: none; }
+  .btn-primary { background: var(--gold); }
+  .btn-record { background: var(--terracotta); border-color: var(--terracotta-dark); color: #fff; }
+  .btn-dark { background: var(--ink); border-color: var(--ink); color: #FFF8E1; }
+  .btn-quiet { background: transparent; border-color: var(--line); color: var(--ink-2); box-shadow: none; }
+  .btn-small { min-height: 40px; font-size: .78rem; padding: 0 10px; }
+  .btn-icon { min-height: 44px; min-width: 44px; padding: 0; font-size: 1.05rem; }
+
+  /* ---------- line list ---------- */
+  .list-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 22px 0 10px;
+  }
+  .list-head h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+  }
+  .list-head p { margin: 0; color: var(--muted); font-size: .82rem; }
+  .line-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-bottom: 60px;
+  }
+  .line-card {
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-left: 7px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 14px 14px 12px;
+    min-width: 0;
+  }
+  .line-card[data-status="recorded"] { border-left-color: var(--gold); }
+  .line-card[data-status="approved"] { border-left-color: var(--green); border-color: #B9D9C3; }
+  .line-card[hidden] { display: none; }
+  .card-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    align-items: center;
+    min-width: 0;
+  }
+  .key {
+    font-family: var(--font-mono);
+    font-size: .78rem;
+    font-weight: 700;
+    background: var(--sand);
+    border: 1px solid #E0CFAF;
+    border-radius: 7px;
+    padding: 3px 8px;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: .7rem;
+    font-weight: 900;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .chip::before {
+    content: "";
+    width: 7px; height: 7px; border-radius: 50%;
+    background: currentColor;
+    flex: 0 0 auto;
+  }
+  .chip-unrecorded { background: #F2EADB; color: #6B5A4B; border-color: #E0CFAF; }
+  .chip-recorded { background: var(--gold-bg); color: #7A5A00; border-color: #E7CE8A; }
+  .chip-approved { background: var(--green-bg); color: var(--green); border-color: #B9D9C3; }
+  .line-text {
+    margin: 10px 0 6px;
+    font-family: var(--font-display);
+    font-size: 1.06rem;
+    line-height: 1.42;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin: 0;
+    color: var(--muted);
+    font-size: .79rem;
+  }
+  .meta .sep { color: #A7937E; }
+  .meta .speaker { font-weight: 800; color: var(--ink-2); }
+  .director-hint {
+    margin: 8px 0 0;
+    font-size: .8rem;
+    line-height: 1.42;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .director-hint b { color: var(--ink-2); }
+  .take-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin-top: 8px;
+    font-size: .76rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+  .take-line[hidden] { display: none; }
+  .take-line b { color: var(--ink-2); }
+  .card-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .card-actions .btn { width: 100%; padding: 0 8px; font-size: .8rem; }
+  .notes {
+    margin-top: 10px;
+    border-top: 1px dashed var(--line);
+    padding-top: 6px;
+  }
+  .notes > summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: .82rem;
+    color: var(--ink-2);
+    list-style: none;
+    user-select: none;
+  }
+  .notes > summary::-webkit-details-marker { display: none; }
+  .notes > summary::before {
+    content: "▸";
+    display: inline-block;
+    color: var(--teal);
+    transition: transform .15s ease;
+  }
+  .notes[open] > summary::before { transform: rotate(90deg); }
+  .notes-body { padding: 2px 0 6px; font-size: .86rem; color: var(--ink-2); overflow-wrap: anywhere; }
+  .notes-body p { margin: 0 0 9px; }
+  .notes-body strong { color: var(--ink); }
+  .notes-body ul { margin: 0 0 9px; padding-left: 20px; }
+  .notes-body li { margin-bottom: 6px; }
+  .notes-body .tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: .66rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    background: var(--sand);
+    border-radius: 4px;
+    padding: 1px 6px;
+    margin-right: 4px;
+    color: var(--muted);
+  }
+  .script-note {
+    background: var(--gold-bg);
+    border-left: 4px solid var(--gold);
+    border-radius: 6px;
+    padding: 7px 9px;
+    color: var(--ink-2);
+  }
+
+  .empty-state {
+    border: 2px dashed var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+    text-align: center;
+    color: var(--muted);
+    background: rgba(255,253,249,.6);
+  }
+  .empty-state strong { display: block; color: var(--ink); font-size: 1rem; margin-bottom: 4px; }
+
+  /* ---------- footer ---------- */
+  .app-footer {
+    border-top: 2px solid var(--line);
+    padding: 18px 0 34px;
+    background: rgba(241,228,202,.5);
+    font-size: .82rem;
+    color: var(--muted);
+  }
+  .app-footer p { margin: 0 0 8px; max-width: 78ch; }
+  .app-footer code, .source-bar code { font-family: var(--font-mono); font-size: .9em; overflow-wrap: anywhere; }
+
+  /* ---------- drag overlay ---------- */
+  .drop-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(28,22,19,.76);
+    color: #FFF8E1;
+    text-align: center;
+  }
+  body.dragging .drop-overlay { display: flex; }
+  .drop-inner {
+    border: 3px dashed var(--gold);
+    border-radius: 22px;
+    padding: 34px 24px;
+    max-width: 460px;
+    width: 100%;
+  }
+  .drop-inner strong { display: block; font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 6px; }
+
+  /* ---------- studio overlay ---------- */
+  .studio {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background:
+      radial-gradient(circle at 50% -20%, rgba(244,196,48,.18), transparent 55%),
+      var(--paper);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .studio[hidden] { display: none; }
+  .studio-head {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--ink);
+    color: #FFF8E1;
+    padding: 10px 14px;
+    padding-top: max(10px, env(safe-area-inset-top));
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 4px solid var(--gold);
+  }
+  .studio-head .who { min-width: 0; flex: 1 1 auto; }
+  .studio-head .who b {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: .92rem;
+    color: var(--gold);
+    overflow-wrap: anywhere;
+  }
+  .studio-head .who span { display: block; font-size: .74rem; color: #EDE2C8; }
+  .studio-close {
+    flex: 0 0 auto;
+    min-width: 48px;
+    min-height: 48px;
+    border-radius: 12px;
+    border: 2px solid rgba(255,248,225,.5);
+    background: transparent;
+    color: #FFF8E1;
+    font: 900 1.1rem var(--font-body);
+    cursor: pointer;
+  }
+  .studio-body {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px 16px 270px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1 0 auto;
+    min-width: 0;
+  }
+  .studio-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    align-items: center;
+    font-size: .74rem;
+    font-weight: 900;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .studio-kicker .chip { margin-left: 0; }
+  .prompt {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 6.6vw, 2.5rem);
+    line-height: 1.2;
+    letter-spacing: -.01em;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .prompt.long { font-size: clamp(1.18rem, 4.7vw, 1.72rem); line-height: 1.32; }
+  .prompt.short { font-size: clamp(1.9rem, 9vw, 3.3rem); }
+  .studio-note {
+    margin: 0;
+    font-size: .88rem;
+    color: var(--ink-2);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--gold);
+    border-radius: 10px;
+    padding: 10px 12px;
+    overflow-wrap: anywhere;
+  }
+  .studio-note b { color: var(--ink); }
+
+  .countdown {
+    position: fixed;
+    inset: 0;
+    z-index: 8;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    background: rgba(250,243,227,.94);
+    text-align: center;
+    padding: 20px;
+  }
+  .countdown.show { display: flex; }
+  .countdown .num {
+    font-family: var(--font-display);
+    font-size: clamp(7rem, 40vw, 12rem);
+    line-height: 1;
+    color: var(--terracotta);
+    text-shadow: 0 6px 0 rgba(28,22,19,.14);
+    font-variant-numeric: tabular-nums;
+  }
+  .countdown .go { color: var(--green); font-size: clamp(4rem, 26vw, 8rem); }
+  .countdown .hint { font-weight: 800; color: var(--muted); font-size: .9rem; }
+
+  .take-panel {
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+  .take-panel[hidden] { display: none; }
+  .take-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .take-head strong { font-family: var(--font-display); font-size: 1.1rem; }
+  .filename {
+    font-family: var(--font-mono);
+    font-size: .8rem;
+    background: var(--sand);
+    border-radius: 6px;
+    padding: 3px 7px;
+    overflow-wrap: anywhere;
+  }
+  .player-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .play-btn {
+    flex: 0 0 auto;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .scrub-wrap { flex: 1 1 auto; min-width: 0; }
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 12px;
+    border-radius: 99px;
+    background: var(--sand);
+    border: 1px solid var(--line);
+  }
+  input[type="range"]::-moz-range-track {
+    height: 12px;
+    border-radius: 99px;
+    background: var(--sand);
+    border: 1px solid var(--line);
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 30px;
+    height: 30px;
+    margin-top: -10px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    border: 3px solid var(--ink);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    border: 3px solid var(--ink);
+  }
+  .time-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: .74rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .take-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .take-stats div {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 7px 6px;
+    text-align: center;
+    min-width: 0;
+  }
+  .take-stats b { display: block; font-family: var(--font-mono); font-size: .92rem; color: var(--ink); }
+  .take-stats span { font-size: .63rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .take-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .take-actions .btn { width: 100%; padding: 0 8px; font-size: .8rem; }
+
+  .studio-error {
+    background: #FBE7E2;
+    border: 2px solid #D9A293;
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: #6D1D0C;
+    font-size: .88rem;
+    overflow-wrap: anywhere;
+  }
+  .studio-error[hidden] { display: none; }
+  .studio-error strong { display: block; margin-bottom: 3px; }
+
+  .rec-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 6;
+    padding: 12px 16px max(14px, env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(250,243,227,0), rgba(250,243,227,.97) 34%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    pointer-events: none;
+  }
+  .rec-dock > * { pointer-events: auto; }
+  .rec-timer {
+    font-family: var(--font-mono);
+    font-size: .86rem;
+    font-weight: 800;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .rec-timer.warn { color: var(--terracotta); }
+  .big-rec {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 4px solid var(--ink);
+    background: var(--terracotta);
+    color: #fff;
+    font: 900 .82rem var(--font-body);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 2px;
+    box-shadow: 0 6px 0 var(--terracotta-dark);
+    touch-action: manipulation;
+    transition: transform .07s ease, box-shadow .07s ease;
+  }
+  .big-rec:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--terracotta-dark); }
+  .big-rec:disabled { opacity: .5; cursor: not-allowed; }
+  .big-rec .glyph { font-size: 1.65rem; line-height: 1; }
+  .big-rec.stop { background: var(--ink); border-color: var(--ink); box-shadow: 0 6px 0 #000; }
+  .rec-hint { margin: 0; font-size: .74rem; color: var(--muted); text-align: center; max-width: 42ch; }
+  .meter {
+    width: 100%;
+    max-width: 340px;
+    height: 10px;
+    border-radius: 99px;
+    background: var(--sand);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .meter > i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--green), var(--gold) 70%, var(--terracotta));
+    border-radius: inherit;
+    transition: width .05s linear;
+  }
+  #stageStatus { min-height: 1.3em; text-align: center; font-size: .82rem; font-weight: 800; color: var(--ink-2); margin: 0; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%) translateY(20px);
+    z-index: 300;
+    max-width: min(92vw, 520px);
+    background: var(--ink);
+    color: #FFF8E1;
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 11px 16px;
+    font-size: .86rem;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s ease, transform .18s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,.3);
+    overflow-wrap: anywhere;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.bad { border-color: #F0A08E; }
+
+  @media (min-width: 640px) {
+    .search { flex: 1 1 240px; }
+    .toolbar-row .filter-group { width: auto; flex: 1 1 auto; }
+    .filter-btn { flex: 0 1 auto; }
+    .card-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .take-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .line-text { font-size: 1.14rem; }
+    .studio-body { padding-bottom: 150px; }
+  }
+  @media (min-width: 860px) {
+    .line-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<a class="sr-only" href="#lineList">Skip to the line list</a>
+
+<header class="app-header">
+  <div class="wrap">
+    <p class="eyebrow">Street Classics · assets/voice</p>
+    <h1>Voice Studio</h1>
+    <p class="subhead">Record the real human takes for the block announcer. Trim, clean and normalize in the browser, then export the exact <code>&lt;key&gt;.wav</code> files the game already looks for.</p>
+    <div class="stats" aria-label="Recording progress">
+      <span class="stat"><b id="statRecorded">0</b> recorded</span>
+      <span class="stat"><b id="statApproved">0</b> approved</span>
+      <span class="stat"><b id="statTotal">0</b> lines</span>
+      <span class="stat" id="statSaved">Saved on this device</span>
+    </div>
+    <div class="progress-shell" role="progressbar" aria-label="Recorded lines" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar"><i></i></div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="toolbar-row">
+      <label class="sr-only" for="searchInput">Search lines by key, text or speaker</label>
+      <input id="searchInput" class="search" type="search" placeholder="Search key, line, speaker…" autocomplete="off" spellcheck="false">
+      <div class="filter-group" role="group" aria-label="Filter lines by status">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All <span class="n" id="countAll">0</span></button>
+        <button type="button" class="filter-btn" data-filter="unrecorded" aria-pressed="false">To do <span class="n" id="countUnrecorded">0</span></button>
+        <button type="button" class="filter-btn" data-filter="recorded" aria-pressed="false">Recorded <span class="n" id="countRecorded">0</span></button>
+        <button type="button" class="filter-btn" data-filter="approved" aria-pressed="false">Approved <span class="n" id="countApproved">0</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="source-bar" id="sourceBar">
+    <div id="sourceNote" role="status" aria-live="polite">Looking for <code>assets/voice_human/script.json</code>…</div>
+    <div class="source-actions">
+      <button type="button" class="btn btn-quiet btn-small" id="loadBtn">Load JSON</button>
+      <button type="button" class="btn btn-primary btn-small" id="bundleBtn">Download all</button>
+      <input type="file" id="fileInput" accept=".json,application/json" class="sr-only" aria-label="Load a script JSON file">
+    </div>
+  </div>
+
+  <div class="list-head">
+    <h2 id="listTitle">Lines</h2>
+    <p id="listSummary">Loading…</p>
+  </div>
+
+  <section class="line-list" id="lineList" aria-labelledby="listTitle"></section>
+</main>
+
+<footer class="app-footer">
+  <div class="wrap">
+    <p><strong>Export format:</strong> <span id="formatNote">checking…</span> Nothing leaves this device — no upload, no CDN, no account.</p>
+    <p><strong>This device:</strong> <span id="iosNote"></span> Progress and the last takes are kept in this browser's localStorage, keyed by line, so you can close the tab and come back.</p>
+    <p>Filenames are fixed by the game: <code>&lt;key&gt;.wav</code> (or <code>.mp3</code>), plus a <code>&lt;key&gt;.json</code> sidecar with take, length, peak, approval and timestamp. Drop <code>script.json</code> anywhere on this page to load the parallel writer's direction notes.</p>
+  </div>
+</footer>
+
+<div class="drop-overlay" id="dropOverlay" aria-hidden="true">
+  <div class="drop-inner">
+    <strong>Drop script.json</strong>
+    <p>An array of <code>{key, speaker, text, neighborhood, era, direction_note}</code> — or the game's voice manifest. Nothing is uploaded.</p>
+  </div>
+</div>
+
+<!-- ============================ STUDIO OVERLAY ============================ -->
+<section class="studio" id="studioOverlay" role="dialog" aria-modal="true" aria-labelledby="studioTitle" hidden>
+  <div class="studio-head">
+    <div class="who">
+      <b id="studioKey">—</b>
+      <span id="studioSpeaker">—</span>
+    </div>
+    <button type="button" class="studio-close" id="studioClose" aria-label="Close the recording studio">✕</button>
+  </div>
+
+  <div class="studio-body">
+    <div class="studio-kicker">
+      <span id="studioTitle">Teleprompter</span>
+      <span class="chip chip-unrecorded" id="studioChip">unrecorded</span>
+      <span id="studioAttempt"></span>
+    </div>
+
+    <p class="prompt" id="studioText">—</p>
+    <p class="studio-note" id="studioNote" hidden></p>
+
+    <div class="studio-error" id="studioError" hidden role="alert">
+      <strong>Could not start the microphone</strong>
+      <span id="studioErrorText"></span>
+    </div>
+
+    <div class="take-panel" id="takePanel" hidden>
+      <div class="take-head">
+        <strong>Take saved</strong>
+        <code class="filename" id="takeName">—</code>
+      </div>
+      <div class="player-row">
+        <button type="button" class="play-btn" id="playBtn" aria-label="Play take">▶</button>
+        <div class="scrub-wrap">
+          <label class="sr-only" for="scrub">Scrub the take</label>
+          <input type="range" id="scrub" min="0" max="1000" value="0" step="1">
+          <div class="time-row"><span id="timeCur">0:00.0</span><span id="timeDur">0:00.0</span></div>
+        </div>
+      </div>
+      <div class="take-stats">
+        <div><b id="takeDuration">0.0s</b><span>length</span></div>
+        <div><b id="takePeak">—</b><span>peak dBFS</span></div>
+        <div><b id="takeLufs">—</b><span>LUFS ≈</span></div>
+      </div>
+      <div class="take-actions">
+        <button type="button" class="btn btn-primary" id="approveBtn">Approve</button>
+        <button type="button" class="btn" id="retakeBtn">Retake</button>
+        <button type="button" class="btn" id="dlWavBtn">WAV + JSON</button>
+        <button type="button" class="btn btn-quiet" id="dlMp3Btn" hidden>MP3</button>
+      </div>
+    </div>
+
+    <audio id="studioAudio" preload="metadata"></audio>
+  </div>
+
+  <div class="countdown" id="countdown" aria-live="assertive"></div>
+
+  <div class="rec-dock">
+    <div class="meter" aria-hidden="true"><i id="meterFill"></i></div>
+    <div class="rec-timer" id="recTimer" aria-hidden="true">0.0s / 12.0s</div>
+    <button type="button" class="big-rec" id="startRecBtn" aria-describedby="recHint">
+      <span class="glyph" aria-hidden="true">●</span>
+      <span>Record</span>
+    </button>
+    <button type="button" class="big-rec stop" id="stopRecBtn" hidden>
+      <span class="glyph" aria-hidden="true">■</span>
+      <span>Stop</span>
+    </button>
+    <p id="stageStatus" role="status" aria-live="polite">Ready when you are.</p>
+    <p class="rec-hint" id="recHint">3-2-1 countdown, then read the line. Stops itself at 12 seconds and trims the silence.</p>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------------------------------------------------------------------
+  // constants + tiny helpers
+  // ---------------------------------------------------------------------
+  var STORE_PREFIX = "als-voice-studio:v1:take:";
+  var RECORD_LIMIT_MS = 12000;
+  var COUNTDOWN_STEP_MS = 750;
+  var TARGET_LUFS = -16;
+  var PEAK_CEILING_DBFS = -1.5;
+  var SILENCE_KEEP_SEC = 0.14;
+  var MAX_STORED_AUDIO_BYTES = 900000; // base64 expands ~4/3; stay under a 5MB quota-ish budget
+  var SCRIPT_URLS = [
+    "../assets/voice_human/script.json",
+    "assets/voice_human/script.json",
+    "./script.json",
+    "script.json"
+  ];
+  var MANIFEST_URLS = [
+    "../assets/voice/manifest.json",
+    "assets/voice/manifest.json",
+    "./manifest.json"
+  ];
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+  function round(v, d) { var p = Math.pow(10, d || 0); return Math.round(v * p) / p; }
+  function dbToGain(db) { return Math.pow(10, db / 20); }
+  function gainToDb(g) { return g > 0 ? 20 * Math.log10(g) : -Infinity; }
+  function nowIso() { return new Date().toISOString(); }
+  function fmtTime(s) {
+    if (!isFinite(s) || s < 0) s = 0;
+    var m = Math.floor(s / 60);
+    var rest = s - m * 60;
+    return m + ":" + (rest < 10 ? "0" : "") + rest.toFixed(1);
+  }
+  function escapeHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function toast(msg, bad) {
+    var el = $("#toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.toggle("bad", !!bad);
+    el.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove("show"); }, bad ? 5200 : 3400);
+  }
+
+  // ---------------------------------------------------------------------
+  // spoken-line metadata: who, where, when
+  // ---------------------------------------------------------------------
+  var SPEAKERS = {
+    ash: { name: "Ash", role: "block announcer" },
+    hype: { name: "Hype", role: "hype woman" },
+    oldhead: { name: "Oldhead", role: "old-head narrator" },
+    kid: { name: "Kid", role: "rival kid" },
+    onyx: { name: "Onyx", role: "the rival" }
+  };
+
+  function speakerLabel(id) {
+    var k = String(id || "").toLowerCase();
+    if (SPEAKERS[k]) return SPEAKERS[k].name + " — " + SPEAKERS[k].role;
+    if (!id) return "Unassigned";
+    return String(id).charAt(0).toUpperCase() + String(id).slice(1);
+  }
+
+  function cleanPlace(value, anyFallback, missingFallback) {
+    var s = String(value == null ? "" : value).trim();
+    if (!s) return missingFallback;
+    if (/^(any|all|n\/a|none)$/i.test(s)) return anyFallback;
+    return s;
+  }
+
+  function inferMeta(key) {
+    var k = String(key || "");
+    if (/brooklyn/i.test(k)) return { neighborhood: "Bed-Stuy, Brooklyn", era: "1984" };
+    if (/chicago/i.test(k)) return { neighborhood: "South Side, Chicago", era: "1979" };
+    if (/crenshaw|hood_la|_la\b/i.test(k)) return { neighborhood: "Crenshaw, Los Angeles", era: "1988" };
+    if (/pueblo/i.test(k)) return { neighborhood: "Bessemer, Pueblo", era: "1986" };
+    if (/skully/i.test(k)) return { neighborhood: "The block", era: "1979–1988" };
+    return { neighborhood: "The block", era: "1979–1988" };
+  }
+
+  // ---------------------------------------------------------------------
+  // director's notes: what the line is for, how to read it, two mistakes
+  // ---------------------------------------------------------------------
+  var NOTE_OVERRIDES = {
+    welcome: {
+      role: "The first human voice a new player hears. It has to sound like a person on the stoop inviting one kid to play, not a product welcoming a user.",
+      how: "Warm, a little amused, already mid-conversation. Welcome one player, not a crowd. Land the last three words and stop — don't tack a smile onto the end.",
+      over: "Don't boom it like a ring announcer. The words are already friendly; volume turns them into a pitch.",
+      ad: "Don't smile the whole way through. A permanent grin reads as a commercial; one real half-laugh is enough."
+    },
+    box_hit: {
+      role: "Fires on every clean skully shot — the most repeated line in the game. It must survive being heard fifty times in one session.",
+      how: "Short, bright, genuinely pleased. Two beats: the reaction, then the confirmation. Keep it under 2 seconds; the animation is quicker than you think.",
+      over: "Don't yell the first word — it will become the sound the player turns off.",
+      ad: "Don't stretch the vowels into a soda ad. Clip the ends of the words."
+    },
+    combo_fire: {
+      role: "A streak reward. It tells the player they're hot without breaking their rhythm.",
+      how: "Start at a conversational level and lift on the turn. Land the compliment and get out — the second sentence is the whole point.",
+      over: "Don't do the breathless sports guy. No rising scream.",
+      ad: "Don't sing-song it. Keep the sentence flat until the last three words."
+    },
+    king_crowned: {
+      role: "The coronation. It plays when the player takes the top square, so it has to feel earned and a little ridiculous in the right way.",
+      how: "Start big, then get conversational on the promise. The last sentence is a fact, not a shout — let the final word sit.",
+      over: "Don't shout the entire line at one volume; there's nowhere left to go.",
+      ad: "Don't do the movie-trailer voice. No gravel, no reverb in your head."
+    },
+    victory: {
+      role: "The end of a full match — the line that lets the player exhale. It has to close the loop, not start a new one.",
+      how: "Big but controlled. Slow down on the final clause and let the last word be the last word. A real breath before it is good.",
+      over: "Don't scream the opening. Save the energy for the ending.",
+      ad: "Don't read it like a highlight reel narrator. No fake gravitas."
+    },
+    car_on_block: {
+      role: "An interruption. A car rolls through the game and the rival comments; it has to feel like someone actually stopped mid-thought.",
+      how: "Start slightly annoyed, as if you were in the middle of something. The car name is appreciative, not a selling point. The stumble in the middle is real — keep it.",
+      over: "Don't do a cartoon tough guy. The kid is cool because he doesn't try.",
+      ad: "Don't purr the car name like a dealership spot. It's a fact, not a feature."
+    },
+    brooklyn_84: {
+      role: "Time travel. This line tells the player where and when they are before the first shot, using physical details instead of a history lesson.",
+      how: "Unhurried, remembering out loud. Punch the year and one physical detail; let the last image land and then stop.",
+      over: "Don't do a documentary narrator. No grand pause before the year.",
+      ad: "Don't do the tourism-ad lilt. You're not selling Brooklyn; you're standing in it."
+    },
+    intro_block: {
+      role: "The manifesto. It reframes the whole street as a stadium and tells the player the only equipment was whatever was already on the block.",
+      how: "Conspiratorial, leaned in, like you're letting them in on the trick. Punch “stadium” and “street”. Let the short final sentence sit.",
+      over: "Don't build to a shout. The line is a secret, not a speech.",
+      ad: "Don't sound nostalgic for a product. You're nostalgic for a summer."
+    }
+  };
+
+  function categoryFor(key, text) {
+    var k = String(key || "");
+    if (/^mode_|_mode$/.test(k)) return "mode";
+    if (/^(brooklyn|chicago|crenshaw|pueblo)_\d|^hood_/.test(k)) return "era";
+    if (/win$|victory|king_crowned|fs_king|crowned/.test(k)) return "win";
+    if (/_out$|_miss$|fumble|bump|skull|rival/.test(k)) return "needle";
+    if (/_hit$|knock|clear|splash|homer|combo|single|double|triple|ace|sweep|pick/.test(k)) return "reaction";
+    if (/welcome|intro/.test(k)) return "welcome";
+    return "callout";
+  }
+
+  var CATEGORY_NOTES = {
+    mode: {
+      role: "This is the front door for a game mode. The player just tapped the tab and needs two things fast: the name of the game and what their hands are supposed to do.",
+      how: "Read it like you're calling kids in off the stoop — loud enough to carry to the corner, still conversational. Hit the game name, then slow down on the physical verb: flick, bounce, scoop, knuckle down.",
+      over: "Don't growl or put on a radio-DJ voice. The words are already big; your job is to sound like you believe them.",
+      ad: "Don't read it like a toy commercial. No upward sing-song at the end of every phrase."
+    },
+    era: {
+      role: "This sets the block and the year before a single shot is thrown. It is atmosphere with a job: tell the player exactly where and when they are.",
+      how: "Warm and unhurried, remembering out loud. Punch the year and one physical detail — tar, the L-train, palm trees, steel-mill pride. Let the detail do the nostalgic work.",
+      over: "Don't do a movie-trailer voice or a long dramatic pause before the year.",
+      ad: "Don't read it like a tourism ad. No smiling “visit Brooklyn” lilt; you're standing in the heat, not selling it."
+    },
+    win: {
+      role: "The pay-off. It plays after the last point, so it has to feel like the release of a whole run, not another callout.",
+      how: "Start at about eighty percent and leave room to land the final four words. One real laugh or exhale is allowed. Slow the last clause down.",
+      over: "Don't shout the whole line at one volume — there's nowhere left to go, and it flattens the ending.",
+      ad: "Don't do the sports-highlight narrator. No fake gravitas, no growl on the winner's name."
+    },
+    needle: {
+      role: "This tells the player they lost the turn without making them feel stupid. It's the rival's voice, not the referee's.",
+      how: "Dry, amused, a little smug. Punch the consequence — hand over the turn, step back, side retired — and leave the needle on one word, not the whole sentence.",
+      over: "Don't sneer or bully. Onyx wins by being unbothered, not loud.",
+      ad: "Don't sound like a customer-service apology, and don't sound like a villain in a cartoon."
+    },
+    reaction: {
+      role: "Instant feedback, played under a fast animation while the player is still moving. It has to register in one breath.",
+      how: "Surprised and pleased, as if you just saw it happen. Short lines should be shorter than you think — clip the consonants, don't hold the vowel.",
+      over: "Don't add a fake “whoa” or hold the vowel for effect. It dates the take immediately.",
+      ad: "Don't read it like a highlight reel. One thought, one breath, done."
+    },
+    welcome: {
+      role: "The first human voice the player hears. It establishes the block's personality and invites them to play.",
+      how: "Warm, a little amused, already mid-conversation. Welcome one person, not a crowd.",
+      over: "Don't boom it like a ring announcer.",
+      ad: "Don't smile the whole way through; a permanent grin reads as a pitch."
+    },
+    callout: {
+      role: "A short event callout that names what just happened, played over the action.",
+      how: "Plain, quick, one thought. Land the noun that matters and get out of the way.",
+      over: "Don't perform it. The line is a report, not a monologue.",
+      ad: "Don't read it like a commercial. No sing-song, no extra breath at the end."
+    }
+  };
+
+  function directionFor(line) {
+    var base = NOTE_OVERRIDES[line.key] || CATEGORY_NOTES[categoryFor(line.key, line.text)] || CATEGORY_NOTES.callout;
+    return {
+      role: base.role,
+      how: base.how,
+      over: base.over,
+      ad: base.ad,
+      script: line.direction_note || ""
+    };
+  }
+
+  // ---------------------------------------------------------------------
+  // fallback data: six keys so the page works with no files at all
+  // ---------------------------------------------------------------------
+  var FALLBACK_LINES = [
+    { key: "welcome", speaker: "ash", text: "Yo, welcome to the block! Step up to the chalk line and show the crew what you got.", neighborhood: "Bed-Stuy, Brooklyn", era: "1984", direction_note: "Welcome one player, not a crowd. Sound like the guy who runs the block, already mid-conversation." },
+    { key: "box_hit", speaker: "ash", text: "Clean money! Right in the chalk box!", neighborhood: "The block", era: "1979–1988", direction_note: "Short and bright. This one repeats constantly, so pick the take that wears well." },
+    { key: "combo_fire", speaker: "ash", text: "Ooh, you're heating up now! Look at that touch!", neighborhood: "The block", era: "1979–1988", direction_note: "Lift on 'heating up', land the compliment on 'touch'." },
+    { key: "king_crowned", speaker: "ash", text: "All hail the new King of the Block! Nobody's taking that square today!", neighborhood: "The block", era: "1979–1988", direction_note: "Start big, then get conversational on the promise." },
+    { key: "car_on_block", speaker: "onyx", text: "Yo, hold up — car on the block! Let that seventy-nine Monte Carlo roll through!", neighborhood: "Bed-Stuy, Brooklyn", era: "1984", direction_note: "Start mid-thought and slightly annoyed. Appreciate the car; don't sell it." },
+    { key: "brooklyn_84", speaker: "ash", text: "Brooklyn, nineteen eighty-four — Bed-Stuy brownstones, boomboxes on the stoop, and hot summer tar.", neighborhood: "Bed-Stuy, Brooklyn", era: "1984", direction_note: "Remember it out loud. Punch the year and 'hot summer tar'." }
+  ];
+
+  // ---------------------------------------------------------------------
+  // app state
+  // ---------------------------------------------------------------------
+  var state = {
+    lines: [],
+    takes: new Map(),
+    source: "",
+    sourceKind: "",
+    filter: "all",
+    query: "",
+    mp3Supported: false,
+    storageWarning: false
+  };
+
+  function getLine(key) {
+    for (var i = 0; i < state.lines.length; i++) if (state.lines[i].key === key) return state.lines[i];
+    return null;
+  }
+
+  // ---------------------------------------------------------------------
+  // loading script.json / manifest.json / fallback
+  // ---------------------------------------------------------------------
+  function normalizeScript(json) {
+    var raw = null;
+    var keyed = false;
+
+    if (Array.isArray(json)) {
+      raw = json;
+    } else if (json && typeof json === "object" && Array.isArray(json.lines)) {
+      raw = json.lines;
+    } else if (json && typeof json === "object" && !Array.isArray(json)) {
+      keyed = true;
+    }
+
+    function fromRecord(r, key) {
+      key = String(key || r.key || r.id || r.name || "").trim();
+      if (!key) return null;
+      var inferred = inferMeta(key);
+      return {
+        key: key,
+        speaker: String(r.speaker || r.voice || "ash"),
+        text: String(r.text || r.line || "").trim(),
+        neighborhood: cleanPlace(r.neighborhood || r.hood, "Any block", inferred.neighborhood || "The block"),
+        era: cleanPlace(r.era || r.year, "Any era", inferred.era || "1979–1988"),
+        direction_note: String(r.direction_note || r.direction || r.note || ""),
+        fromScript: !keyed
+      };
+    }
+
+    if (Array.isArray(raw)) {
+      return cleanLines(raw.map(function (r) { return fromRecord(r || {}); }));
+    }
+    if (keyed) {
+      return cleanLines(Object.keys(json).map(function (key) {
+        if (/^_/.test(key)) return null;
+        var v = json[key];
+        if (!v || typeof v !== "object") return null;
+        return fromRecord(v, key);
+      }));
+    }
+    return [];
+  }
+
+  function cleanLines(lines) {
+    var seen = Object.create(null);
+    var out = [];
+    (lines || []).forEach(function (l) {
+      if (!l || !l.key) return;
+      if (seen[l.key]) return;
+      seen[l.key] = true;
+      if (!l.text) l.text = "(no line text — add it to script.json)";
+      out.push(l);
+    });
+    return out;
+  }
+
+  async function loadData() {
+    for (var i = 0; i < SCRIPT_URLS.length; i++) {
+      try {
+        var res = await fetch(SCRIPT_URLS[i], { cache: "no-store" });
+        if (!res.ok) continue;
+        var json = await res.json();
+        var lines = normalizeScript(json);
+        if (lines.length) {
+          return { lines: lines, source: SCRIPT_URLS[i], kind: "script" };
+        }
+      } catch (e) { /* try the next path */ }
+    }
+    for (var j = 0; j < MANIFEST_URLS.length; j++) {
+      try {
+        var mres = await fetch(MANIFEST_URLS[j], { cache: "no-store" });
+        if (!mres.ok) continue;
+        var mjson = await mres.json();
+        var mlines = normalizeScript(mjson);
+        if (mlines.length) {
+          return { lines: mlines, source: MANIFEST_URLS[j], kind: "manifest" };
+        }
+      } catch (e2) { /* try the next path */ }
+    }
+    return {
+      lines: FALLBACK_LINES.map(function (l) { return Object.assign({}, l, { fromScript: false }); }),
+      source: "built-in fallback (6 keys)",
+      kind: "fallback"
+    };
+  }
+
+  function renderSource() {
+    var note = $("#sourceNote");
+    if (!note) return;
+    if (state.sourceKind === "script") {
+      note.innerHTML = "Loaded <strong>script.json</strong> from <code>" + escapeHtml(state.source) + "</code> — " +
+        state.lines.length + " lines with the writer's direction notes.";
+    } else if (state.sourceKind === "manifest") {
+      note.innerHTML = "<strong>script.json is not in this checkout yet.</strong> Showing " + state.lines.length +
+        " keys from <code>" + escapeHtml(state.source) + "</code>. Drop <code>script.json</code> on the page to swap in the full script and direction notes.";
+    } else {
+      note.innerHTML = "<strong>Working standalone.</strong> No script.json or manifest.json was reachable, so this is the built-in 6-line fallback. Drop a JSON file on the page to load the real list.";
+    }
+  }
+
+  // ---------------------------------------------------------------------
+  // direction + card rendering
+  // ---------------------------------------------------------------------
+  function statusOf(key) {
+    var t = state.takes.get(key);
+    if (!t) return "unrecorded";
+    return t.approved ? "approved" : "recorded";
+  }
+
+  function chipHtml(status) {
+    var label = status === "approved" ? "approved" : (status === "recorded" ? "recorded" : "unrecorded");
+    return '<span class="chip chip-' + status + '">' + label + "</span>";
+  }
+
+  function notesHtml(line) {
+    var d = directionFor(line);
+    var parts = [];
+    parts.push("<p><strong>What it's for.</strong> " + escapeHtml(d.role) + "</p>");
+    parts.push("<p><strong>How to read it.</strong> " + escapeHtml(d.how) + "</p>");
+    parts.push('<ul><li><span class="tag">Mistake 1</span><strong>Overacting.</strong> ' + escapeHtml(d.over) + "</li>");
+    parts.push('<li><span class="tag">Mistake 2</span><strong>Reading it like a commercial.</strong> ' + escapeHtml(d.ad) + "</li></ul>");
+    if (d.script) {
+      parts.push('<p class="script-note"><strong>Director\'s note from the script.</strong> ' + escapeHtml(d.script) + "</p>");
+    }
+    if (line.neighborhood || line.era) {
+      parts.push("<p><strong>Setting.</strong> " + escapeHtml(line.neighborhood || "the block") + ", " + escapeHtml(line.era || "1979–1988") + ".</p>");
+    }
+    return parts.join("");
+  }
+
+  function cardHtml(line) {
+    var status = statusOf(line.key);
+    var take = state.takes.get(line.key);
+    var hint = directionFor(line).script || directionFor(line).how;
+    var takeLine = take
+      ? '<div class="take-line" id="take-meta-' + escapeHtml(line.key) + '">Take <b>' + take.take + "</b> · <b>" + round(take.seconds, 2) + "s</b> · peak <b>" + round(take.peak_dbfs, 1) + " dBFS</b> · <b>" + (take.approved ? "approved" : "not approved") + "</b></div>"
+      : '<div class="take-line" id="take-meta-' + escapeHtml(line.key) + '" hidden></div>';
+    return '' +
+      '<article class="line-card" id="card-' + escapeHtml(line.key) + '" data-key="' + escapeHtml(line.key) + '" data-status="' + status + '">' +
+        '<div class="card-top">' +
+          '<code class="key">' + escapeHtml(line.key) + "</code>" +
+          chipHtml(status) +
+        "</div>" +
+        '<p class="line-text">' + escapeHtml(line.text) + "</p>" +
+        '<p class="meta"><span class="speaker">' + escapeHtml(speakerLabel(line.speaker)) + "</span>" +
+          (line.era ? '<span class="sep">·</span><span>' + escapeHtml(line.era) + "</span>" : "") +
+          (line.neighborhood ? '<span class="sep">·</span><span>' + escapeHtml(line.neighborhood) + "</span>" : "") +
+        "</p>" +
+        '<p class="director-hint"><b>Read it:</b> ' + escapeHtml(hint) + "</p>" +
+        takeLine +
+        '<div class="card-actions">' +
+          '<button type="button" class="btn btn-record" data-action="record" aria-label="Record ' + escapeHtml(line.key) + '">Record</button>' +
+          '<button type="button" class="btn" data-action="review"' + (take ? "" : " disabled") + ' aria-label="Play take for ' + escapeHtml(line.key) + '">Play</button>' +
+          '<button type="button" class="btn ' + (status === "approved" ? "btn-primary" : "") + '" data-action="approve"' + (take ? "" : " disabled") + ' aria-label="' + (status === "approved" ? "Remove approval for " : "Approve take for ") + escapeHtml(line.key) + '">' + (status === "approved" ? "Approved" : "Approve") + "</button>" +
+          '<button type="button" class="btn btn-quiet" data-action="download"' + (take ? "" : " disabled") + ' aria-label="Download files for ' + escapeHtml(line.key) + '">Files</button>' +
+        "</div>" +
+        '<details class="notes"><summary>Director\'s notes</summary><div class="notes-body">' + notesHtml(line) + "</div></details>" +
+      "</article>";
+  }
+
+  function renderList() {
+    var list = $("#lineList");
+    if (!list) return;
+    if (!state.lines.length) {
+      list.innerHTML = '<div class="empty-state"><strong>No lines loaded</strong><p>Drop a script.json on the page, or reload with the file present next to this tool.</p></div>';
+    } else {
+      list.innerHTML = state.lines.map(cardHtml).join("");
+    }
+    applyFilter();
+    updateStats();
+  }
+
+  function updateCard(key) {
+    var card = document.getElementById("card-" + key);
+    if (!card) return;
+    var line = getLine(key);
+    var status = statusOf(key);
+    var take = state.takes.get(key);
+    card.setAttribute("data-status", status);
+    var chip = card.querySelector(".chip");
+    if (chip) chip.outerHTML = chipHtml(status);
+    var rec = card.querySelector('[data-action="record"]');
+    if (rec) rec.textContent = take ? "Re-record" : "Record";
+    var review = card.querySelector('[data-action="review"]');
+    if (review) review.disabled = !take;
+    var approve = card.querySelector('[data-action="approve"]');
+    if (approve) {
+      approve.disabled = !take;
+      approve.textContent = status === "approved" ? "Approved" : "Approve";
+      approve.classList.toggle("btn-primary", status === "approved");
+      approve.setAttribute("aria-label", (status === "approved" ? "Remove approval for " : "Approve take for ") + key);
+    }
+    var dl = card.querySelector('[data-action="download"]');
+    if (dl) dl.disabled = !take;
+    var meta = document.getElementById("take-meta-" + key);
+    if (meta) {
+      if (!take) {
+        meta.hidden = true;
+        meta.textContent = "";
+      } else {
+        meta.hidden = false;
+        meta.innerHTML = "Take <b>" + take.take + "</b> · <b>" + round(take.seconds, 2) + "s</b> · peak <b>" + round(take.peak_dbfs, 1) + " dBFS</b> · <b>" + (take.approved ? "approved" : "not approved") + "</b>";
+      }
+    }
+    updateStats();
+  }
+
+  function updateStats() {
+    var recorded = 0, approved = 0;
+    var total = state.lines.length;
+    state.lines.forEach(function (line) {
+      var t = state.takes.get(line.key);
+      if (t) { recorded++; if (t.approved) approved++; }
+    });
+    var unrecorded = Math.max(0, total - recorded);
+    var pct = total ? Math.round((recorded / total) * 100) : 0;
+    $("#statRecorded").textContent = recorded;
+    $("#statApproved").textContent = approved;
+    $("#statTotal").textContent = total;
+    $("#countAll").textContent = total;
+    $("#countUnrecorded").textContent = unrecorded;
+    $("#countRecorded").textContent = recorded;
+    $("#countApproved").textContent = approved;
+    var bar = $("#progressBar");
+    if (bar) {
+      bar.setAttribute("aria-valuenow", String(pct));
+      var fill = bar.querySelector("i");
+      if (fill) fill.style.width = pct + "%";
+    }
+    $("#statSaved").textContent = "On-device storage";
+    $("#listSummary").textContent = total + " lines · " + recorded + " recorded · " + approved + " approved";
+  }
+
+  function applyFilter() {
+    var q = state.query.trim().toLowerCase();
+    var shown = 0;
+    state.lines.forEach(function (line) {
+      var card = document.getElementById("card-" + line.key);
+      if (!card) return;
+      var status = statusOf(line.key);
+      var statusOk = state.filter === "all" ||
+        (state.filter === "unrecorded" && status === "unrecorded") ||
+        (state.filter === "recorded" && status !== "unrecorded") ||
+        (state.filter === "approved" && status === "approved");
+      var hay = (line.key + " " + line.text + " " + (line.speaker || "") + " " + (line.neighborhood || "") + " " + (line.era || "")).toLowerCase();
+      var queryOk = !q || hay.indexOf(q) !== -1;
+      var show = statusOk && queryOk;
+      card.hidden = !show;
+      if (show) shown++;
+    });
+    var summary = $("#listSummary");
+    if (summary && (q || state.filter !== "all")) {
+      summary.textContent = shown + " of " + state.lines.length + " lines shown";
+    } else if (summary) {
+      updateStats();
+    }
+  }
+
+  // ---------------------------------------------------------------------
+  // localStorage persistence (per line)
+  // ---------------------------------------------------------------------
+  function storageGet(key) {
+    try { return localStorage.getItem(STORE_PREFIX + key); } catch (e) { return null; }
+  }
+  function storageSet(key, value) {
+    localStorage.setItem(STORE_PREFIX + key, value);
+  }
+  function storageAllKeys() {
+    var keys = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(STORE_PREFIX) === 0) keys.push(k);
+      }
+    } catch (e) { /* private mode */ }
+    return keys;
+  }
+
+  function blobToDataURL(blob) {
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () { resolve(String(fr.result)); };
+      fr.onerror = function () { reject(fr.error || new Error("Could not read the take")); };
+      fr.readAsDataURL(blob);
+    });
+  }
+
+  async function persistTake(take) {
+    if (!take) return;
+    var body = {
+      key: take.key,
+      take: take.take,
+      seconds: round(take.seconds, 3),
+      peak_dbfs: round(take.peak_dbfs, 1),
+      lufs_approx: round(take.lufs_approx, 1),
+      approved: !!take.approved,
+      recorded_at: take.recorded_at,
+      filename: take.key + ".wav",
+      mp3: !!take.mp3,
+      audio_mime: take.mime || "",
+      audio: null
+    };
+    var audioData = null;
+    if (take.sourceBlob && take.sourceBlob.size > 0 && take.sourceBlob.size <= MAX_STORED_AUDIO_BYTES) {
+      try { audioData = await blobToDataURL(take.sourceBlob); } catch (e) { audioData = null; }
+    }
+    if (!audioData && !take.sourceBlob) {
+      // Approving a restored take from the card must not drop the audio that is
+      // already in localStorage. Keep the previous encoded source.
+      if (take.audioDataUrl) {
+        audioData = take.audioDataUrl;
+      } else {
+        try {
+          var prev = JSON.parse(storageGet(take.key) || "null");
+          if (prev && prev.audio) audioData = prev.audio;
+        } catch (ePrev) { audioData = null; }
+      }
+    }
+    try {
+      storageSet(take.key, JSON.stringify(Object.assign({}, body, { audio: audioData })));
+      state.storageWarning = false;
+    } catch (e) {
+      // Quota or private mode: keep the progress record even if the audio can't fit.
+      try {
+        storageSet(take.key, JSON.stringify(Object.assign({}, body, { audio: null })));
+        state.storageWarning = true;
+        toast("Storage is full — this take is kept in memory only. Download it before closing the tab.", true);
+      } catch (e2) {
+        state.storageWarning = true;
+        toast("This browser won't store takes (private mode?). Download each take before closing.", true);
+      }
+    }
+  }
+
+  function restoreTakes() {
+    storageAllKeys().forEach(function (storageKey) {
+      var key = storageKey.slice(STORE_PREFIX.length);
+      try {
+        var rec = JSON.parse(storageGet(key) || "null");
+        if (!rec || !rec.key) return;
+        var take = {
+          key: rec.key,
+          take: rec.take || 1,
+          seconds: Number(rec.seconds) || 0,
+          peak_dbfs: Number(rec.peak_dbfs) || -Infinity,
+          lufs_approx: Number(rec.lufs_approx) || 0,
+          approved: !!rec.approved,
+          recorded_at: rec.recorded_at || nowIso(),
+          mp3: false,
+          mime: rec.audio_mime || "",
+          sourceBlob: null,
+          audioDataUrl: rec.audio || null,
+          wav: null,
+          buffer: null,
+          restored: true
+        };
+        state.takes.set(key, take);
+      } catch (e) { /* skip corrupt records */ }
+    });
+  }
+
+  // ---------------------------------------------------------------------
+  // audio: trim, filter, compress, measure, normalize, encode
+  // ---------------------------------------------------------------------
+  function makeAudioContext() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) throw new Error("This browser has no Web Audio API.");
+    return new AC();
+  }
+
+  function downmixToMono(audioBuffer) {
+    var channels = audioBuffer.numberOfChannels;
+    var length = audioBuffer.length;
+    var out = new Float32Array(length);
+    if (channels === 1) {
+      out.set(audioBuffer.getChannelData(0));
+      return out;
+    }
+    for (var c = 0; c < channels; c++) {
+      var data = audioBuffer.getChannelData(c);
+      for (var i = 0; i < length; i++) out[i] += data[i] / channels;
+    }
+    return out;
+  }
+
+  function trimSilenceEdges(samples, sampleRate) {
+    var peak = 0;
+    for (var i = 0; i < samples.length; i++) {
+      var a = Math.abs(samples[i]);
+      if (a > peak) peak = a;
+    }
+    if (peak < 1e-5) return samples; // nothing to measure against; never trim a silent take to zero
+    var threshold = Math.max(0.0005, peak * 0.012); // ~ -38 dB relative to the take's own peak
+    var first = -1;
+    var last = -1;
+    for (var j = 0; j < samples.length; j++) {
+      if (Math.abs(samples[j]) > threshold) { first = j; break; }
+    }
+    for (var k = samples.length - 1; k >= 0; k--) {
+      if (Math.abs(samples[k]) > threshold) { last = k; break; }
+    }
+    if (first < 0 || last < 0) return samples;
+    var start = Math.max(0, first - Math.round(0.06 * sampleRate));
+    var end = Math.min(samples.length, last + Math.round(SILENCE_KEEP_SEC * sampleRate) + 1);
+    if (start === 0 && end === samples.length) return samples;
+    return samples.slice(start, end);
+  }
+
+  async function renderChain(samples, sampleRate) {
+    var off = new OfflineAudioContext(1, Math.max(1, samples.length), sampleRate);
+    var buffer = off.createBuffer(1, samples.length, sampleRate);
+    buffer.copyToChannel(samples, 0);
+    var src = off.createBufferSource();
+    src.buffer = buffer;
+
+    var highpass = off.createBiquadFilter();
+    highpass.type = "highpass";
+    highpass.frequency.value = 80;
+    highpass.Q.value = 0.707;
+
+    var comp = off.createDynamicsCompressor();
+    comp.threshold.value = -24;
+    comp.knee.value = 18;
+    comp.ratio.value = 3;
+    comp.attack.value = 0.004;
+    comp.release.value = 0.25;
+
+    src.connect(highpass);
+    highpass.connect(comp);
+    comp.connect(off.destination);
+    src.start(0);
+    return off.startRendering();
+  }
+
+  async function measureLufsApprox(samples, sampleRate) {
+    // BS.1770-style K-weighting is two filters (high shelf + high pass); this is
+    // the shape, not a certified gated integrated-loudness meter. Label it ≈.
+    var off = new OfflineAudioContext(1, Math.max(1, samples.length), sampleRate);
+    var buffer = off.createBuffer(1, samples.length, sampleRate);
+    buffer.copyToChannel(samples, 0);
+    var src = off.createBufferSource();
+    src.buffer = buffer;
+    var shelf = off.createBiquadFilter();
+    shelf.type = "highshelf";
+    shelf.frequency.value = 1500;
+    shelf.gain.value = 4;
+    shelf.Q.value = 0.707;
+    var hp = off.createBiquadFilter();
+    hp.type = "highpass";
+    hp.frequency.value = 38;
+    hp.Q.value = 0.707;
+    src.connect(shelf);
+    shelf.connect(hp);
+    hp.connect(off.destination);
+    src.start(0);
+    var rendered = await off.startRendering();
+    var data = rendered.getChannelData(0);
+    var sum = 0;
+    for (var i = 0; i < data.length; i++) sum += data[i] * data[i];
+    var mean = data.length ? sum / data.length : 0;
+    if (mean <= 0) return -70;
+    return -0.691 + 10 * Math.log10(mean);
+  }
+
+  function normalizeToLufs(samples, lufs, targetLufs, peakCeiling) {
+    var gainDb = targetLufs - lufs;
+    var peak = 0;
+    for (var i = 0; i < samples.length; i++) {
+      var a = Math.abs(samples[i]);
+      if (a > peak) peak = a;
+    }
+    var peakDb = gainToDb(peak);
+    if (isFinite(peakDb)) gainDb = Math.min(gainDb, peakCeiling - peakDb);
+    gainDb = clamp(gainDb, -24, 24);
+    var gain = dbToGain(gainDb);
+    for (var j = 0; j < samples.length; j++) samples[j] = clamp(samples[j] * gain, -1, 1);
+    return { gainDb: gainDb, peak: peak * gain };
+  }
+
+  function applyFades(samples, sampleRate) {
+    var n = Math.min(Math.round(0.02 * sampleRate), Math.floor(samples.length / 2));
+    for (var i = 0; i < n; i++) {
+      var g = i / n;
+      samples[i] *= g;
+      samples[samples.length - 1 - i] *= g;
+    }
+  }
+
+  function encodeWav(samples, sampleRate) {
+    var n = samples.length;
+    var buffer = new ArrayBuffer(44 + n * 2);
+    var view = new DataView(buffer);
+    function writeStr(offset, str) {
+      for (var i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+    }
+    writeStr(0, "RIFF");
+    view.setUint32(4, 36 + n * 2, true);
+    writeStr(8, "WAVE");
+    writeStr(12, "fmt ");
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);       // PCM
+    view.setUint16(22, 1, true);       // mono
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, "data");
+    view.setUint32(40, n * 2, true);
+    var offset = 44;
+    for (var i = 0; i < n; i++) {
+      var s = clamp(samples[i], -1, 1);
+      view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+      offset += 2;
+    }
+    return new Blob([buffer], { type: "audio/wav" });
+  }
+
+  function pickRecorderMime() {
+    if (!window.MediaRecorder) return "";
+    var candidates = [
+      "audio/webm;codecs=opus",
+      "audio/webm",
+      "audio/mp4;codecs=mp4a.40.2",
+      "audio/mp4",
+      "audio/ogg;codecs=opus"
+    ];
+    if (typeof MediaRecorder.isTypeSupported === "function") {
+      for (var i = 0; i < candidates.length; i++) {
+        try { if (MediaRecorder.isTypeSupported(candidates[i])) return candidates[i]; } catch (e) { /* keep looking */ }
+      }
+      return "";
+    }
+    return ""; // Safari versions without isTypeSupported: let the browser choose
+  }
+
+  function detectMp3Support() {
+    try {
+      return !!(window.MediaRecorder && typeof MediaRecorder.isTypeSupported === "function" && MediaRecorder.isTypeSupported("audio/mpeg"));
+    } catch (e) { return false; }
+  }
+
+  async function tryEncodeMp3(buffer) {
+    if (!state.mp3Supported || !(window.AudioContext || window.webkitAudioContext)) return null;
+    var ctx = null;
+    var source = null;
+    var recorder = null;
+    try {
+      ctx = makeAudioContext();
+      await ctx.resume();
+      var dest = ctx.createMediaStreamDestination();
+      source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(dest);
+      recorder = new MediaRecorder(dest.stream, { mimeType: "audio/mpeg", audioBitsPerSecond: 128000 });
+      var chunks = [];
+      recorder.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      var stopped = new Promise(function (resolve) { recorder.onstop = resolve; });
+      recorder.start();
+      source.start(0);
+      await new Promise(function (resolve) {
+        var done = false;
+        function finish() { if (!done) { done = true; resolve(); } }
+        source.onended = finish;
+        // A stream destination does not always fire onended; cap at the known duration.
+        setTimeout(finish, Math.ceil(buffer.duration * 1000) + 600);
+      });
+      if (recorder.state !== "inactive") recorder.stop();
+      await stopped;
+      if (!chunks.length) return null;
+      var blob = new Blob(chunks, { type: "audio/mpeg" });
+      return blob.size > 0 ? blob : null;
+    } catch (e) {
+      return null;
+    } finally {
+      try { if (recorder && recorder.state !== "inactive") recorder.stop(); } catch (e3) { /* ignore */ }
+      try { if (source) source.stop(); } catch (e4) { /* already stopped */ }
+      try { if (ctx) ctx.close(); } catch (e5) { /* ignore */ }
+    }
+  }
+
+  async function processBlob(blob, key, attempt) {
+    if (!blob || !blob.size) throw new Error("The recorder produced an empty file.");
+    var decodeCtx = makeAudioContext();
+    var decoded;
+    try {
+      var bytes = await blob.arrayBuffer();
+      decoded = await decodeCtx.decodeAudioData(bytes.slice(0));
+    } finally {
+      try { await decodeCtx.close(); } catch (e) { /* ignore */ }
+    }
+    var mono = downmixToMono(decoded);
+    if (!mono.length) throw new Error("The recording decoded to zero samples.");
+    var trimmed = trimSilenceEdges(mono, decoded.sampleRate);
+    var processedBuffer = await renderChain(trimmed, decoded.sampleRate);
+    var processed = processedBuffer.getChannelData(0);
+    var lufs = await measureLufsApprox(processed, decoded.sampleRate);
+    var norm = normalizeToLufs(processed, lufs, TARGET_LUFS, PEAK_CEILING_DBFS);
+    applyFades(processed, decoded.sampleRate);
+
+    // Re-measure the final peak after fades.
+    var finalPeak = 0;
+    for (var i = 0; i < processed.length; i++) {
+      var a = Math.abs(processed[i]);
+      if (a > finalPeak) finalPeak = a;
+    }
+    var wav = encodeWav(processed, decoded.sampleRate);
+
+    // MP3 is optional and rare (MediaRecorder audio/mpeg); never block the take on it.
+    var mp3 = null;
+    if (state.mp3Supported) {
+      try {
+        var outBuf = new AudioBuffer({ length: processed.length, sampleRate: decoded.sampleRate, numberOfChannels: 1 });
+        outBuf.copyToChannel(processed, 0);
+        mp3 = await tryEncodeMp3(outBuf);
+      } catch (eMp3) {
+        mp3 = null;
+      }
+    }
+
+    return {
+      key: key,
+      take: attempt,
+      seconds: processed.length / decoded.sampleRate,
+      peak_dbfs: finalPeak > 0 ? gainToDb(finalPeak) : -Infinity,
+      lufs_approx: lufs + norm.gainDb,
+      wav: wav,
+      mp3: mp3,
+      mime: blob.type || "",
+      sourceBlob: blob,
+      buffer: processedBuffer,
+      sampleRate: decoded.sampleRate
+    };
+  }
+
+  async function ensureProcessed(take) {
+    if (!take) throw new Error("No take.");
+    if (take.wav) return take;
+    if (!take.sourceBlob && take.audioDataUrl) {
+      try {
+        var res = await fetch(take.audioDataUrl);
+        take.sourceBlob = await res.blob();
+      } catch (e) { take.sourceBlob = null; }
+    }
+    if (!take.sourceBlob) {
+      throw new Error("The audio for this take was not stored on this device. Re-record it, or use the file you already downloaded.");
+    }
+    var out = await processBlob(take.sourceBlob, take.key, take.take);
+    take.wav = out.wav;
+    take.mp3 = out.mp3;
+    take.buffer = out.buffer;
+    take.seconds = out.seconds;
+    take.peak_dbfs = out.peak_dbfs;
+    take.lufs_approx = out.lufs_approx;
+    take.mime = out.mime;
+    return take;
+  }
+
+  // ---------------------------------------------------------------------
+  // downloads + bundle manifest
+  // ---------------------------------------------------------------------
+  function downloadBlob(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.rel = "noopener";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      try { a.remove(); } catch (e) { /* ignore */ }
+      try { URL.revokeObjectURL(url); } catch (e2) { /* ignore */ }
+    }, 8000);
+  }
+
+  function sidecarBlob(take) {
+    var obj = {
+      key: take.key,
+      take: take.take,
+      seconds: round(take.seconds, 3),
+      peak_dbfs: round(take.peak_dbfs, 1),
+      approved: !!take.approved,
+      recorded_at: take.recorded_at
+    };
+    return new Blob([JSON.stringify(obj, null, 2) + "\n"], { type: "application/json" });
+  }
+
+  async function sha256Hex(blob) {
+    if (!blob || !window.crypto || !crypto.subtle) return "";
+    try {
+      var digest = await crypto.subtle.digest("SHA-256", await blob.arrayBuffer());
+      return Array.prototype.map.call(new Uint8Array(digest), function (b) {
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+    } catch (e) { return ""; }
+  }
+
+  async function manifestBlob() {
+    var out = {
+      generated_at: nowIso(),
+      engine: "browser: MediaRecorder + WebAudio (voice-studio.html)",
+      voices: [],
+      count: 0
+    };
+    var seenSpeakers = Object.create(null);
+    for (var i = 0; i < state.lines.length; i++) {
+      var line = state.lines[i];
+      if (!seenSpeakers[line.speaker]) {
+        seenSpeakers[line.speaker] = true;
+        out.voices.push({
+          speaker: line.speaker,
+          model: "",
+          role: (SPEAKERS[line.speaker.toLowerCase()] || {}).role || "voice"
+        });
+      }
+      var t = state.takes.get(line.key);
+      if (!t || !t.wav) continue;
+      out.count++;
+      out[line.key] = {
+        file: line.key + ".wav",
+        speaker: line.speaker,
+        voice_model: "",
+        text: line.text,
+        duration_s: round(t.seconds, 3),
+        lufs: round(t.lufs_approx, 1),
+        peak_dbfs: round(t.peak_dbfs, 1),
+        take: t.take,
+        approved: !!t.approved,
+        recorded_at: t.recorded_at,
+        neighborhood: line.neighborhood || "",
+        era: line.era || "",
+        sha256: t.wav ? await sha256Hex(t.wav) : ""
+      };
+    }
+    return new Blob([JSON.stringify(out, null, 2) + "\n"], { type: "application/json" });
+  }
+
+  async function downloadTake(take) {
+    await ensureProcessed(take);
+    downloadBlob(take.wav, take.key + ".wav");
+    await sleep(280);
+    downloadBlob(sidecarBlob(take), take.key + ".json");
+    if (take.mp3) {
+      await sleep(280);
+      downloadBlob(take.mp3, take.key + ".mp3");
+    }
+  }
+
+  async function downloadAll() {
+    var btn = $("#bundleBtn");
+    var keys = state.lines.map(function (l) { return l.key; }).filter(function (k) { return state.takes.has(k); });
+    if (!keys.length) { toast("Nothing recorded yet — record at least one take first.", true); return; }
+    btn.disabled = true;
+    var done = 0;
+    var failed = 0;
+    for (var i = 0; i < keys.length; i++) {
+      var take = state.takes.get(keys[i]);
+      try {
+        await ensureProcessed(take);
+        downloadBlob(take.wav, take.key + ".wav");
+        await sleep(320);
+        downloadBlob(sidecarBlob(take), take.key + ".json");
+        await sleep(320);
+        if (take.mp3) { downloadBlob(take.mp3, take.key + ".mp3"); await sleep(320); }
+        done++;
+        toast("Saving " + done + " of " + keys.length + " — " + take.key + ".wav");
+      } catch (e) {
+        failed++;
+        toast("Could not export " + take.key + ": " + e.message, true);
+      }
+    }
+    await sleep(340);
+    downloadBlob(await manifestBlob(), "manifest.json");
+    btn.disabled = false;
+    toast(done + " takes saved" + (failed ? " (" + failed + " failed)" : "") + ", plus manifest.json. Keep the downloads together.", failed > 0);
+  }
+
+  // ---------------------------------------------------------------------
+  // studio overlay
+  // ---------------------------------------------------------------------
+  var studio = {
+    key: null,
+    stage: "idle", // idle | countdown | recording | processing | review
+    stream: null,
+    actx: null,
+    analyser: null,
+    meterSrc: null,
+    recorder: null,
+    chunks: [],
+    startedAt: 0,
+    ticker: null,
+    autoStop: null,
+    raf: null,
+    attempt: 1,
+    take: null,
+    objectUrl: null,
+    cancelFlag: false,
+    audioCtxForPlayback: null,
+    lastFocused: null
+  };
+
+  function setStage(stage) {
+    studio.stage = stage;
+    var startBtn = $("#startRecBtn");
+    var stopBtn = $("#stopRecBtn");
+    var status = $("#stageStatus");
+    startBtn.hidden = stage === "recording" || stage === "processing" || stage === "countdown";
+    stopBtn.hidden = stage !== "recording";
+    startBtn.disabled = stage === "processing";
+    if (stage === "idle") {
+      startBtn.textContent = "";
+      startBtn.innerHTML = '<span class="glyph" aria-hidden="true">●</span><span>Record</span>';
+      startBtn.setAttribute("aria-label", "Start recording");
+      status.textContent = "Ready when you are.";
+      $("#recTimer").classList.remove("warn");
+      $("#recTimer").textContent = "0.0s / 12.0s";
+    } else if (stage === "countdown") {
+      status.textContent = "Get ready — the line is on screen.";
+    } else if (stage === "recording") {
+      status.textContent = "Recording. Read it to one person, not a crowd.";
+    } else if (stage === "processing") {
+      status.textContent = "Processing — trimming, filtering, normalizing…";
+    } else if (stage === "review") {
+      status.textContent = "Take saved on this device.";
+    }
+  }
+
+  function formatPrompt(line) {
+    var el = $("#studioText");
+    el.textContent = line.text || "(no line text)";
+    el.classList.toggle("long", (line.text || "").length > 120);
+    el.classList.toggle("short", (line.text || "").length < 48);
+  }
+
+  function updateStudioChip() {
+    var status = statusOf(studio.key);
+    var chip = $("#studioChip");
+    chip.className = "chip chip-" + status;
+    chip.textContent = status;
+  }
+
+  async function openStudio(lineOrKey, autoplay) {
+    var line = typeof lineOrKey === "string" ? getLine(lineOrKey) : lineOrKey;
+    if (!line) return;
+    var key = line.id || line.key;
+    studio.lastFocused = document.activeElement;
+    studio.key = key;
+    studio.cancelFlag = false;
+    studio.take = state.takes.get(key) || null;
+    studio.attempt = (studio.take ? studio.take.take : 0) + 1;
+    $("#studioKey").textContent = key;
+    $("#studioSpeaker").textContent = speakerLabel(line.speaker) + (line.era ? " · " + line.era : "") + (line.neighborhood ? " · " + line.neighborhood : "");
+    formatPrompt(line);
+    var d = directionFor(line);
+    var note = $("#studioNote");
+    note.innerHTML = "<b>Read it:</b> " + escapeHtml(d.script || d.how);
+    note.hidden = false;
+    $("#studioError").hidden = true;
+    updateStudioChip();
+    $("#studioAttempt").textContent = studio.take ? "Take " + studio.take.take + " on file" : "First take";
+    hideTakePanel();
+    setStage("idle");
+    $("#studioOverlay").hidden = false;
+    document.body.classList.add("studio-open");
+    if (studio.take && !studio.take.wav && studio.take.audioDataUrl) {
+      // Rebuild the processed WAV on open so playback and downloads are ready
+      // before the user taps anything (matters on iOS, where the download
+      // gesture cannot survive a long await).
+      $("#stageStatus").textContent = "Preparing the saved take…";
+      try { await ensureProcessed(studio.take); } catch (ePrep) { /* keep the source blob for playback */ }
+    }
+    if (studio.take) {
+      await showTake(studio.take);
+      if (autoplay) {
+        var p = $("#studioAudio").play();
+        if (p && p.catch) p.catch(function () { /* user can tap play */ });
+      }
+    }
+    $("#studioClose").focus();
+  }
+
+  function closeStudio() {
+    if (studio.stage === "recording") {
+      stopTake();
+      toast("Stopped the take and saved it. Close again to leave.", false);
+      return;
+    }
+    if (studio.stage === "processing") {
+      toast("One second — still processing this take.", false);
+      return;
+    }
+    studio.cancelFlag = true;
+    clearTimeout(studio.autoStop);
+    clearInterval(studio.ticker);
+    cancelAnimationFrame(studio.raf);
+    releaseMic();
+    stopPlayback();
+    $("#studioOverlay").hidden = true;
+    document.body.classList.remove("studio-open");
+    hideCountdown();
+    if (studio.objectUrl) {
+      try { URL.revokeObjectURL(studio.objectUrl); } catch (e) { /* ignore */ }
+      studio.objectUrl = null;
+    }
+    if (studio.lastFocused && studio.lastFocused.focus) {
+      try { studio.lastFocused.focus(); } catch (e2) { /* ignore */ }
+    }
+  }
+
+  function hideTakePanel() {
+    $("#takePanel").hidden = true;
+    $("#dlMp3Btn").hidden = true;
+  }
+
+  async function showTake(take) {
+    $("#takePanel").hidden = false;
+    var name = take.key + ".wav";
+    $("#takeName").textContent = name;
+    $("#takeDuration").textContent = round(take.seconds, 1) + "s";
+    $("#takePeak").textContent = isFinite(take.peak_dbfs) ? round(take.peak_dbfs, 1) : "—";
+    $("#takeLufs").textContent = isFinite(take.lufs_approx) ? "≈" + round(take.lufs_approx, 1) : "—";
+    var approve = $("#approveBtn");
+    approve.textContent = take.approved ? "Approved ✓" : "Approve";
+    approve.classList.toggle("btn-primary", !take.approved);
+    $("#dlMp3Btn").hidden = !take.mp3;
+
+    var src = null;
+    if (take.wav) {
+      if (studio.objectUrl) { try { URL.revokeObjectURL(studio.objectUrl); } catch (e) { /* ignore */ } }
+      studio.objectUrl = URL.createObjectURL(take.wav);
+      src = studio.objectUrl;
+    } else if (take.sourceBlob) {
+      if (studio.objectUrl) { try { URL.revokeObjectURL(studio.objectUrl); } catch (e2) { /* ignore */ } }
+      studio.objectUrl = URL.createObjectURL(take.sourceBlob);
+      src = studio.objectUrl;
+    } else if (take.audioDataUrl) {
+      src = take.audioDataUrl;
+    }
+    var audio = $("#studioAudio");
+    audio.src = src || "";
+    $("#playBtn").disabled = !src;
+    $("#timeDur").textContent = fmtTime(take.seconds);
+    $("#timeCur").textContent = "0:00.0";
+    $("#scrub").value = "0";
+    setStage("review");
+    updateStudioChip();
+    $("#studioAttempt").textContent = "Take " + take.take;
+    if (window.matchMedia && window.matchMedia("(max-width: 700px)").matches) {
+      try { $("#takePanel").scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) { /* ignore */ }
+    }
+  }
+
+  function releaseMic() {
+    if (studio.stream) {
+      try { studio.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) { /* ignore */ }
+      studio.stream = null;
+    }
+    try { if (studio.meterSrc) studio.meterSrc.disconnect(); } catch (e2) { /* ignore */ }
+    studio.meterSrc = null;
+  }
+
+  async function ensureStream() {
+    if (studio.stream && studio.stream.active) return studio.stream;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      throw new Error("This page can't reach the microphone. Open it over https:// or http://localhost — Safari and Chrome block the mic on file:// and plain http.");
+    }
+    var stream = await navigator.mediaDevices.getUserMedia({
+      audio: {
+        channelCount: 1,
+        echoCancellation: true,
+        noiseSuppression: true,
+        autoGainControl: false
+      },
+      video: false
+    });
+    studio.stream = stream;
+    if (!studio.actx) studio.actx = makeAudioContext();
+    if (studio.actx.state === "suspended") { try { await studio.actx.resume(); } catch (e) { /* ignore */ } }
+    if (!studio.analyser) {
+      studio.analyser = studio.actx.createAnalyser();
+      studio.analyser.fftSize = 1024;
+      studio.analyser.smoothingTimeConstant = 0.65;
+    }
+    studio.meterSrc = studio.actx.createMediaStreamSource(stream);
+    try { studio.meterSrc.connect(studio.analyser); } catch (e2) { /* ignore */ }
+    return stream;
+  }
+
+  function micErrorMessage(err) {
+    var name = err && err.name ? err.name : "";
+    if (name === "NotAllowedError" || name === "SecurityError") {
+      return "Microphone permission was blocked. On iPhone: tap the aA in the address bar → Website Settings → Microphone → Allow. The page must be served over https:// or localhost.";
+    }
+    if (name === "NotFoundError" || name === "DevicesNotFoundError") {
+      return "No microphone was found. Plug in a headset or check that the built-in mic isn't disabled.";
+    }
+    if (name === "NotReadableError" || name === "TrackStartError") {
+      return "The microphone is busy in another app. Close the other recorder or call and try again.";
+    }
+    return (err && err.message) ? err.message : "Unknown microphone error.";
+  }
+
+  function showCountdown(value, isGo) {
+    var el = $("#countdown");
+    el.classList.add("show");
+    el.innerHTML = '<div class="num' + (isGo ? " go" : "") + '">' + value + "</div>" +
+      '<div class="hint">' + (isGo ? "Read it now" : "Breathe. Tap to cancel.") + "</div>";
+  }
+  function hideCountdown() {
+    var el = $("#countdown");
+    if (!el) return;
+    el.classList.remove("show");
+    el.innerHTML = "";
+  }
+
+  function cancelCountdown() {
+    if (studio.stage !== "countdown") return;
+    studio.cancelFlag = true;
+    hideCountdown();
+    setStage("idle");
+  }
+
+  async function beginTake() {
+    if (studio.stage === "countdown" || studio.stage === "recording" || studio.stage === "processing") return;
+    studio.cancelFlag = false;
+    setStage("countdown");
+    $("#studioError").hidden = true;
+    hideTakePanel();
+    var status = $("#stageStatus");
+    status.textContent = "Waiting for the microphone…";
+    try {
+      await ensureStream();
+    } catch (err) {
+      setStage("idle");
+      $("#studioErrorText").textContent = micErrorMessage(err);
+      $("#studioError").hidden = false;
+      return;
+    }
+    for (var n = 3; n >= 1; n--) {
+      if (studio.cancelFlag) { hideCountdown(); setStage("idle"); return; }
+      showCountdown(String(n), false);
+      await sleep(COUNTDOWN_STEP_MS);
+    }
+    if (studio.cancelFlag) { hideCountdown(); setStage("idle"); return; }
+    showCountdown("GO", true);
+    await sleep(280);
+    if (studio.cancelFlag) { hideCountdown(); setStage("idle"); return; }
+    hideCountdown();
+    startRecorder();
+  }
+
+  function startRecorder() {
+    if (!window.MediaRecorder) {
+      setStage("idle");
+      $("#studioErrorText").textContent = "This browser has no MediaRecorder. Use a recent Safari, Chrome, Edge or Firefox.";
+      $("#studioError").hidden = false;
+      return;
+    }
+    var mime = pickRecorderMime();
+    var opts = { audioBitsPerSecond: 128000 };
+    if (mime) opts.mimeType = mime;
+    var recorder;
+    try {
+      recorder = new MediaRecorder(studio.stream, opts);
+    } catch (e) {
+      try {
+        recorder = new MediaRecorder(studio.stream); // Safari sometimes rejects options but accepts the stream
+      } catch (e2) {
+        setStage("idle");
+        $("#studioErrorText").textContent = "The browser refused to start a recording: " + (e2.message || e2.name || "unknown error");
+        $("#studioError").hidden = false;
+        return;
+      }
+    }
+    studio.recorder = recorder;
+    studio.chunks = [];
+    studio.startedAt = performance.now();
+    recorder.ondataavailable = function (e) { if (e.data && e.data.size) studio.chunks.push(e.data); };
+    recorder.onstop = function () { finishRecording(); };
+    recorder.onerror = function (e) {
+      setStage("idle");
+      $("#studioErrorText").textContent = "The recorder failed: " + (e.error && e.error.name ? e.error.name : "unknown error");
+      $("#studioError").hidden = false;
+      releaseMic();
+    };
+    try {
+      recorder.start(200);
+    } catch (e3) {
+      setStage("idle");
+      $("#studioErrorText").textContent = "Could not start the recorder: " + (e3.message || e3.name || "unknown error");
+      $("#studioError").hidden = false;
+      return;
+    }
+    setStage("recording");
+    $("#recTimer").classList.remove("warn");
+    clearInterval(studio.ticker);
+    studio.ticker = setInterval(function () {
+      var secs = (performance.now() - studio.startedAt) / 1000;
+      $("#recTimer").textContent = secs.toFixed(1) + "s / 12.0s";
+      if (secs >= 9.5) $("#recTimer").classList.add("warn");
+      if (secs >= RECORD_LIMIT_MS / 1000) stopTake();
+    }, 100);
+    clearTimeout(studio.autoStop);
+    studio.autoStop = setTimeout(stopTake, RECORD_LIMIT_MS);
+    drawMeter();
+  }
+
+  function drawMeter() {
+    if (!studio.analyser || studio.stage !== "recording") return;
+    var data = new Uint8Array(studio.analyser.fftSize);
+    studio.analyser.getByteTimeDomainData(data);
+    var sum = 0;
+    for (var i = 0; i < data.length; i++) {
+      var v = (data[i] - 128) / 128;
+      sum += v * v;
+    }
+    var rms = Math.sqrt(sum / data.length);
+    var pct = clamp(rms * 320, 0, 100); // rough visual scale; not a calibrated meter
+    $("#meterFill").style.width = pct.toFixed(1) + "%";
+    studio.raf = requestAnimationFrame(drawMeter);
+  }
+
+  function stopTake() {
+    if (studio.stage !== "recording") return;
+    clearInterval(studio.ticker);
+    clearTimeout(studio.autoStop);
+    cancelAnimationFrame(studio.raf);
+    $("#meterFill").style.width = "0%";
+    var rec = studio.recorder;
+    if (!rec) { setStage("idle"); return; }
+    if (rec.state === "inactive") return;
+    setStage("processing");
+    try { rec.stop(); } catch (e) { setStage("idle"); }
+  }
+
+  async function finishRecording() {
+    var mime = (studio.recorder && studio.recorder.mimeType) || "";
+    var blob = new Blob(studio.chunks, { type: mime || "audio/webm" });
+    releaseMic();
+    var elapsed = (performance.now() - studio.startedAt) / 1000;
+    if (!blob.size) {
+      setStage("idle");
+      $("#studioErrorText").textContent = "The recorder produced no audio. Check that the mic isn't muted, then try again.";
+      $("#studioError").hidden = false;
+      return;
+    }
+    var key = studio.key;
+    var attempt = studio.attempt;
+    try {
+      var out = await processBlob(blob, key, attempt);
+      var take = {
+        key: key,
+        take: attempt,
+        seconds: out.seconds,
+        peak_dbfs: out.peak_dbfs,
+        lufs_approx: out.lufs_approx,
+        approved: false,
+        recorded_at: nowIso(),
+        wav: out.wav,
+        mp3: out.mp3,
+        mime: out.mime,
+        sourceBlob: blob,
+        buffer: out.buffer,
+        sampleRate: out.sampleRate
+      };
+      if (take.seconds < 0.18) {
+        // A click or a misfire: don't overwrite a good take with nothing.
+        var previous = state.takes.get(key) || null;
+        setStage(previous ? "review" : "idle");
+        $("#studioErrorText").textContent = "That take was only " + round(take.seconds, 2) + "s — too short to keep. Try again.";
+        $("#studioError").hidden = false;
+        if (previous) await showTake(previous); else hideTakePanel();
+        return;
+      }
+      state.takes.set(key, take);
+      studio.take = take;
+      studio.attempt = attempt + 1;
+      await persistTake(take);
+      $("#studioAttempt").textContent = "Take " + take.take;
+      hideTakePanel();
+      await showTake(take);
+      updateCard(key);
+      toast(key + " saved — " + round(take.seconds, 2) + "s, " + round(take.peak_dbfs, 1) + " dBFS peak." + (elapsed > 12 ? " (stopped at 12s)" : ""));
+    } catch (err) {
+      setStage("idle");
+      $("#studioErrorText").textContent = "Could not process the take: " + (err && err.message ? err.message : "unknown error");
+      $("#studioError").hidden = false;
+    }
+  }
+
+  // ---------------------------------------------------------------------
+  // playback
+  // ---------------------------------------------------------------------
+  function stopPlayback() {
+    var audio = $("#studioAudio");
+    if (audio) {
+      try { audio.pause(); } catch (e) { /* ignore */ }
+      audio.currentTime = 0;
+    }
+    var btn = $("#playBtn");
+    if (btn) { btn.textContent = "▶"; btn.setAttribute("aria-label", "Play take"); }
+    $("#scrub").value = "0";
+    $("#timeCur").textContent = "0:00.0";
+  }
+
+  function wirePlayer() {
+    var audio = $("#studioAudio");
+    var play = $("#playBtn");
+    var scrub = $("#scrub");
+    play.addEventListener("click", function () {
+      if (!audio.src) return;
+      if (audio.paused) {
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () { toast("Playback was blocked — tap play again.", true); });
+      } else {
+        audio.pause();
+      }
+    });
+    audio.addEventListener("play", function () { play.textContent = "❚❚"; play.setAttribute("aria-label", "Pause take"); });
+    audio.addEventListener("pause", function () { play.textContent = "▶"; play.setAttribute("aria-label", "Play take"); });
+    audio.addEventListener("ended", function () { play.textContent = "▶"; play.setAttribute("aria-label", "Play take"); $("#scrub").value = "0"; });
+    audio.addEventListener("timeupdate", function () {
+      var dur = audio.duration;
+      if (!isFinite(dur) || dur <= 0) return;
+      $("#timeCur").textContent = fmtTime(audio.currentTime);
+      $("#scrub").value = String(Math.round((audio.currentTime / dur) * 1000));
+    });
+    audio.addEventListener("loadedmetadata", function () {
+      if (isFinite(audio.duration) && audio.duration > 0) $("#timeDur").textContent = fmtTime(audio.duration);
+    });
+    scrub.addEventListener("input", function () {
+      var dur = audio.duration;
+      if (!isFinite(dur) || dur <= 0) return;
+      audio.currentTime = (Number(scrub.value) / 1000) * dur;
+      $("#timeCur").textContent = fmtTime(audio.currentTime);
+    });
+  }
+
+  // ---------------------------------------------------------------------
+  // approval + downloads wiring
+  // ---------------------------------------------------------------------
+  async function toggleApprove(key) {
+    var take = state.takes.get(key);
+    if (!take) return;
+    take.approved = !take.approved;
+    await persistTake(take);
+    updateCard(key);
+    if (studio.key === key) {
+      updateStudioChip();
+      var btn = $("#approveBtn");
+      btn.textContent = take.approved ? "Approved ✓" : "Approve";
+      btn.classList.toggle("btn-primary", !take.approved);
+    }
+    toast(key + (take.approved ? " approved." : " approval removed."));
+  }
+
+  // ---------------------------------------------------------------------
+  // drag & drop JSON
+  // ---------------------------------------------------------------------
+  function hasFiles(e) {
+    if (!e.dataTransfer) return false;
+    var types = e.dataTransfer.types;
+    if (!types) return false;
+    for (var i = 0; i < types.length; i++) if (types[i] === "Files") return true;
+    return false;
+  }
+
+  async function ingestFile(file) {
+    if (!file) return;
+    try {
+      var text = await file.text();
+      var json = JSON.parse(text);
+      var lines = normalizeScript(json);
+      if (!lines.length) throw new Error("No lines found. Expected an array of {key, text, …} or an object keyed by key.");
+      // Merge: keep existing takes, update the script fields for matching keys.
+      var merged = lines.slice();
+      state.lines.forEach(function (old) {
+        if (!merged.some(function (n) { return n.key === old.key; })) merged.push(old);
+      });
+      state.lines = merged;
+      state.source = "dropped file: " + file.name;
+      state.sourceKind = "script";
+      renderSource();
+      renderList();
+      toast("Loaded " + lines.length + " lines from " + file.name + ".");
+    } catch (err) {
+      toast("Could not load " + file.name + ": " + (err.message || "invalid JSON"), true);
+    }
+  }
+
+  // ---------------------------------------------------------------------
+  // wiring
+  // ---------------------------------------------------------------------
+  function wire() {
+    var list = $("#lineList");
+    list.addEventListener("click", async function (e) {
+      var btn = e.target.closest ? e.target.closest("button[data-action]") : null;
+      if (!btn) return;
+      var card = btn.closest(".line-card");
+      if (!card) return;
+      var key = card.getAttribute("data-key");
+      var action = btn.getAttribute("data-action");
+      if (action === "record" || action === "review") {
+        openStudio(key, action === "review");
+      } else if (action === "approve") {
+        await toggleApprove(key);
+      } else if (action === "download") {
+        var take = state.takes.get(key);
+        if (!take) return;
+        btn.disabled = true;
+        try {
+          await downloadTake(take);
+          toast(key + ".wav and " + key + ".json saved.");
+        } catch (err) {
+          toast("Could not download " + key + ": " + err.message, true);
+        } finally {
+          btn.disabled = false;
+        }
+      }
+    });
+
+    $$(".filter-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.filter = b.getAttribute("data-filter");
+        $$(".filter-btn").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        applyFilter();
+      });
+    });
+
+    $("#searchInput").addEventListener("input", function (e) {
+      state.query = e.target.value || "";
+      applyFilter();
+    });
+
+    $("#studioClose").addEventListener("click", closeStudio);
+    $("#countdown").addEventListener("click", cancelCountdown);
+    $("#startRecBtn").addEventListener("click", beginTake);
+    $("#stopRecBtn").addEventListener("click", stopTake);
+    $("#retakeBtn").addEventListener("click", function () {
+      stopPlayback();
+      hideTakePanel();
+      $("#studioError").hidden = true;
+      setStage("idle");
+      beginTake();
+    });
+    $("#approveBtn").addEventListener("click", function () { if (studio.key) toggleApprove(studio.key); });
+    $("#dlWavBtn").addEventListener("click", async function () {
+      if (!studio.take) return;
+      var b = this;
+      b.disabled = true;
+      try {
+        await downloadTake(studio.take);
+        toast(studio.take.key + ".wav and " + studio.take.key + ".json saved.");
+      } catch (err) {
+        toast("Could not download: " + err.message, true);
+      } finally { b.disabled = false; }
+    });
+    $("#dlMp3Btn").addEventListener("click", function () {
+      if (studio.take && studio.take.mp3) {
+        downloadBlob(studio.take.mp3, studio.take.key + ".mp3");
+        toast(studio.take.key + ".mp3 saved.");
+      }
+    });
+
+    $("#bundleBtn").addEventListener("click", downloadAll);
+    $("#loadBtn").addEventListener("click", function () { $("#fileInput").click(); });
+    $("#fileInput").addEventListener("change", function (e) {
+      var f = e.target.files && e.target.files[0];
+      if (f) ingestFile(f);
+      e.target.value = "";
+    });
+
+    window.addEventListener("dragover", function (e) {
+      if (hasFiles(e)) {
+        e.preventDefault();
+        document.body.classList.add("dragging");
+      }
+    });
+    window.addEventListener("dragleave", function (e) {
+      if (!e.relatedTarget) document.body.classList.remove("dragging");
+    });
+    window.addEventListener("drop", function (e) {
+      if (!hasFiles(e)) return;
+      e.preventDefault();
+      document.body.classList.remove("dragging");
+      var f = e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) ingestFile(f);
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if ($("#studioOverlay").hidden) return;
+      if (e.key === "Escape") { e.preventDefault(); closeStudio(); return; }
+      if (e.key === "Tab") {
+        var focusables = $$("#studioOverlay button:not([disabled]), #studioOverlay input:not([disabled]), #studioOverlay audio[controls], #studioOverlay [tabindex]:not([tabindex='-1'])")
+          .filter(function (el) { return el.getClientRects().length > 0; });
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (!document.activeElement || !$("#studioOverlay").contains(document.activeElement)) {
+          e.preventDefault(); first.focus(); return;
+        }
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        return;
+      }
+      var tag = (e.target && e.target.tagName) || "";
+      if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+      if (e.key === "r" || e.key === "R") {
+        if (studio.stage === "recording") { e.preventDefault(); stopTake(); }
+        else if (studio.stage === "idle") { e.preventDefault(); beginTake(); }
+      }
+    });
+
+    wirePlayer();
+  }
+
+  // ---------------------------------------------------------------------
+  // format / device notes
+  // ---------------------------------------------------------------------
+  function renderFormatNotes() {
+    var fmt = $("#formatNote");
+    if (state.mp3Supported) {
+      fmt.textContent = "WAV 16-bit PCM, plus MP3 via MediaRecorder audio/mpeg (this browser advertises it).";
+    } else {
+      fmt.textContent = "WAV 16-bit PCM at 44.1/48 kHz, mono. MP3 is skipped: this browser has no MediaRecorder audio/mpeg encoder (Chrome, Firefox and Safari currently don't), so you get WAV only — use ffmpeg for the game's .mp3 if needed.";
+    }
+    var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var note = $("#iosNote");
+    if (ios) {
+      note.textContent = "iPhone/iPad detected. Safari records to AAC in an .mp4 container and this studio converts every take to WAV before saving. Keep this tab in the foreground while recording, and download each take (or use Download all) before closing — iOS may put the files in Files → Downloads.";
+    } else {
+      note.textContent = "Desktop/mobile browser detected. Recording uses " + (pickRecorderMime() || "the browser's default audio format") + " and is converted to WAV in the page.";
+    }
+  }
+
+  // ---------------------------------------------------------------------
+  // boot
+  // ---------------------------------------------------------------------
+  async function init() {
+    state.mp3Supported = detectMp3Support();
+    renderFormatNotes();
+    restoreTakes();
+    var data = await loadData();
+    state.lines = data.lines;
+    state.source = data.source;
+    state.sourceKind = data.kind;
+    renderSource();
+    renderList();
+    wire();
+    window.__STUDIO_READY__ = true;
+
+    // A tiny read-only hook for the smoke harness (and for the curious).
+    window.__VOICE_STUDIO__ = {
+      version: 1,
+      source: function () { return state.source; },
+      lineCount: function () { return state.lines.length; },
+      keys: function () { return state.lines.map(function (l) { return l.key; }); },
+      status: function (key) { return statusOf(key); },
+      take: function (key) {
+        var t = state.takes.get(key);
+        if (!t) return null;
+        return {
+          key: t.key,
+          filename: t.key + ".wav",
+          take: t.take,
+          seconds: round(t.seconds, 3),
+          peak_dbfs: round(t.peak_dbfs, 1),
+          approved: !!t.approved,
+          recorded_at: t.recorded_at,
+          wavBytes: t.wav ? t.wav.size : 0,
+          mp3Bytes: t.mp3 ? t.mp3.size : 0
+        };
+      },
+      isRecording: function () { return studio.stage === "recording"; },
+      stage: function () { return studio.stage; },
+      manifest: async function () {
+        var blob = await manifestBlob();
+        return JSON.parse(await blob.text());
+      },
+      open: openStudio,
+      start: beginTake,
+      stop: stopTake,
+      storageKey: function (key) { return STORE_PREFIX + key; }
+    };
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
