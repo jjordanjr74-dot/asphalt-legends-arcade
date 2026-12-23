@@ -897,6 +897,10 @@
   }
 
   let billboardSig = '';
+  // True once the boards were built from the pack layer's own content. The engine
+  // boots before assets/nostalgia.js exists, so its very first build uses its own
+  // hard-coded fallback — that build must not be mistaken for "already correct".
+  let billboardsBuiltFromApi = false;
   let propSig = '';
 
   /** Cheap identity of the current board/prop content, so boards rebuild only
@@ -1184,6 +1188,7 @@
     billboardsBuiltFor = hoodKey;
     billboardsStamp = api ? api.version : -1;
     billboardSig = boardSignature(api);
+    billboardsBuiltFromApi = Array.isArray(fromPack) && fromPack.length > 0;
     if (!list.length || !facadeAnchors.length) return;
 
     // Boards only go on fronts wide enough to carry one, spread across the block.
@@ -1820,7 +1825,18 @@
 
   const capMeshes = new Map();
   function getOrCreateCapMesh(id, waxColor, rimColor) {
-    if (capMeshes.has(id)) return capMeshes.get(id);
+    if (capMeshes.has(id)) {
+      // Colours belong to the player, not to the moment the mesh happened to be
+      // built. The first frame after a load can run before the nostalgia layer
+      // exists; re-applying here means the token is never left wearing that
+      // frame's fallback until some later frame happens to arrive.
+      const have = capParts.get(id);
+      try {
+        if (have && have.wax && have.wax.material) have.wax.material.color.set(waxColor || 0xE63946);
+        if (have && have.skirt && have.skirt.material) have.skirt.material.color.set(rimColor || 0xFFD166);
+      } catch (e) { /* an unparseable colour leaves the token as it was */ }
+      return capMeshes.get(id);
+    }
     const g = new THREE.Group();
     const skirt = new THREE.Mesh(
       new THREE.CylinderGeometry(15, 17.5, 8.5, 20),
@@ -1970,7 +1986,9 @@
     const nost = nostApi();
     if (nost) {
       const bSig = boardSignature(nost);
-      if (bSig !== billboardSig || billboardGroup.children.length === 0) buildBillboards(hoodKey);
+      if (!billboardsBuiltFromApi || bSig !== billboardSig || billboardGroup.children.length === 0) {
+        buildBillboards(hoodKey);
+      }
       const pSig = propSignature(nost);
       if (pSig !== propSig) buildEraProps(hoodKey);
       applyNostalgiaPalette(nost);
@@ -2030,7 +2048,13 @@
 
     if (mode === 'skully' && typeof skullyCap !== 'undefined') {
       const fit = (nost && typeof nost.capColors === 'function') ? nost.capColors() : null;
-      const playerCap = getOrCreateCapMesh('player_cap', (fit && fit.fill) || '#FF2A54', (fit && fit.stroke) || '#FFD166');
+      // Prefer the pack's colour, then the 2D skin the player is already looking at.
+      // The old constant (#FF2A54) existed nowhere else in the app, so a frame that
+      // ran before the pack layer was ready painted the token a colour of its own
+      // invention.
+      const fitFill = (fit && fit.fill) || (typeof skinFill !== 'undefined' ? skinFill : '#F4C430');
+      const fitRim = (fit && fit.stroke) || (typeof skinStroke !== 'undefined' ? skinStroke : '#D94E28');
+      const playerCap = getOrCreateCapMesh('player_cap', fitFill, fitRim);
       if (fit) tintCap('player_cap', fit.fill, fit.stroke);
       playerCap.visible = true;
       const p3 = to3D(skullyCap.x, skullyCap.y);

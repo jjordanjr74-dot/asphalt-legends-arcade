@@ -3200,6 +3200,15 @@
       {x: 224, y: 138, z: 30, label: '2ND RISER (LINE DRIVE)', mult: 1.0},
       {x: 234, y: 146, z: 18, label: 'BOTTOM CURB STEP', mult: 0.88}
     ];
+    // Single source of truth for "which riser does this meter value hit?".
+    // The on-canvas AIM preview and the shot itself each used to carry their own
+    // thresholds (0.72/0.52/0.30 vs the power curve's 0.82/0.62/0.42), so the label
+    // promised one riser and the ball scored another.
+    function stoopStepFor(meter) {
+      const m = (typeof meter === 'number' && isFinite(meter)) ? Math.max(0, Math.min(1, meter)) : 0;
+      const sweetBonus = Math.max(0.15, 1 - Math.abs(m - 0.78));
+      return sweetBonus > 0.82 ? 0 : (sweetBonus > 0.62 ? 1 : (sweetBonus > 0.42 ? 2 : 3));
+    }
 
     // =========================================================================
     // MODE 4: MARBLES (RING TAW - KEEPSIES: EVERY MARBLE KNOCKED OUT IS YOURS)
@@ -3620,8 +3629,7 @@
         updateHUD(fsRanks[fsPlayerRankIdx]);
       } else if (currentMode === 'stoopball') {
         if (stoopBall.inFlight) return;
-        const sweetBonus = Math.max(0.15, 1 - Math.abs(stoopMeter - 0.78));
-        const stepIdx = sweetBonus > 0.82 ? 0 : (sweetBonus > 0.62 ? 1 : (sweetBonus > 0.42 ? 2 : 3));
+        const stepIdx = stoopStepFor(stoopMeter);
         const tgt = STOOP_TARGETS[stepIdx];
         stoopBall.x = 228;
         stoopBall.y = 292;
@@ -3733,7 +3741,22 @@
       }
     });
 
+    // A flick that comes to rest without touching the target box. This call site
+    // existed with no definition, so the miss branch threw a ReferenceError inside
+    // renderLoop — and the next frame is only queued at the END of that function,
+    // so one miss froze the canvas for good.
+    function onSkullyMiss() {
+      const boxNum = (typeof skullyCap !== 'undefined' && skullyCap) ? skullyCap.target : 1;
+      streak = 0;
+      flashMessage('MISS · BOX #' + boxNum + ' — LINE IT UP AGAIN');
+      playTone(180, 0.12, 'sine');
+      updateHUD('Box #' + boxNum);
+    }
+
     function renderLoop() {
+      // Queue the next frame FIRST: a throw anywhere below can then cost one frame,
+      // never the whole loop.
+      requestAnimationFrame(renderLoop);
       ctx.save();
       if (shakeFrames > 0) {
         shakeFrames--;
@@ -4119,7 +4142,7 @@
 
         // Aiming laser from sidewalk pitcher spot up to the Brownstone #228 Home Stoop Steps
         if (!stoopBall.inFlight) {
-          const activeIdx = stoopMeter > 0.72 ? 0 : (stoopMeter > 0.52 ? 1 : (stoopMeter > 0.30 ? 2 : 3));
+          const activeIdx = stoopStepFor(stoopMeter);
           const aimTgt = STOOP_TARGETS[activeIdx];
           ctx.save();
           ctx.setLineDash([7, 5]);
@@ -4457,7 +4480,6 @@
       }
 
       ctx.restore();
-      requestAnimationFrame(renderLoop);
     }
     requestAnimationFrame(renderLoop);
 
@@ -5011,10 +5033,11 @@ ${duelUrl}`;
         window.__asphaltEng.duelChallenger = challenger;
         window.__asphaltEng.duelTargetScore = tScore;
 
-        if (typeof selectHood === 'function') {
+        // There is no selectHood() in this build. Guarding on it meant a challenge
+        // link never moved the block, even though its banner named the block.
+        if (typeof switchHood === 'function') {
           const hBtn = document.querySelector(`.hood-btn[data-hood="${tHood}"]`);
-          selectHood(tHood, hBtn);
-          if (typeof switchHood === 'function') switchHood(tHood, hBtn);
+          switchHood(tHood, hBtn);
         }
         if (typeof switchMode === 'function') {
           const mBtn = document.querySelector(`.mode-tab[data-mode="${tMode}"]`);

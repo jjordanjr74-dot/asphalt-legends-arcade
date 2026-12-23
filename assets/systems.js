@@ -182,7 +182,11 @@
       startMs: startMs,
       endMs: endMs,
       msRemaining: active ? Math.max(0, endMs - t) : 0,
-      nextStartMs: active ? startMs : endMs
+      // The next window start is always in the FUTURE: while a window is live that
+      // is the following cycle, and in the cooldown it is the same window that has
+      // already ended, one cycle on. Returning startMs/endMs pointed at a moment
+      // that had already passed, so every "next event in ..." read was nonsense.
+      nextStartMs: t < startMs ? startMs : startMs + cycleMs
     };
   }
 
@@ -516,6 +520,16 @@
 
     function noteScore(mode, score, streak) {
       var m = modeId(mode);
+      var next = Math.max(0, toInt(score, 0));
+      if (live.mode === m && live.score > 0 && next === 0) {
+        // The score fell back to zero without a mode change: a new run started in
+        // the SAME mode (a fresh game, or the 2-player turn swap, which assigns the
+        // incoming player's score). Close the finished run here, otherwise its end
+        // score stays the baseline and max(0, s - baseline) swallows every point of
+        // the new run, which then banks as `skipped`.
+        endRun(m, live.score, live.streak);
+        live.startScore = 0;
+      }
       if (live.mode !== m) {
         if (live.mode !== null) {
           // Mode changed without an explicit endRun: close the previous segment.
