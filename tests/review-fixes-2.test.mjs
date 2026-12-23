@@ -191,3 +191,16 @@ test('the boards cannot settle on the engine fallback while the pack layer has c
   assert.match(ENGINE, /billboardsBuiltFromApi = Array\.isArray\(fromPack\)/,
     'the flag is never set from the pack content');
 });
+
+// --------------------------------- 8. the world must not wait for a frame
+test('the 3D world refreshes from the pack layer, not only from rAF', () => {
+  // Measured: headless rAF stopped after ~5 frames (a control loop froze with it),
+  // so anything that only converges on a later frame never converges at all.
+  assert.match(ENGINE_CODE, /function refreshFromNostalgia\(/, 'no frame-independent refresh path');
+  assert.match(ENGINE_CODE, /window\.__asphaltAfterPacks\s*=\s*function/,
+    'the pack layer completion hook is not wrapped, so a reload never refreshes the scene');
+  assert.match(ENGINE_CODE, /addEventListener\('asphalt:outfit'/,
+    'an outfit change does not refresh the 3D token outside the frame loop');
+  assert.match(ENGINE_CODE, /refreshFromNostalgia: \(\) => refreshFromNostalgia\(\)/,
+    'the refresh path is not exposed for the release gates');
+});

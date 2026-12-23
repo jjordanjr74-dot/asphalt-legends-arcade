@@ -1,5 +1,5 @@
 /**
- * ASPHALT LEGENDS — TOP-25 APP (MONOPOLY GO! STYLE) 100% 3D ICONIC CITYSCAPE & BOARD ENGINE
+ * STREET CLASSICS — TOP-25 APP (MONOPOLY GO! STYLE) 100% 3D ICONIC CITYSCAPE & BOARD ENGINE
  * Zero mixed 2D/3D flatness: WebGL renders the full 3D iconic street block, landmark architecture,
  * animated 3D cruisers, elevated trains, palm trees, water towers, hydrant geysers, and 3D tokens.
  * The 2D overlay canvas is 100% transparent outside the chalk board decals & slingshot aim lines.
@@ -1381,6 +1381,7 @@
     },
     anchors: () => facadeAnchors.slice(),
     setBoardsVisible: (v) => { billboardGroup.visible = !!v; },
+    refreshFromNostalgia: () => refreshFromNostalgia(),
     // Reads the actual framebuffer at every board's projected center, so a test
     // can prove the boards paint pixels (and that they vanish when hidden).
     sampleBoardCenters: () => {
@@ -1398,6 +1399,52 @@
       });
     }
   };
+
+  /** Bring the 3D world in line with the pack layer right now.
+   *
+   * Not every environment delivers frames on schedule: a background tab, a phone
+   * under memory pressure and a software renderer can all starve requestAnimationFrame
+   * for seconds at a time (measured here: a control rAF loop froze alongside the
+   * engine's). Anything the player can see must therefore also be refreshed from the
+   * pack layer's own notifications, so a reload never leaves the token wearing the
+   * pre-pack colour or the boards showing another block.
+   */
+  function refreshFromNostalgia() {
+    const api = nostApi();
+    if (!api) return false;
+    const hoodKey = (typeof currentHood !== 'undefined') ? currentHood : 'brooklyn';
+    if (hoodKey !== activeHoodKey) {
+      activeHoodKey = hoodKey;
+      rebuildHoodDiorama(hoodKey);
+    }
+    if (!billboardsBuiltFromApi || boardSignature(api) !== billboardSig || billboardGroup.children.length === 0) {
+      buildBillboards(hoodKey);
+    }
+    if (propSignature(api) !== propSig) buildEraProps(hoodKey);
+    applyNostalgiaPalette(api);
+    const fit = (typeof api.capColors === 'function') ? api.capColors() : null;
+    if (fit && fit.fill) getOrCreateCapMesh('player_cap', fit.fill, fit.stroke);
+    return true;
+  }
+
+  // The pack layer settles asynchronously (fetch) and announces itself through this
+  // callback plus an 'asphalt:outfit' event; both are hooked so the 3D world catches
+  // up without waiting for a frame.
+  try {
+    const priorAfterPacks = (typeof window !== 'undefined') ? window.__asphaltAfterPacks : null;
+    if (typeof window !== 'undefined') {
+      window.__asphaltAfterPacks = function () {
+        if (typeof priorAfterPacks === 'function') { try { priorAfterPacks(); } catch (e) {} }
+        try { refreshFromNostalgia(); } catch (e) {}
+      };
+      window.addEventListener('asphalt:outfit', function () {
+        try { refreshFromNostalgia(); } catch (e) {}
+      });
+      window.addEventListener('asphalt:block', function () {
+        try { refreshFromNostalgia(); } catch (e) {}
+      });
+    }
+  } catch (e) { /* a missing hook must not stop the engine from booting */ }
 
   function rebuildHoodDiorama(hoodKey) {
     // NOSTALGIA_DIORAMA_ENTRY
