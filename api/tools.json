@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "name": "street-classics-arcade",
-  "title": "Street Classics: 3-in-1 + 5-in-1 Vintage Street Game Arcade & Vertex Argon Stoop Engine",
+  "title": "Street Classics: 5-in-1 Vintage Street Game Arcade & Vertex Argon Stoop Engine",
   "description": "Playable 60fps HTML5 Physics Street Game Arcade featuring Skully (Bottlecap Golf), Four Square (Ace-King-Queen), Stoop Ball (3-Sewers Derby), Ring Taw Marbles (Knuckles Down Keepsies), and Street Jacks (Onesies-to-Sixes Spaldeen Bounce), powered by Vertex Gemini-4-Argon Stoop Announcer & Custom Block Builder.",
   "url": "https://jjordanjr74-dot.github.io/asphalt-legends-arcade/",
   "commerce": {
