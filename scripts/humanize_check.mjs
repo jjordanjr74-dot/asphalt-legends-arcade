@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Copy / humanize gate for Asphalt Legends: Street Arcade.
+ * Copy / humanize gate for Street Classics: Street Arcade.
  * ---------------------------------------------------------------------------
  * The announcer text has to sound like a person from the block in 1979-1988,
  * not like a launch announcement. This gate reads the actual spoken text —

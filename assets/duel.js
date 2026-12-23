@@ -1,5 +1,5 @@
 /* ============================================================================
- * Asphalt Legends Arcade — Ghost Duel links (zero-cost, no backend)
+ * Street Classics Arcade — Ghost Duel links (zero-cost, no backend)
  * ----------------------------------------------------------------------------
  * A run is recorded as a compact, versioned payload and shared as a hash link:
  *     https://…/index.html#d=<base64url(compact json)>

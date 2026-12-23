@@ -1,4 +1,4 @@
-# Asphalt Legends — Engagement & Social Design (zero-cost layer)
+# Street Classics — Engagement & Social Design (zero-cost layer)
 
 Scope: a drop-in, no-backend engagement layer for the 5-in-1 street arcade.
 Three modules (`assets/duel.js`, `assets/engagement.js`, `assets/sharecard.js`),

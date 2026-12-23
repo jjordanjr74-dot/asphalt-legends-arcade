@@ -1,5 +1,5 @@
 /* ============================================================================
- * Asphalt Legends Arcade — shareable result card (1200x630)
+ * Street Classics Arcade — shareable result card (1200x630)
  * ----------------------------------------------------------------------------
  * Draws a golden-hour block postcard entirely from primitives: gradients,
  * rectangles, arcs and text. No external images, no web fonts, no fetch, so a
@@ -148,7 +148,7 @@
       badgeKey: badgeKey,
       headline: line,
       dateLabel: dateLabel(s.ts),
-      footer: 'ASPHALT LEGENDS · 5-IN-1 STREET ARCADE',
+      footer: 'STREET CLASSICS · 5-IN-1 STREET ARCADE',
       subFooter: 'No accounts. No servers. Pass it down the block.',
       colors: {
         sky0: hoodInfo.sky[0],

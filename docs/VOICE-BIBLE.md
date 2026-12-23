@@ -1,4 +1,4 @@
-# The Voice Bible — Asphalt Legends: Street Arcade
+# The Voice Bible — Street Classics: Street Arcade
 
 How the announcer sounds, who says what, and how to replace any line without touching the game.
 

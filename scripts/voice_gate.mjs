@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Voice / audio gate for Asphalt Legends: Street Arcade.
+ * Voice / audio gate for Street Classics: Street Arcade.
  * ---------------------------------------------------------------------------
  * Proves that every audio key the game can ask for actually exists as a file,
  * and that every file is a decodable, audible, un-clipped clip of a sane

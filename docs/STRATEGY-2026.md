@@ -1,4 +1,4 @@
-# Asphalt Legends — Strategy 2026
+# Street Classics — Strategy 2026
 
 **Nostalgia as a system, a 90-second loop, three multiplayer tiers, and arithmetic that survives a bank statement.**
 

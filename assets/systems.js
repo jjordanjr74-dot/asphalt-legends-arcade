@@ -1,5 +1,5 @@
 /* ============================================================================
- * Asphalt Legends Arcade — LiveOps / Economy / Telemetry module
+ * Street Classics Arcade — LiveOps / Economy / Telemetry module
  * ----------------------------------------------------------------------------
  * Zero-dependency, offline-first, no network calls, no real-money path.
  * Exposes window.AsphaltSystems (live instance) and Window.AsphaltStore (pure API).

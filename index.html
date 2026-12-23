@@ -3,14 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Asphalt Legends — 5-in-1 Vintage Block Party & Street Game Physics Arcade</title>
+  <!-- The host is GitHub Pages, which ignores _headers, so this meta tag is the
+       only Content-Security-Policy that reaches a real browser. Keep it in step
+       with _headers (which also carries frame-ancestors / nosniff for a static
+       host that does read it) — see docs/HOSTING-NOTES.md. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; form-action 'self'; object-src 'none'; base-uri 'self'" />
+  <title>Street Classics — 5-in-1 Vintage Block Party & Street Game Physics Arcade</title>
   <meta name="description" content="Step onto the golden-hour neighborhood block: Play the 5-in-1 Street Game Physics Arcade across classic NYC, Chicago, South LA & Pueblo blocks — Skully (1–13 Bottlecap Golf), Four Square (Ace-King-Queen), and Stoop Ball (3-Sewers Derby)." />
-  <meta property="og:title" content="Asphalt Legends — 5-in-1 Vintage Street Game Physics Arcade" />
+  <meta property="og:title" content="Street Classics — 5-in-1 Vintage Street Game Physics Arcade" />
   <meta property="og:description" content="Before Smartphones, the Whole Block Was the Arena. Play Skully, Four Square & Stoop Ball on iconic vintage neighborhood streets." />
   <meta property="og:image" content="./assets/hero_block_summer.jpg" />
   <meta property="og:type" content="website" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="./assets/icon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+  <meta name="theme-color" content="#D94E28" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -1749,7 +1757,7 @@
       <a href="#top" class="brand-lockup">
         <div class="brand-badge">13</div>
         <div>
-          <div class="brand-title">ASPHALT LEGENDS</div>
+          <div class="brand-title">STREET CLASSICS</div>
           <div class="brand-sub">Golden-Era 5-in-1 Street Game Arcade</div>
         </div>
       </a>
@@ -1894,7 +1902,7 @@
         <span class="eyebrow-badge">Transcending Generations • 1970s & '80s Block Culture Meets 60fps Web Physics</span>
         <h1>Old-School Streets, Classic Cruisers, Brownstone Stoops & The 5 Greatest Sidewalk Games Ever Played.</h1>
         <p class="lead">
-          Remember scraping candle wax into a soda bottlecap on the curb, dodging a parked <strong>'79 Monte Carlo</strong> or yellow <strong>Checker Cab</strong> while the corner fire hydrant sprayed a summer rainbow down the block? <strong>Asphalt Legends</strong> brings our real neighborhood streets to life so our generation can relive the golden era — and pass the crown to our kids and grandkids.
+          Remember scraping candle wax into a soda bottlecap on the curb, dodging a parked <strong>'79 Monte Carlo</strong> or yellow <strong>Checker Cab</strong> while the corner fire hydrant sprayed a summer rainbow down the block? <strong>Street Classics</strong> brings our real neighborhood streets to life so our generation can relive the golden era — and pass the crown to our kids and grandkids.
         </p>
 
         <div class="cap-customizer">
@@ -1921,11 +1929,11 @@
             <div style="font-size:0.82rem;color:var(--ink-secondary);margin-top:2px;font-weight:600;">Challenge old friends, show the youngins how you ruled Four Square, and unlock custom wax caps.</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a class="btn-stripe" href="https://buy.stripe.com/dRm5kwchtcL91L6c0N08g1u" target="_blank" rel="noopener">
-              ⚡ Block Tourney & Streak Shield — $1.99
+            <a class="btn-stripe" href="#parent-gate" data-checkout="https://buy.stripe.com/dRm5kwchtcL91L6c0N08g1u" rel="noopener">
+              ⚡ Tourney Pass — ask a grown-up
             </a>
-            <a class="btn-stripe secondary" href="https://buy.stripe.com/5kQ6oA81d26v4XiaWJ08g1v" target="_blank" rel="noopener">
-              🎨 Vintage Founders Locker — $4.99
+            <a class="btn-stripe secondary" href="#parent-gate" data-checkout="https://buy.stripe.com/5kQ6oA81d26v4XiaWJ08g1v" rel="noopener">
+              🎨 Founders Locker — ask a grown-up
             </a>
           </div>
         </div>
@@ -2046,7 +2054,7 @@
           <span class="eyebrow-badge">Built To Transcend Generations</span>
           <h2 style="font-size:clamp(1.5rem,2.3vw,2.05rem);margin:10px 0;">From Our Old Neighborhood Streets Straight to Your Friends, Kids & Grandkids.</h2>
           <p style="font-size:0.95rem;color:var(--ink-secondary);font-weight:600;">
-            We didn't need a $700 console to feel like legends. All it took was a piece of sidewalk chalk, a 25-cent pink Spaldeen from the corner bodega, a candle stub, and a stretch of asphalt between two parked Impalas. <strong>Asphalt Legends</strong> preserves that exact golden-hour neighborhood magic with modern 60fps physics anyone can pick up in three seconds.
+            We didn't need a $700 console to feel like legends. All it took was a piece of sidewalk chalk, a 25-cent pink Spaldeen from the corner bodega, a candle stub, and a stretch of asphalt between two parked Impalas. <strong>Street Classics</strong> preserves that exact golden-hour neighborhood magic with modern 60fps physics anyone can pick up in three seconds.
           </p>
           <div class="gen-cards">
             <div class="gen-card">
@@ -2076,9 +2084,10 @@
     <!-- SECTION 4: LIVE STRIPE PASSES & BUNDLES -->
     <section class="block-section" id="pricing">
       <div class="section-head">
-        <span class="eyebrow-badge">Instant Zero-Tax Web Checkout • Live Stripe Links</span>
+        <span class="eyebrow-badge">Parent-Gated Checkout • Payments Closed Until Launch</span>
         <h2>5-in-1 Block Passes, Vintage Cap Lockers & VIP Club Access</h2>
         <p>Every pass unlocks immediately across all 5 games on mobile and desktop PWA with zero 30% app-store middleman tax. All prices trace 1:1 to verified Stripe Payment Links.</p>
+        <p class="mono" style="font-size:0.82rem;font-weight:800;color:var(--accent-spaldeen);margin-top:10px;">🛑 GROWN-UPS ONLY: every pass below opens a parent/guardian check first (18-or-older plus a written answer) — a kid cannot reach a payment page from this game. Checkout is closed while the game is unfinished, so nothing is charged today.</p>
       </div>
 
       <div class="pricing-grid">
@@ -2095,8 +2104,8 @@
               <li>Instant Rematch Token</li>
             </ul>
           </div>
-          <a class="btn-stripe" href="https://buy.stripe.com/dRm5kwchtcL91L6c0N08g1u" target="_blank" rel="noopener">
-            Unlock Tournament Pass — $1.99 →
+          <a class="btn-stripe" href="#parent-gate" data-checkout="https://buy.stripe.com/dRm5kwchtcL91L6c0N08g1u" rel="noopener">
+            Unlock Tournament Pass — ask a grown-up →
           </a>
         </div>
 
@@ -2114,8 +2123,8 @@
               <li>Includes 5x Four Square Streak Shields</li>
             </ul>
           </div>
-          <a class="btn-stripe" href="https://buy.stripe.com/5kQ6oA81d26v4XiaWJ08g1v" target="_blank" rel="noopener">
-            Get Founders Bundle — $4.99 →
+          <a class="btn-stripe" href="#parent-gate" data-checkout="https://buy.stripe.com/5kQ6oA81d26v4XiaWJ08g1v" rel="noopener">
+            Get Founders Bundle — ask a grown-up →
           </a>
         </div>
 
@@ -2132,8 +2141,8 @@
               <li>Gold "Street Legend #13" Leaderboard Crest</li>
             </ul>
           </div>
-          <a class="btn-stripe secondary" href="https://buy.stripe.com/7sYcMY95hh1p75q6Gt08g1w" target="_blank" rel="noopener">
-            Unlock All-Access VIP — $9.99 →
+          <a class="btn-stripe secondary" href="#parent-gate" data-checkout="https://buy.stripe.com/7sYcMY95hh1p75q6Gt08g1w" rel="noopener">
+            Unlock All-Access VIP — ask a grown-up →
           </a>
         </div>
       </div>
@@ -2144,7 +2153,7 @@
       <div class="section-head">
         <span class="eyebrow-badge">Casual Arcade Unit Economics • Direct Web PWA vs App Store</span>
         <h2>Interactive 5-in-1 Arcade Revenue & Valuation Modeler</h2>
-        <p>Because Asphalt Legends runs as a zero-install HTML5 5-in-1 PWA with direct Stripe checkout, we keep ~96.8% of gross revenue instead of losing 30% to Apple/Google store taxes.</p>
+        <p>Because Street Classics runs as a zero-install HTML5 5-in-1 PWA with direct Stripe checkout, we keep ~96.8% of gross revenue instead of losing 30% to Apple/Google store taxes.</p>
       </div>
 
       <div class="calc-panel">
@@ -2198,7 +2207,7 @@
     <!-- SECTION 6: LIVE STREET KINGS LEADERBOARD & SCORE RECORDING -->
     <section class="block-section" id="leaderboard">
       <div class="section-head">
-        <span class="eyebrow-badge">Verified Asphalt Hall of Fame</span>
+        <span class="eyebrow-badge">Verified Street Classics Hall of Fame</span>
         <h2>Live 5-in-1 Block Leaderboard & Score Check-In</h2>
         <p>Play all 5 classic street games above, claim your block's top spot, and pass the link to your friends.</p>
       </div>
@@ -2244,11 +2253,14 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
-        <strong>Asphalt Legends — 5-in-1 Golden-Era Street Game Physics Arcade (Skully • Four Square • Stoop Ball • Marbles • Jacks)</strong><br />
+        <strong>Street Classics — 5-in-1 Golden-Era Street Game Physics Arcade (Skully • Four Square • Stoop Ball • Marbles • Jacks)</strong><br />
         Celebrating Classic Neighborhood Streets Across Generations • Part of the Jordan Pride Ecosystem
       </div>
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
         <a href="./api/tools.json" class="nav-btn">🔧 WebMCP /api/tools.json</a>
+        <a href="./terms.html" class="nav-btn">📄 Terms</a>
+        <a href="./privacy.html" class="nav-btn">🔒 Privacy</a>
+        <a href="./refund.html" class="nav-btn">💸 Refunds</a>
         <a href="https://jjordanjr74-dot.github.io/JordanPrideBook_Series1/" class="nav-btn">🦁 The Jordan Pride Book 1</a>
         <a href="https://jjordanjr74-dot.github.io/roomkey-circle/" class="nav-btn">🏨 Travelers Stay Club</a>
       </div>
@@ -4963,7 +4975,7 @@
     };
     const baseUrl = window.location.origin + window.location.pathname;
     const duelUrl = `${baseUrl}?duel=1&challenger=BLOCK_KING&mode=${encodeURIComponent(curMode)}&hood=${encodeURIComponent(curHood)}&score=${curScore}&streak=${curStreak}`;
-    const receipt = `🏆 ASPHALT LEGENDS 3D BLOCK DUEL 🏆
+    const receipt = `🏆 STREET CLASSICS · BLOCK DUEL 🏆
 📍 Court: ${hoodNames[curHood] || curHood}
 🕹️ Game: ${modeNames[curMode] || curMode}
 🔥 Score to Beat: ${curScore.toLocaleString()} PTS (${curStreak}🔥 Streak)
@@ -5000,7 +5012,7 @@ ${duelUrl}`;
     if (!p) return;
     if (navigator.share) {
       navigator.share({
-        title: 'Beat My Score on Asphalt Legends 3D Street Arcade!',
+        title: 'Beat My Score on Street Classics Street Arcade!',
         text: p.receipt,
         url: p.duelUrl
       }).catch(()=>{});
@@ -5093,8 +5105,8 @@ ${duelUrl}`;
 ✓ 5x Ranked Streak Shields Included
 ✓ Instant Zero-Tax Web Unlock ($4.99 Lifetime)`,
                 `
-                  <a class="modal-cta-gold" href="https://buy.stripe.com/5kQ6oA81d26v4XiaWJ08g1v" target="_blank" rel="noopener">🔓 UNLOCK FOUNDERS LOCKER ($4.99) →</a>
-                  <a class="modal-cta-primary" href="https://buy.stripe.com/7sYcMY95hh1p75q6Gt08g1w" target="_blank" rel="noopener">🏆 ALL-ACCESS FAMILY VIP ($9.99) →</a>
+                  <a class="modal-cta-gold" href="#parent-gate" data-checkout="https://buy.stripe.com/5kQ6oA81d26v4XiaWJ08g1v" rel="noopener">🔓 UNLOCK FOUNDERS LOCKER ($4.99) →</a>
+                  <a class="modal-cta-primary" href="#parent-gate" data-checkout="https://buy.stripe.com/7sYcMY95hh1p75q6Gt08g1w" rel="noopener">🏆 ALL-ACCESS FAMILY VIP ($9.99) →</a>
                   <button type="button" class="modal-cta-close" onclick="window.__closeAsphaltModal()">KEEP PLAYING FREE</button>
                 `
               );
@@ -5150,7 +5162,7 @@ ${duelUrl}`;
             `🔥 Streak at Risk: ${lostStreak}🔥 Consecutive Hits
 🛡️ Includes: 3x Streak Shields + Ranked Derby Entry + Instant Rematch Token`,
             `
-              <a class="modal-cta-gold" href="https://buy.stripe.com/dRm5kwchtcL91L6c0N08g1u" target="_blank" rel="noopener">🛡️ GET STREAK SHIELD PASS ($1.99) →</a>
+              <a class="modal-cta-gold" href="#parent-gate" data-checkout="https://buy.stripe.com/dRm5kwchtcL91L6c0N08g1u" rel="noopener">🛡️ GET STREAK SHIELD PASS ($1.99) →</a>
               <button type="button" class="modal-cta-primary" onclick="window.__openCoworkerDuelModal()">📲 CHALLENGE A FRIEND INSTEAD</button>
               <button type="button" class="modal-cta-close" onclick="window.__closeAsphaltModal()">CONTINUE WITHOUT SHIELD</button>
             `
@@ -5212,5 +5224,134 @@ ${duelUrl}`;
 <script src="./assets/duel.js"></script>
 <script src="./assets/engagement.js"></script>
 <script src="./assets/sharecard.js"></script>
+
+  <!-- === GROWN-UP CHECKOUT GATE =============================================
+       Every "buy" control in this page carries data-checkout instead of a live
+       href, and this gate is the only code path that can open one. It exists
+       because the audience is kids and grandparents: a purchase has to pass a
+       parent/guardian confirmation (age attestation + a written challenge, not a
+       tap) before a Stripe page is reachable at all.
+       Read terms.html / privacy.html / refund.html for what is sold and what is
+       refunded. Preconditions for opening checkout: docs/COMMERCE-TODO.md.
+       ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Checkout is CLOSED while the game is unpublished. Flip this to true only
+      // when every precondition in docs/COMMERCE-TODO.md is met (the first being
+      // a real entitlement layer, which does not exist yet).
+      var CHECKOUT_OPEN = false;
+
+      var CHALLENGE_A = 13;
+      var CHALLENGE_B = 7;
+      var CHALLENGE_ANSWER = CHALLENGE_A * CHALLENGE_B;
+
+      var lastFocus = null;
+      var gate = null;
+
+      function close() {
+        if (gate && gate.parentNode) gate.parentNode.removeChild(gate);
+        gate = null;
+        document.removeEventListener('keydown', onKey, true);
+        if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+        lastFocus = null;
+      }
+
+      function onKey(ev) {
+        if (ev.key === 'Escape') { ev.preventDefault(); close(); }
+      }
+
+      function build(url) {
+        gate = document.createElement('div');
+        gate.className = 'asphalt-modal-backdrop';
+        gate.id = 'scParentGate';
+        gate.setAttribute('role', 'dialog');
+        gate.setAttribute('aria-modal', 'true');
+        gate.setAttribute('aria-labelledby', 'scGateTitle');
+        gate.style.display = 'flex';
+        gate.innerHTML =
+          '<div class="asphalt-modal-card" style="text-align:left;">' +
+            '<div style="font-weight:800;font-size:0.72rem;letter-spacing:0.09em;color:#B53214;">★ GROWN-UP CHECK</div>' +
+            '<h3 id="scGateTitle" style="margin:4px 0 10px;font-size:1.2rem;">Ask a grown-up before you buy anything</h3>' +
+            '<p style="font-size:0.9rem;color:#3E332C;margin:0 0 12px;">Street Classics is free to play. The extra lockers and shields cost real money, so a parent or guardian has to say yes first. Please read the ' +
+              '<a href="terms.html" target="_blank" rel="noopener">terms</a>, the ' +
+              '<a href="privacy.html" target="_blank" rel="noopener">privacy note</a> and the ' +
+              '<a href="refund.html" target="_blank" rel="noopener">refund policy</a> together.</p>' +
+            '<label style="display:flex;gap:8px;align-items:flex-start;font-size:0.88rem;font-weight:700;color:#1C1613;margin:0 0 10px;">' +
+              '<input type="checkbox" id="scGateAdult" style="margin-top:3px;width:18px;height:18px;flex:none;">' +
+              '<span>I am the parent or guardian for this device, and I am 18 or older.</span>' +
+            '</label>' +
+            '<label for="scGateAnswer" style="display:block;font-size:0.88rem;font-weight:700;color:#1C1613;margin:0 0 4px;">' +
+              CHALLENGE_A + ' × ' + CHALLENGE_B + ' = ? (write the number)</label>' +
+            '<input type="text" id="scGateAnswer" inputmode="numeric" autocomplete="off" ' +
+              'style="width:100%;padding:10px 12px;border:2.5px solid #1C1613;border-radius:12px;font:inherit;font-weight:800;background:#FFFDF8;color:#1C1613;">' +
+            '<p id="scGateStatus" role="status" aria-live="polite" style="font-size:0.82rem;font-weight:700;color:#B53214;margin:8px 0 0;min-height:1.1em;"></p>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">' +
+              '<button type="button" id="scGateCancel" class="ctrl-btn" style="flex:1;">NOT NOW</button>' +
+              '<button type="button" id="scGateContinue" class="ctrl-btn action" style="flex:1;" disabled>CONTINUE</button>' +
+            '</div>' +
+          '</div>';
+
+        document.body.appendChild(gate);
+
+        var adult = gate.querySelector('#scGateAdult');
+        var answer = gate.querySelector('#scGateAnswer');
+        var status = gate.querySelector('#scGateStatus');
+        var go = gate.querySelector('#scGateContinue');
+
+        function refresh() {
+          var ok = !!adult.checked && String(answer.value).trim() === String(CHALLENGE_ANSWER);
+          go.disabled = !ok;
+          status.textContent = '';
+          return ok;
+        }
+
+        adult.addEventListener('change', refresh);
+        answer.addEventListener('input', refresh);
+        gate.querySelector('#scGateCancel').addEventListener('click', close);
+
+        go.addEventListener('click', function () {
+          if (!refresh()) {
+            status.textContent = 'A grown-up has to tick the box and answer the question.';
+            return;
+          }
+          if (CHECKOUT_OPEN && url) {
+            try { window.open(url, '_blank', 'noopener'); } catch (e) {}
+            close();
+            return;
+          }
+          // Checkout is not open: say so plainly and charge nothing.
+          gate.querySelector('.asphalt-modal-card').innerHTML =
+            '<div style="font-weight:800;font-size:0.72rem;letter-spacing:0.09em;color:#B53214;">★ THANK YOU</div>' +
+            '<h3 id="scGateTitle" style="margin:4px 0 10px;font-size:1.2rem;">Checkout is not open yet</h3>' +
+            '<p role="status" style="font-size:0.9rem;color:#3E332C;margin:0 0 12px;">Street Classics is still being finished, so nothing is for sale right now. ' +
+              'No card was asked for and <strong>nothing was charged</strong>. Keep playing — everything on the block is free.</p>' +
+            '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+              '<button type="button" id="scGateDone" class="ctrl-btn action" style="flex:1;">BACK TO THE BLOCK</button>' +
+            '</div>';
+          var done = gate.querySelector('#scGateDone');
+          if (done) { done.addEventListener('click', close); done.focus(); }
+        });
+
+        document.addEventListener('keydown', onKey, true);
+        if (adult && adult.focus) adult.focus();
+      }
+
+      document.addEventListener('click', function (ev) {
+        var node = ev.target;
+        var trigger = null;
+        while (node && node.nodeType === 1) {
+          if (node.getAttribute && node.hasAttribute('data-checkout')) { trigger = node; break; }
+          node = node.parentNode;
+        }
+        if (!trigger) return;
+        ev.preventDefault();
+        if (gate) close();
+        lastFocus = trigger;
+        build(trigger.getAttribute('data-checkout') || '');
+      }, true);
+    })();
+  </script>
 </body>
 </html>
