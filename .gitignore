@@ -1,6 +1,0 @@
-node_modules/
-tests/.answer.json
-tests/node_modules/
-tests/artifacts/
-__gate_selftest_*.html
-last-verdict.json

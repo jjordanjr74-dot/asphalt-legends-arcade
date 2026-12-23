@@ -1,44 +1,16 @@
 {
-  "name": "Street Classics: 5-in-1 Street Game Arcade",
-  "short_name": "StreetClassics",
+  "name": "Asphalt Legends: 3-in-1 Street Game Arcade",
+  "short_name": "AsphaltLegends",
   "start_url": "./index.html",
-  "scope": "./",
-  "id": "/asphalt-legends-arcade/",
   "display": "standalone",
-  "orientation": "any",
   "background_color": "#FAF6F0",
   "theme_color": "#D94E28",
-  "description": "5-in-1 Street Game Physics Arcade: Skully (Bottlecap Golf), Four Square (Ace-King-Queen), Stoop Ball (3-Sewers Derby), Ring Taw Marbles and Street Jacks.",
+  "description": "3-in-1 Street Game Physics Arcade: Skully (Bottlecap Golf), Four Square (Ace-King-Queen) & Stoop Ball (3-Sewers Derby).",
   "icons": [
     {
-      "src": "./assets/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./assets/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./assets/icon-192-maskable.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "./assets/icon-512-maskable.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "./icon.svg",
+      "src": "icon.svg",
       "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "type": "image/svg+xml"
     }
   ]
 }
