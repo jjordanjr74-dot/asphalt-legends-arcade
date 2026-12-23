@@ -25,6 +25,10 @@ const WANT_CHECKERS = argv.includes('--checkers') || WANT_BROWSER;
 const WANT_JSON = argv.includes('--json');
 
 const SKIP = new Set(['gate.mjs']); // browser gate runs only with --browser
+// Browser-driven suites must never sit in the unit sweep. They need a real
+// canvas and 380-490 s on this host, so at the 300 s unit cap they go red for
+// reasons that have nothing to do with the product. Classified by name.
+const BROWSER_SUITE = /-ui\.test\.mjs$|^ui\.test\.mjs$/;
 
 function list(dir, test) {
   const abs = join(ROOT, dir);
@@ -35,13 +39,15 @@ function list(dir, test) {
     .map((f) => join(dir, f));
 }
 
-const suites = list('tests', (f) => f.endsWith('.test.mjs'));
+const suites = list('tests', (f) => f.endsWith('.test.mjs') && !BROWSER_SUITE.test(f));
 // Checkers are opt-in. A careless tests/*.mjs glob here once swept up a
 // browser smoke file and hung the runner for seven minutes.
 const checkers = WANT_CHECKERS
   ? list('scripts', (f) => f.endsWith('_check.mjs') || f.endsWith('_gate.mjs') || f.endsWith('.check.mjs'))
   : [];
 const browserGates = WANT_BROWSER ? list('tests', (f) => SKIP.has(f)) : [];
+// A browser UI suite is not a unit test: run it only on request, with a budget.
+const browserSuites = WANT_BROWSER ? list('tests', (f) => BROWSER_SUITE.test(f)) : [];
 
 const results = [];
 function record(kind, file, res) {
@@ -67,6 +73,13 @@ for (const f of checkers) {
 }
 for (const f of browserGates) {
   record('browser', f, spawnSync(process.execPath, [f], { cwd: ROOT, encoding: 'utf8', timeout: 900000 }));
+}
+for (const f of browserSuites) {
+  record(
+    'browser',
+    f,
+    spawnSync(process.execPath, [f, '--timeout', '900000'], { cwd: ROOT, encoding: 'utf8', timeout: 900000 })
+  );
 }
 
 const failed = results.filter((r) => r.verdict === 'FAIL');
