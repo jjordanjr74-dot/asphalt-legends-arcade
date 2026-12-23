@@ -1,14 +1,15 @@
 {
   "schema_version": "1.0",
   "name": "street-classics-arcade",
-  "title": "Street Classics: 5-in-1 Vintage Street Game Arcade & Vertex Argon Stoop Engine",
-  "description": "Playable 60fps HTML5 Physics Street Game Arcade featuring Skully (Bottlecap Golf), Four Square (Ace-King-Queen), Stoop Ball (3-Sewers Derby), Ring Taw Marbles (Knuckles Down Keepsies), and Street Jacks (Onesies-to-Sixes Spaldeen Bounce), powered by Vertex Gemini-4-Argon Stoop Announcer & Custom Block Builder.",
+  "title": "Street Classics: 5-in-1 Vintage Street Game Arcade",
+  "description": "Playable 60fps HTML5 Physics Street Game Arcade featuring Skully (Bottlecap Golf), Four Square (Ace-King-Queen), Stoop Ball (3-Sewers Derby), Ring Taw Marbles (Knuckles Down Keepsies), and Street Jacks (Onesies-to-Sixes Spaldeen Bounce).",
   "url": "https://jjordanjr74-dot.github.io/asphalt-legends-arcade/",
   "commerce": {
     "status": "disabled",
     "reason": "The game is not published. No checkout links, prices or purchasable tiers are advertised here until it is, and until the build can verify a payment before granting an unlock.",
     "see": "docs/COMMERCE-TODO.md"
   },
+  "tools_note": "Only tools this static build can actually answer are listed. get_leaderboard, submit_score, get_stoop_commentary and generate_custom_block were removed on 2026-12-23: they named a score service and an AI generation lane that do not exist in the shipped build.",
   "tools": [
     {
       "name": "get_arcade_catalog",
@@ -16,58 +17,6 @@
       "input_schema": {
         "type": "object",
         "properties": {}
-      }
-    },
-    {
-      "name": "get_stoop_commentary",
-      "description": "Generate era-authentic 1970s/80s neighborhood stoop announcer hype and boss trash-talk via Vertex Gemini-4-Argon + optional Vertex TTS voice audio.",
-      "input_schema": {
-        "type": "object",
-        "properties": {
-          "hood": {
-            "type": "string",
-            "enum": [
-              "brooklyn",
-              "chicago",
-              "la",
-              "pueblo"
-            ]
-          },
-          "mode": {
-            "type": "string",
-            "enum": [
-              "skully",
-              "foursquare",
-              "stoopball",
-              "marbles",
-              "jacks"
-            ]
-          },
-          "event": {
-            "type": "string"
-          },
-          "score": {
-            "type": "integer"
-          },
-          "with_audio": {
-            "type": "boolean"
-          }
-        }
-      }
-    },
-    {
-      "name": "generate_custom_block",
-      "description": "Turn any childhood cross-street and year into a playable golden-hour vintage street block theme via Vertex Gemini-4-Argon.",
-      "input_schema": {
-        "type": "object",
-        "properties": {
-          "street_input": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "street_input"
-        ]
       }
     }
   ]
