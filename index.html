@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- The host is GitHub Pages, which ignores _headers, so this meta tag is the
+       only Content-Security-Policy that reaches a real browser. Keep it in step
+       with _headers (which also carries frame-ancestors / nosniff for a static
+       host that does read it) — see docs/HOSTING-NOTES.md. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; form-action 'self'; object-src 'none'; base-uri 'self'" />
   <title>Street Classics — 5-in-1 Vintage Block Party & Street Game Physics Arcade</title>
   <meta name="description" content="Step onto the golden-hour neighborhood block: Play the 5-in-1 Street Game Physics Arcade across classic NYC, Chicago, South LA & Pueblo blocks — Skully (1–13 Bottlecap Golf), Four Square (Ace-King-Queen), and Stoop Ball (3-Sewers Derby)." />
   <meta property="og:title" content="Street Classics — 5-in-1 Vintage Street Game Physics Arcade" />

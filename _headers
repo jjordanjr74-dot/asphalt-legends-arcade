@@ -1,10 +1,27 @@
+# Cloudflare Pages header rules for Street Classics.
+#
+# Format: one path-pattern line, then indented "Name: value" lines beneath it.
+# Comments are '#' to end of line. C-style /* ... */ blocks are NOT valid in this
+# file — the previous version wrapped the whole block in a second /* ... */, and
+# Cloudflare's parser treats an indented line with no colon as a broken rule, so
+# the entire block was parser-dependent and could be dropped silently.
+#
+# GITHUB PAGES DOES NOT READ THIS FILE. The deployed origin for this product is
+# GitHub Pages, which serves static files and ignores _headers completely: the
+# browser receives none of the headers below. The Content-Security-Policy that
+# actually protects the live page is therefore delivered as a
+# <meta http-equiv="Content-Security-Policy"> tag in index.html.
+# See docs/HOSTING-NOTES.md.
+#
+# Directives that CANNOT be delivered by a meta tag and exist here only:
+#   frame-ancestors, report-to / report-uri, sandbox
+# On GitHub Pages those protections are absent by construction: a meta tag
+# cannot stop the page being framed, which is why the game must not be embedded.
+
 /*
-  /*
-    Strict Security headers for Cloudflare Pages (Asphalt Legends 3D Street Arcade)
-  */
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://buy.stripe.com; frame-ancestors 'none'; base-uri 'self';
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; form-action 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
