@@ -1,0 +1,26 @@
+name: publish-gate
+
+# The deploy branch is owner-gated. A green test suite is not permission to be live.
+# This job turns an unauthorised publish into a red X instead of a quiet success.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  owner-approval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch approval tags
+        run: git fetch --tags --force origin || true
+      - name: Refuse an unauthorised deploy
+        run: |
+          if [ ! -f scripts/publish_gate.py ]; then
+            echo "::error::publish_gate.py is missing, so main cannot be verified as approved."
+            exit 1
+          fi
+          python3 scripts/publish_gate.py check --rev "$GITHUB_SHA"
