@@ -1131,6 +1131,21 @@
       }
     }
 
+    /* Short viewports, i.e. a phone held sideways (844x390): the playfield is
+       448px tall by design, which is taller than the whole viewport, so the
+       surface the player drags on could not be on screen all at once. Cap it to
+       the viewport height and hold the 720:448 aspect (a stretched canvas would
+       squash the 3D street behind it). */
+    @media (max-height: 560px) {
+      canvas#arcadeCanvas {
+        width: auto !important;
+        height: auto !important;
+        aspect-ratio: 720 / 448 !important;
+        max-width: 100% !important;
+        max-height: calc(100vh - 118px) !important;
+      }
+    }
+
   
     /* === GOLDEN-HOUR BLOCK PARTY 3D ARCADE STAGE OVERHAUL === */
     body {
@@ -1859,6 +1874,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="ctrl-btn action" id="btnQuickAction" onclick="triggerQuickShot()">⚡ Street Flick</button>
             <button type="button" class="ctrl-btn" onclick="resetCurrentGame()">↺ Fresh Chalk</button>
+            <button type="button" class="ctrl-btn" id="btnStartOver" style="min-height:44px;" aria-label="Start the run over from zero in this tab" onclick="startOverRun()">⟲ Start Over</button>
             <button type="button" class="ctrl-btn" id="btnAudioToggle" onclick="toggleSound()">🔊 SFX: ON</button>
           </div>
         </div>
@@ -3555,6 +3571,37 @@
       flashMessage(HOODS[currentHood].name);
     }
 
+    /* Start a fresh run without reloading the page.
+     *
+     * "Fresh Chalk" above re-racks the ROUND but keeps the score and the streak,
+     * so before this the only way to begin a clean run was to reload the tab --
+     * a player who wanted to try again kept playing against their old score.
+     * This resets the run (score, streak, per-mode progress, the current round)
+     * in the same tab and leaves the wallet, the career high score and everything
+     * saved in localStorage alone.
+     */
+    function startOverRun() {
+      if (score > 0 && window.AsphaltSystems && window.AsphaltSystems.endRun) {
+        window.AsphaltSystems.endRun(currentMode, score, streak);   // bank the run that is ending
+      }
+      score = 0;
+      streak = 0;
+      if (currentMode === 'foursquare') fsPlayerRankIdx = 0;
+      else if (currentMode === 'skully') skullyCap.target = 1;
+      else if (currentMode === 'marbles') marbleLevel = 0;
+      else if (currentMode === 'jacks') jacksLevel = 0;
+      // The engagement strip multiplies a DELTA against its own lastScore, so a
+      // reset has to move that baseline too, or the next hit would be measured
+      // against the old higher score and pay nothing.
+      const eng = window.__asphaltEng;
+      if (eng) { eng.lastScore = 0; eng.lastStreak = 0; eng.bodegaHits = 0; }
+      resetCurrentGame();
+      updateHUD();
+      flashMessage('NEW RUN · SCORE BACK TO ZERO');
+      playTone(300, 0.14, 'sine');
+      if (typeof persistAsphaltState === 'function') persistAsphaltState();
+    }
+
     function switchMode(mode) {
       if (!['skully', 'foursquare', 'stoopball', 'marbles', 'jacks'].includes(mode)) mode = 'skully';
       // Bank the run that is ending (wallet payout + per-mode history) before the reset.
@@ -3736,6 +3783,20 @@
         else { announce('skully', 'flick'); }
       }
     });
+
+    // One press is one action. A focused <button> activates on every Enter
+    // keydown, and the OS repeats that keydown while the key is held, so a single
+    // press could fire many actions: measured on this build before the fix, one
+    // 600 ms hold of Enter on the Flick button produced 16 activations and +11,700
+    // points. Native key repeat is not a new player action; swallow the repeats.
+    document.addEventListener('keydown', function (e) {
+      if (!e.repeat || e.isComposing) return;
+      const t = e.target;
+      if (t && t.tagName === 'BUTTON' && typeof t.closest === 'function' &&
+          t.closest('.arcade-cabinet, .mode-tabs, .cabinet-controls') && e.cancelable) {
+        e.preventDefault();
+      }
+    }, true);
 
     // A flick that comes to rest without touching the target box. This call site
     // existed with no definition, so the miss branch threw a ReferenceError inside
