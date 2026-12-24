@@ -1,0 +1,20 @@
+#!/bin/sh
+# Owner gate: main is the deploy branch and must never move unless the owner
+# personally verified the build and tagged that exact commit.
+# Installed from scripts/publish_gate.py's contract; see that file for the rule.
+while read local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main|refs/heads/master)
+      repo_root=$(git rev-parse --show-toplevel)
+      if ! python "$repo_root/scripts/publish_gate.py" check --rev "$local_sha"; then
+        echo ""
+        echo "PUSH BLOCKED: $remote_ref is owner-gated."
+        echo "The build is not live-eligible until Tru verifies it 100% and the"
+        echo "commit carries the live-approved tag. Deploy-branch pushes stay local"
+        echo "until then; use a feature branch instead."
+        exit 1
+      fi
+      ;;
+  esac
+done
+exit 0

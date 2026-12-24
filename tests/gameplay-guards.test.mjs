@@ -113,10 +113,20 @@ test('the short-viewport rule check can fail (planted-defect proof)', () => {
   assert.equal(hasShortViewportRule(planted), false, 'a canvas that cannot shrink must turn the rule red');
 });
 
-test('the short-viewport rule does not fire on a tall phone in portrait', () => {
-  // 390x844 must stay outside the max-height query, or the portrait layout that the
-  // existing release gate measures would change underneath it.
-  const rule = /@media\s*\(max-height:\s*5([0-9])0px\)/.exec(html);
-  assert.ok(rule, 'the short-viewport query must exist');
-  assert.ok(Number('5' + rule[1] + '0') < 844, 'the viewport height gate must be below a portrait phone height');
+test("the short-viewport breakpoint is a real bound, not a tautology", () => {
+  // Reviewer finding 2026-12-23: the previous assertion built "5" + one digit + "0",
+  // so it could only ever produce 500-590 and compared it to 844 — it could not fail.
+  // Parse the actual number, then prove the bound rejects a taller breakpoint.
+  const parse = (src) => {
+    const m = /@media\s*\(max-height:\s*(\d+)px\)/.exec(src);
+    return m ? Number(m[1]) : null;
+  };
+  const actual = parse(html);
+  assert.ok(actual !== null, 'the short-viewport query must exist');
+  assert.ok(actual <= 600, `breakpoint must fire well below a portrait phone (got ${actual}px)`);
+
+  const planted = html.replace(/@media\s*\(max-height:\s*\d+px\)/, '@media (max-height: 744px)');
+  assert.notEqual(planted, html, 'the planted breakpoint must actually change the source');
+  const plantedPx = parse(planted);
+  assert.equal(plantedPx <= 600, false, `a ${plantedPx}px breakpoint must be rejected — proves the bound can fail`);
 });

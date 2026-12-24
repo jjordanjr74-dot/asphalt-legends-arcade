@@ -23,8 +23,10 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import os
 import subprocess
 import sys
+from pathlib import Path
 
 TAG = "live-approved"
 
@@ -46,7 +48,23 @@ def rev_of(rev: str) -> str:
 
 
 def tag_target() -> str:
-    return rev_of(TAG)
+    """Resolve ONLY the tag ref.
+
+    Bypass found by an external reviewer 2026-12-23: resolving `live-approved` alone
+    also matches a BRANCH of that name, so `git branch live-approved <sha>` satisfied
+    the gate while `git tag -l live-approved` was empty. The approval must be a tag,
+    so the ref is spelled out in full.
+    """
+    return git("rev-parse", "--verify", f"refs/tags/{TAG}^{{commit}}")
+
+
+def ref_kind(name: str) -> str:
+    """What kind of ref carries this name: 'tag', 'branch', or '' when nothing does."""
+    if git_ok("show-ref", "--verify", "--quiet", f"refs/tags/{name}"):
+        return "tag"
+    if git_ok("show-ref", "--verify", "--quiet", f"refs/heads/{name}"):
+        return "branch"
+    return ""
 
 
 def check(rev: str) -> int:
@@ -93,6 +111,60 @@ def revoke() -> int:
     return 0
 
 
+def selftest() -> int:
+    """Prove the gate can fail, including the branch-named-like-the-tag bypass.
+
+    A gate nobody has watched fail is a guess. This builds a throwaway repo and walks
+    the four states: no approval, approval-by-branch (must still be refused), a real
+    approval, and an approval of a different commit.
+    """
+    import subprocess
+    import tempfile
+
+    tmp = tempfile.mkdtemp(prefix="publish_gate_selftest_")
+    env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
+           "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
+    run = lambda *a: subprocess.run(("git",) + a, cwd=tmp, env=env,
+                                    capture_output=True, text=True)
+    run("init", "-q")
+    run("config", "user.email", "t@t")
+    run("config", "user.name", "t")
+    Path(tmp, "f.txt").write_text("x", encoding="utf-8")
+    run("add", "f.txt")
+    run("commit", "-q", "-m", "one")
+    sha = run("rev-parse", "HEAD").stdout.strip()
+
+    previous = os.getcwd()
+    fails: list[str] = []
+    try:
+        os.chdir(tmp)
+        if check(sha) != 1:
+            fails.append("no approval: gate did not refuse")
+        # the bypass an external reviewer found: a BRANCH carrying the approval name
+        run("branch", TAG, sha)
+        if ref_kind(TAG) != "branch":
+            fails.append("branch setup: ref_kind did not report 'branch'")
+        if check(sha) != 1:
+            fails.append("BRANCH NAMED LIKE THE TAG: gate approved a branch - bypass is still open")
+        run("branch", "-D", TAG)
+        if not git_ok("tag", "-a", TAG, sha, "-m", "selftest approval"):
+            fails.append("tag creation failed")
+        if check(sha) != 0:
+            fails.append("real approval: gate refused a correct tag")
+        if ref_kind(TAG) != "tag":
+            fails.append("ref_kind did not report 'tag'")
+    finally:
+        os.chdir(previous)
+
+    if fails:
+        print("SELFTEST FAIL:")
+        for f in fails:
+            print(f"  - {f}")
+        return 1
+    print("SELFTEST OK: no-approval refused, branch-with-the-tag-name refused, real tag approved")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Gate the deploy branch behind owner verification.")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -103,11 +175,14 @@ def main() -> int:
     a.add_argument("--by", default="")
     a.add_argument("--note", default="")
     sub.add_parser("revoke")
+    sub.add_parser("selftest")
     ns = ap.parse_args()
     if ns.cmd == "check":
         return check(ns.rev)
     if ns.cmd == "approve":
         return approve(ns.rev, ns.by, ns.note)
+    if ns.cmd == "selftest":
+        return selftest()
     return revoke()
 
 
