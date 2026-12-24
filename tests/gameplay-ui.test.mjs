@@ -325,18 +325,17 @@ async function run(opts, log) {
       rally: typeof fsRallyCount !== 'undefined' ? fsRallyCount : null
     }));
 
-    // A known multiplier: streak 0 is 1x, no VIP trial, no mystery-bag hit
-    // pending, and the engagement strip's baseline moved to the current score so
-    // the next hit is measured as one plain award.
-    const arm = () => page.evaluate(() => {
-      streak = 0;
-      const eng = window.__asphaltEng;
-      if (eng) { eng.lastScore = score; eng.lastStreak = 0; eng.bodegaHits = 0; eng.vipTrialShotsLeft = 0; }
-      if (typeof window.__closeAsphaltModal === 'function') window.__closeAsphaltModal();
-      window.__gate.flickActivations = 0;
-      window.__gate.startOverActivations = 0;
-      return { score: score, streak: streak };
-    });
+    // Start-of-run baseline comes from the PRODUCT's own reset, never from test
+    // writes. Start Over (index.html startOverRun) zeroes score and streak and
+    // moves the engagement strip's lastScore/bodegaHits baseline itself. The test
+    // only clicks the real button and reads back what the page reports. A click
+    // that fails is not swallowed: it throws and the run is not reported green.
+    const startOver = async () => {
+      await clearModal();
+      await page.click('#btnStartOver');
+      await sleep(900);
+      await clearModal();
+    };
 
     const clickMode = async (mode) => {
       await page.evaluate((m) => {
@@ -362,9 +361,13 @@ async function run(opts, log) {
     if (modeNow.mode !== 'foursquare') {
       add('double-fire', 'fail', `could not put the cabinet into 4-Square (mode=${modeNow.mode}); cannot measure one action`);
     } else {
+      // Every leg starts from the product's own Start Over state (score 0, streak 0),
+      // so the legs' increments are comparable to each other. Activation counts are
+      // read as a DIFFERENCE of window.__gate.flickActivations (the instrumentation
+      // listener's counter, which this test never writes), not as a reset value.
       // 1. quiet control window: the score must not move on its own, otherwise a
       //    delta cannot be attributed to the action at all.
-      const armInfo = await arm();
+      await startOver();
       await sleep(300);
       const quietBefore = await state();
       await sleep(700);
@@ -372,18 +375,21 @@ async function run(opts, log) {
       const drift = quietAfter.score - quietBefore.score;
 
       // 2. exactly one deliberate action, delivered as a real mouse click.
+      await startOver();
+      await sleep(300);
       const singleBefore = await state();
       await clearModal();
-      await page.click('#btnQuickAction').catch(() => {});
+      await page.click('#btnQuickAction');
       await sleep(800);
       const singleAfter = await state();
       const singleDelta = singleAfter.score - singleBefore.score;
-      const singleActivations = singleAfter.flickActivations;
+      const singleActivations = singleAfter.flickActivations - singleBefore.flickActivations;
       const oneOk = drift === 0 && singleDelta === FLICK_AWARD && singleActivations === 1;
 
       // 3. a HELD activation, the way a real keyboard delivers it: one press,
-      //    then the repeat keydowns the OS sends while the key stays down.
-      await arm();
+      //    then the repeat keydowns the OS sends while the key stays down. Its
+      //    increment must equal the single press's increment from the same start.
+      await startOver();
       await sleep(300);
       const holdBefore = await state();
       await page.evaluate(() => document.getElementById('btnQuickAction').focus());
@@ -393,15 +399,15 @@ async function run(opts, log) {
       await sleep(800);
       const holdAfter = await state();
       const holdDelta = holdAfter.score - holdBefore.score;
-      const holdActivations = holdAfter.flickActivations;
-      const holdOk = holdDelta === FLICK_AWARD && holdActivations === 1;
+      const holdActivations = holdAfter.flickActivations - holdBefore.flickActivations;
+      const holdOk = holdDelta === singleDelta && holdActivations === 1;
 
       add('double-fire', oneOk && holdOk ? 'pass' : 'fail',
         `one click: +${singleDelta} in ${singleActivations} activation(s) with a quiet control window drift of ${drift}; ` +
-        `held Enter ~600 ms: +${holdDelta} in ${holdActivations} activation(s) — one press must be one award of ${FLICK_AWARD}. ` +
+        `held Enter ~600 ms: +${holdDelta} in ${holdActivations} activation(s) — the held press must match the single press increment of ${singleDelta} from the same start. ` +
         `score ${singleBefore.score}→${singleAfter.score} (hud "${singleAfter.hudScore}"), rank "${quietBefore.hudTarget}"→"${singleAfter.hudTarget}", ` +
         `held score ${holdBefore.score}→${holdAfter.score}, rally counter ${singleBefore.rally}→${singleAfter.rally}`,
-        { observed: { armInfo, quietBefore, quietAfter, singleBefore, singleAfter, holdBefore, holdAfter, drift, singleDelta, singleActivations, holdDelta, holdActivations } });
+        { observed: { quietBefore, quietAfter, singleBefore, singleAfter, holdBefore, holdAfter, drift, singleDelta, singleActivations, holdDelta, holdActivations } });
       await shot(page, 'gameplay-double-fire.png');
     }
 
@@ -409,12 +415,9 @@ async function run(opts, log) {
     phase = 'restart';
     const cycles = [];
     for (let cycle = 1; cycle <= 2; cycle++) {
-      // The cycle has to start from a known start-of-run state, so put the run back
-      // to zero first and take THAT as the starting value every assertion compares to.
-      await clearModal();
-      await page.click('#btnStartOver').catch(() => {});
-      await sleep(900);
-      await arm();
+      // The cycle starts from the product's own Start Over state; that reading is
+      // the baseline every assertion compares to.
+      await startOver();
       await clearModal();
       const start = await state();
       await page.click('#btnQuickAction').catch(() => {});
