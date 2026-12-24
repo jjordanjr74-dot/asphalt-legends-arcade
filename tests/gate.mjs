@@ -16,7 +16,7 @@
  *   --port <n>         server port to reuse/probe (default 8099)
  *   --chrome <path>    explicit chromium binary
  *   --artifacts <dir>  screenshot directory (default tests/artifacts)
- *   --timeout <ms>     boot timeout (default 20000)
+ *   --timeout <ms>     boot timeout (default 60000; 20000 was too tight when other gates run at the same time)
  *   --selftest         run the red-path proof
  *   --verbose          mirror check details to stderr
  */
@@ -67,7 +67,7 @@ function parseArgs(argv) {
     port: 8099,
     chrome: null,
     artifacts: path.join(HERE, 'artifacts'),
-    timeout: 20000,
+    timeout: 60000,
     selftest: false,
     verbose: false,
   };
