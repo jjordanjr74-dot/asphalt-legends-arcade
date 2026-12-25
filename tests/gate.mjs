@@ -535,69 +535,95 @@ async function runGate(opts, log = () => {}) {
     );
 
     // ---- (4) no horizontal overflow at 390x844 ---------------------------
+    // A navigation that times out is not a layout verdict. The contract is
+    // PASS / FAIL / COULD-NOT-MEASURE, and a page that never finished loading measured
+    // nothing -- so the mobile leg gets ONE retry on a fresh page with double the budget,
+    // and if both attempts throw the check is recorded as cannot-measure and the gate
+    // exits 2. It must never read FAIL (a product verdict it did not earn) or pass.
     let mob = null;
     let mobFail = null;
     let mobPage = null;
-    try {
-      mobPage = await browser.newPage();
-      collect(mobPage, 'mobile');
-      phase = 'mobile';
-      await mobPage.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
-      await mobPage.goto(target, { waitUntil: 'load', timeout: opts.timeout });
-      await waitBootFor(mobPage);
-      await new Promise((r) => setTimeout(r, 500));
+    let mobUnmeasured = null;
 
-      const measure = () =>
-        mobPage.evaluate(() => {
-          const de = document.documentElement;
-          const widest = [];
-          for (const el of document.querySelectorAll('body *')) {
-            const r = el.getBoundingClientRect();
-            if (r.right > de.clientWidth + 1 && r.width > 0) {
-              widest.push({
-                el: el.tagName.toLowerCase() + (el.id ? '#' + el.id : ''),
-                right: Math.round(r.right),
-              });
-            }
+    const measureOn = (page) =>
+      page.evaluate(() => {
+        const de = document.documentElement;
+        const widest = [];
+        for (const el of document.querySelectorAll('body *')) {
+          const r = el.getBoundingClientRect();
+          if (r.right > de.clientWidth + 1 && r.width > 0) {
+            widest.push({
+              el: el.tagName.toLowerCase() + (el.id ? '#' + el.id : ''),
+              right: Math.round(r.right),
+            });
           }
-          widest.sort((a, b) => b.right - a.right);
-          return {
-            scrollWidth: de.scrollWidth,
-            clientWidth: de.clientWidth,
-            bodyScrollWidth: document.body.scrollWidth,
-            innerWidth: window.innerWidth,
-            overflows: widest.slice(0, 6),
-          };
-        });
+        }
+        widest.sort((a, b) => b.right - a.right);
+        return {
+          scrollWidth: de.scrollWidth,
+          clientWidth: de.clientWidth,
+          bodyScrollWidth: document.body.scrollWidth,
+          innerWidth: window.innerWidth,
+          overflows: widest.slice(0, 6),
+        };
+      });
 
+    const measureMobile = async (page, budgetMs) => {
+      collect(page, 'mobile');
+      phase = 'mobile';
+      await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+      await page.goto(target, { waitUntil: 'load', timeout: budgetMs });
+      await waitBootFor(page);
+      await new Promise((r) => setTimeout(r, 500));
       const perMode = [];
-      perMode.push({ mode: '(initial)', ...(await measure()) });
+      perMode.push({ mode: '(initial)', ...(await measureOn(page)) });
       for (const mode of MODES) {
-        await mobPage.evaluate((m) => document.querySelector(`.mode-tab[data-mode="${m}"]`).click(), mode);
+        await page.evaluate((m) => document.querySelector(`.mode-tab[data-mode="${m}"]`).click(), mode);
         await new Promise((r) => setTimeout(r, 350));
-        perMode.push({ mode, ...(await measure()) });
+        perMode.push({ mode, ...(await measureOn(page)) });
       }
-      const worst = perMode.reduce((a, b) => (b.scrollWidth > a.scrollWidth ? b : a));
-      mob = { viewport: '390x844', worst, perMode };
-      const bad = perMode.filter((p) => p.scrollWidth > p.clientWidth + 1);
-      if (bad.length) {
-        mobFail = `scrollWidth ${worst.scrollWidth} > clientWidth ${worst.clientWidth} (+1 tolerance) in ${bad
-          .map((b) => b.mode)
-          .join(', ')}; widest: ${worst.overflows.map((o) => `${o.el}@${o.right}px`).join(', ') || 'n/a'}`;
+      return perMode;
+    };
+
+    for (let attempt = 1; attempt <= 2 && mob === null; attempt += 1) {
+      mobPage = await browser.newPage().catch(() => null);
+      if (!mobPage) {
+        mobUnmeasured = 'could not open a page for the 390x844 viewport';
+        break;
       }
-      if (worst.clientWidth !== 390 && worst.clientWidth < 320) {
-        mobFail = mobFail || `mobile viewport did not apply (clientWidth ${worst.clientWidth})`;
+      try {
+        const perMode = await measureMobile(mobPage, opts.timeout * attempt);
+        const worst = perMode.reduce((a, b) => (b.scrollWidth > a.scrollWidth ? b : a));
+        mob = { viewport: '390x844', worst, perMode, attempts: attempt };
+        const bad = perMode.filter((p) => p.scrollWidth > p.clientWidth + 1);
+        if (bad.length) {
+          mobFail = `scrollWidth ${worst.scrollWidth} > clientWidth ${worst.clientWidth} (+1 tolerance) in ${bad
+            .map((b) => b.mode)
+            .join(', ')}; widest: ${worst.overflows.map((o) => `${o.el}@${o.right}px`).join(', ') || 'n/a'}`;
+        }
+        if (worst.clientWidth !== 390 && worst.clientWidth < 320) {
+          mobFail = mobFail || `mobile viewport did not apply (clientWidth ${worst.clientWidth})`;
+        }
+      } catch (e) {
+        mobUnmeasured = `mobile measurement failed on attempt ${attempt}/2: ${e.message.split('\n')[0]}`;
+        await mobPage.close().catch(() => {});
+        mobPage = null;
       }
-    } catch (e) {
-      mobFail = `mobile measurement failed: ${e.message.split('\n')[0]}`;
     }
 
-    add(
-      'no-h-overflow-390x844',
-      mobFail ? 'fail' : 'pass',
-      mobFail || `scrollWidth ${mob.worst.scrollWidth} <= clientWidth ${mob.worst.clientWidth} + 1 across initial + all 5 modes`,
-      { observed: mob }
-    );
+    if (mob) {
+      add(
+        'no-h-overflow-390x844',
+        mobFail ? 'fail' : 'pass',
+        mobFail ||
+          `scrollWidth ${mob.worst.scrollWidth} <= clientWidth ${mob.worst.clientWidth} + 1 across initial + all 5 modes` +
+            (mob.attempts > 1 ? ` (measured on retry ${mob.attempts})` : ''),
+        { observed: mob }
+      );
+    } else {
+      add('no-h-overflow-390x844', 'cannot-measure', mobUnmeasured, { observed: null });
+      unmeasurable = unmeasurable || `390x844 leg not measured: ${mobUnmeasured}`;
+    }
 
     // errors raised during mode/mobile phases (after load) count too
     const lateErrors = errors.filter((e) => !loadErrors.includes(e));
@@ -614,7 +640,7 @@ async function runGate(opts, log = () => {}) {
     await mobPage?.close().catch(() => {});
     mark('mobile-done');
 
-    const result = finish(null);
+    const result = finish(unmeasurable);
     return { target, chrome, notes, screenshots, result };
   } catch (e) {
     return { target, chrome, notes, screenshots, result: finish(`gate crashed: ${e.message.split('\n')[0]}`, e) };

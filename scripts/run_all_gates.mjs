@@ -14,7 +14,7 @@
  * "Could not measure" is never reported as "broken", and an empty repo is
  * COULD-NOT-MEASURE, not a pass.
  */
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { readdirSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
@@ -50,36 +50,84 @@ const browserGates = WANT_BROWSER ? list('tests', (f) => SKIP.has(f)) : [];
 const browserSuites = WANT_BROWSER ? list('tests', (f) => BROWSER_SUITE.test(f)) : [];
 
 const results = [];
+
+// A killed child does not take its grandchildren with it: killing node leaves the
+// chromium it launched running, and the orphans compound. Measured 2026-12-24: a run
+// that crashed left 5 stale node processes behind, and the next browser gate spent
+// 54-90 s per mode switch (normally ~1 s) until the 60 s navigation budget expired.
+// So every child runs through runChild, which on timeout kills the WHOLE tree on
+// Windows (taskkill /T), and reports COULD-NOT-MEASURE rather than FAIL -- a gate
+// that never finished measured nothing about the product.
+function runChild(args, timeoutMs) {
+  return new Promise((resolve) => {
+    const child = spawn(process.execPath, args, { cwd: ROOT, windowsHide: true });
+    let stdout = '';
+    let stderr = '';
+    let timedOut = false;
+    let settled = false;
+    const done = (payload) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolve(payload);
+    };
+    const timer = setTimeout(() => {
+      timedOut = true;
+      if (process.platform === 'win32' && child.pid) {
+        try {
+          spawnSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true });
+        } catch {
+          /* best effort */
+        }
+      } else {
+        try {
+          child.kill('SIGKILL');
+        } catch {
+          /* best effort */
+        }
+      }
+    }, timeoutMs);
+    child.stdout.on('data', (d) => {
+      stdout += d.toString();
+    });
+    child.stderr.on('data', (d) => {
+      stderr += d.toString();
+    });
+    child.on('error', (err) => done({ status: 2, stdout, stderr: `${stderr}\nspawn error: ${err.message}`, timedOut: true }));
+    child.on('close', (code) => done({ status: timedOut ? 2 : code, stdout, stderr, timedOut }));
+  });
+}
+
 function record(kind, file, res) {
   const out = `${res.stdout || ''}${res.stderr || ''}`;
   const passMatch = out.match(/^ℹ pass (\d+)/m);
   const failMatch = out.match(/^ℹ fail (\d+)/m);
+  const tail = res.timedOut
+    ? `TIMEOUT - killed the whole process tree; this gate measured nothing`
+    : out.trim().split('\n').slice(-6).join('\n');
   results.push({
     kind,
     file: relative(ROOT, join(ROOT, file)).replace(/\\/g, '/'),
     exit: res.status,
     verdict: res.status === 0 ? 'PASS' : res.status === 2 ? 'COULD-NOT-MEASURE' : 'FAIL',
+    timed_out: res.timedOut || undefined,
     tests_passed: passMatch ? Number(passMatch[1]) : undefined,
     tests_failed: failMatch ? Number(failMatch[1]) : undefined,
-    tail: out.trim().split('\n').slice(-6).join('\n'),
+    tail,
   });
 }
 
 for (const f of suites) {
-  record('unit', f, spawnSync(process.execPath, ['--test', f], { cwd: ROOT, encoding: 'utf8', timeout: 300000 }));
+  record('unit', f, await runChild(['--test', f], 300000));
 }
 for (const f of checkers) {
-  record('checker', f, spawnSync(process.execPath, [f], { cwd: ROOT, encoding: 'utf8', timeout: 600000 }));
+  record('checker', f, await runChild([f], 600000));
 }
 for (const f of browserGates) {
-  record('browser', f, spawnSync(process.execPath, [f], { cwd: ROOT, encoding: 'utf8', timeout: 900000 }));
+  record('browser', f, await runChild([f], 900000));
 }
 for (const f of browserSuites) {
-  record(
-    'browser',
-    f,
-    spawnSync(process.execPath, [f, '--timeout', '900000'], { cwd: ROOT, encoding: 'utf8', timeout: 900000 })
-  );
+  record('browser', f, await runChild([f, '--timeout', '900000'], 900000));
 }
 
 const failed = results.filter((r) => r.verdict === 'FAIL');
